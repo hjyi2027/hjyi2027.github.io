@@ -1,8 +1,9 @@
 // hyunjun yi — one script for every page. every part is optional:
 // the pages read the same with it switched off.
-//   1. shared: reveals, clock, copy button
+//   1. shared: reveals, clock, copy button, counts
 //   2. search: one box that reaches every page, section and paper
-//   3. homepage: the hero figure
+//   3. research page: filter, titles-only view, section rail, copyable links
+//   4. homepage: the hero figure
 
 // ── 1. shared ────────────────────────────────────────────────────────────
 (function () {
@@ -11,7 +12,7 @@
 
   // reveal each block once as it arrives. siblings that enter on the same
   // frame stagger, so a section lands as a sequence rather than a slab.
-  var sel = '.kicker, .eyebrow, .lede, h2, h3.sub, .item, .page-title, .poster, .rows, .poster-sub, .hero-cta, .hero-at, .nf-fig, .foot-in, .foot-big';
+  var sel = '.kicker, .num, .eyebrow, .lede, h2, h3.sub, .item, .links, .page-title, .poster, .rows, .facts, .feature, .poster-sub, .hero-cta, .hero-at, .nf-fig, .foot-in, .foot-big, .r-map';
   document.querySelectorAll('.poster, .page-title').forEach(function (h) {
     h.querySelectorAll('.w').forEach(function (w, k) { w.style.setProperty('--k', k); });
   });
@@ -78,6 +79,32 @@
   // 404: name the address that was asked for.
   var nf = document.querySelector('.nf-path');
   if (nf) { nf.textContent = 'No page at ' + location.pathname.slice(0, 80); nf.hidden = false; }
+
+  // counts tick up from zero the first time they are seen. a sign or unit
+  // around the number ($, +, k) stays put while the digits run.
+  if (!reduce && 'IntersectionObserver' in window) {
+    var cells = [];
+    document.querySelectorAll('.facts dd').forEach(function (dd) {
+      var el = dd.children.length === 1 && dd.children[0].tagName === 'A' ? dd.children[0] : dd;
+      var m = !el.children.length && /^(\D{0,2})(\d{1,3}(?:,\d{3})+|\d+)(\D{0,3})$/.exec(el.textContent.trim());
+      if (!m) return;
+      cells.push({ box: dd, el: el, to: +m[2].replace(/,/g, ''), pre: m[1], post: m[3], comma: m[2].indexOf(',') > -1, end: el.textContent });
+    });
+    var countText = function (c, n) { return c.pre + (c.comma ? n.toLocaleString('en-US') : n) + c.post; };
+    var cio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        cio.unobserve(e.target);
+        var c = cells.filter(function (x) { return x.box === e.target; })[0], t0 = performance.now(), dur = 700 + Math.min(c.to, 40) * 12;
+        (function step(now) {
+          var u = Math.min((now - t0) / dur, 1), v = 1 - Math.pow(1 - u, 3);
+          c.el.textContent = countText(c, Math.round(c.to * v));
+          if (u < 1) requestAnimationFrame(step); else c.el.textContent = c.end;
+        })(t0);
+      });
+    }, { threshold: 0.6 });
+    cells.forEach(function (c) { cio.observe(c.box); });
+  }
 })();
 
 // ── 2. search ────────────────────────────────────────────────────────────
@@ -95,7 +122,7 @@
     ['Home', 'Page', at('./')],
     ['Research: every paper and its status', 'Page', at('research.html')],
     ['Peer-reviewed and accepted', 'Research', at('research.html#accepted')],
-    ['Open problems and new records', 'Research', at('research.html#mathematics')],
+    ['Open problems table', 'Research', at('research.html#open-problems')],
     ['GitHub', 'Elsewhere', 'https://github.com/hjyi2027'],
     ['ORCID', 'Elsewhere', 'https://orcid.org/0009-0006-1197-0063'],
     ['LinkedIn', 'Elsewhere', 'https://www.linkedin.com/in/hyunjun-yi-3424573a0/'],
@@ -266,7 +293,311 @@
   }
 })();
 
-// ── 3. homepage ──────────────────────────────────────────────────────────
+// ── 3. research page ─────────────────────────────────────────────────────
+(function () {
+  var main = document.getElementById('main');
+  if (!main) return;
+  var items = Array.prototype.slice.call(main.querySelectorAll('.item[id]'));
+  if (items.length < 8) return;
+  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+  // each entry remembers its section and its own lower-cased text
+  var sec = '', heads = [];
+  Array.prototype.forEach.call(main.children, function (k) {
+    if (k.tagName === 'H2') { sec = k.id || ''; heads.push(k); }
+    else if (k.tagName === 'H3' && k.classList.contains('sub')) heads.push(k);
+    else if (k.classList.contains('item')) {
+      var m = k.querySelector('.meta');
+      k._sec = sec; k._meta = (m ? m.textContent : '').toLowerCase(); k._text = k.textContent.toLowerCase();
+    }
+  });
+  heads.forEach(function (h) {
+    h._label = h.textContent.replace(/\s+/g, ' ').trim().replace(/\.$/, '');
+    h._count = document.createElement('span'); h._count.className = 'h-n'; h.appendChild(h._count);
+  });
+
+  // a map of the page beside the lede: one square a paper, grouped by status.
+  // hovering a square names the paper; choosing one goes to it.
+  var mapBox = main.querySelector('.r-map');
+  if (mapBox) {
+    var CLS = { accepted: 'accepted', 'in-review': 'review', solved: 'solved', 'new-records': 'records', 'new-discoveries': 'discoveries', 'in-revision': 'revision' };
+    var NAME = { accepted: 'Accepted', 'in-review': 'In review' };
+    var groups = [], g = null;
+    Array.prototype.forEach.call(main.children, function (k) {
+      var head = k.tagName === 'H2' || (k.tagName === 'H3' && k.classList.contains('sub'));
+      if (head && CLS[k.id]) { g = { id: k.id, name: NAME[k.id] || k.textContent.trim(), list: [] }; groups.push(g); }
+      else if (head) g = null;
+      else if (g && k.classList.contains('item') && k.id) g.list.push(k);
+    });
+    var capIdle = '<b>' + items.length + ' papers</b>Choose a square to see which paper it is.';
+    var gs = document.createElement('div'); gs.className = 'map-gs';
+    var cap = document.createElement('p'); cap.className = 'map-cap'; cap.setAttribute('aria-live', 'polite'); cap.innerHTML = capIdle;
+    var n = 0;
+    groups.forEach(function (gr) {
+      if (!gr.list.length) return;
+      var wrap = document.createElement('div'); wrap.className = 'map-g ' + CLS[gr.id];
+      var lab = document.createElement('span'); lab.className = 'map-l'; lab.textContent = gr.name;
+      var num = document.createElement('b'); num.textContent = gr.list.length; lab.appendChild(num);
+      var cells = document.createElement('div'); cells.className = 'map-c';
+      gr.list.forEach(function (it) {
+        n++;
+        var a = document.createElement('a'), h = it.querySelector('h3'), title = h ? h.textContent.trim() : it.id, no = (n < 10 ? '0' : '') + n;
+        a.href = '#' + it.id; a.setAttribute('aria-label', title);
+        var say = function () {
+          cap.textContent = '';
+          var b = document.createElement('b'); b.textContent = title; cap.appendChild(b);
+          cap.appendChild(document.createTextNode(no + ' \u00b7 ' + gr.name));
+        };
+        a.addEventListener('pointerenter', say); a.addEventListener('focus', say);
+        a.addEventListener('click', function () { if (it.hidden && window.__showAll) window.__showAll(); });
+        cells.appendChild(a);
+      });
+      wrap.appendChild(lab); wrap.appendChild(cells); gs.appendChild(wrap);
+    });
+    gs.addEventListener('pointerleave', function () { cap.innerHTML = capIdle; });
+    var mh = document.createElement('p'); mh.className = 'map-h'; mh.innerHTML = 'Every paper on this page<span>one square each</span>';
+    mapBox.appendChild(mh); mapBox.appendChild(gs); mapBox.appendChild(cap); mapBox.hidden = false;
+  }
+
+  // the table's status cells become small tags.
+  Array.prototype.forEach.call(document.querySelectorAll('table.problems tbody td:last-child'), function (td) {
+    var parts = td.textContent.split('\u00b7').map(function (p) { return p.trim(); }).filter(Boolean);
+    td.textContent = '';
+    parts.forEach(function (p) { var t = document.createElement('span'); t.className = 'tag' + (/^jmm /i.test(p) ? ' on' : ''); t.textContent = p; td.appendChild(t); });
+  });
+
+  // each entry is written as a title, one record line and an abstract. here the
+  // record line is laid out in parts: status above the title, authorship under
+  // it, and the links as buttons after the abstract. the written line stays in
+  // the page, hidden, so the filter, the search box and a script-free reader
+  // all still use it. an entry that has a highlight card borrows its figure.
+  var WHEN = /^((january|february|march|april|may|june|july|august|september|october|november|december) )?\d{4}$/;
+  var LINK = /^(pdf|openreview|code|doi|zenodo|review thread|arxiv:\S+|earlier version, doi)$/;
+  var WHO = /^(sole author|first author|co-first author|with )/;
+  var figs = {};
+  Array.prototype.forEach.call(document.querySelectorAll('.feature .card'), function (c) {
+    var f = c.querySelector('.fig'); if (f) figs[(c.getAttribute('href') || '').slice(1)] = f;
+  });
+  function make(tag, cls) { var e = document.createElement(tag); e.className = cls; return e; }
+  items.forEach(function (it) {
+    var meta = it.querySelector('.meta'), h = it.querySelector('h3');
+    if (!meta || !h) return;
+    var segs = [[]], top = make('p', 'm-top'), by = make('p', 'm-by'), act = make('p', 'm-act'), when = '';
+    Array.prototype.forEach.call(meta.childNodes, function (n) {
+      if (n.nodeType === 1 && n.classList.contains('badge')) { top.appendChild(n.cloneNode(true)); return; }
+      if (n.nodeType !== 3) { segs[segs.length - 1].push(n.cloneNode(true)); return; }
+      n.nodeValue.split('·').forEach(function (part, i) {
+        if (i) segs.push([]);
+        if (part) segs[segs.length - 1].push(document.createTextNode(part));
+      });
+    });
+    segs.forEach(function (seg) {
+      var text = seg.map(function (n) { return n.textContent; }).join('').replace(/\s+/g, ' ').trim();
+      if (!text) return;
+      while (seg.length && seg[0].nodeType === 3 && !seg[0].nodeValue.trim()) seg.shift();
+      while (seg.length && seg[seg.length - 1].nodeType === 3 && !seg[seg.length - 1].nodeValue.trim()) seg.pop();
+      var low = text.toLowerCase(), first = seg[0], last = seg[seg.length - 1];
+      if (first.nodeType === 3) first.nodeValue = first.nodeValue.replace(/^\s+/, '');
+      if (last.nodeType === 3) last.nodeValue = last.nodeValue.replace(/\s+$/, '');
+      var link = seg.filter(function (n) { return n.nodeType === 1 && n.tagName === 'A'; })[0];
+      if (WHEN.test(low)) when = text;
+      else if (link && LINK.test(low)) { link.className = 'act'; link.textContent = text; act.appendChild(link); }
+      else if (WHO.test(low)) { if (by.childNodes.length) by.appendChild(document.createTextNode(' · ')); seg.forEach(function (n) { by.appendChild(n); }); }
+      else {
+        var st = make('span', 'm-st');
+        if (first.nodeType === 1 && first.tagName === 'A' && /^accepted$/i.test(first.textContent)) first.className = 'chip';
+        else if (first.nodeType === 3 && /^Accepted\b/.test(first.nodeValue)) {
+          var chip = make('span', 'chip'); chip.textContent = 'Accepted'; st.appendChild(chip);
+          first.nodeValue = first.nodeValue.slice(8);
+        }
+        seg.forEach(function (n) { st.appendChild(n); });
+        // "accepted, venue" reads as chip then venue; drop the comma that joined them
+        var after = st.firstChild && st.firstChild.nextSibling;
+        if (st.firstChild.className === 'chip' && after && after.nodeType === 3) after.nodeValue = after.nodeValue.replace(/^,?\s*/, '');
+        top.appendChild(st);
+      }
+    });
+    if (when) { var d = make('span', 'm-date'); d.textContent = when; top.appendChild(d); }
+    it.insertBefore(top, h);
+    if (by.childNodes.length) it.insertBefore(by, h.nextSibling);
+    if (act.childNodes.length) it.appendChild(act);
+    meta.hidden = true; it.classList.add('rich');
+    if (figs[it.id]) { var t = figs[it.id].cloneNode(true); t.classList.add('thumb'); it.insertBefore(t, top); it.classList.add('has-fig'); }
+  });
+
+  items.forEach(function (it) {
+    // a copyable link under the entry number
+    var a = document.createElement('a'); a.className = 'pl'; a.href = '#' + it.id; a.textContent = 'Link';
+    a.setAttribute('aria-label', 'Copy a link to this entry');
+    a.addEventListener('click', function (e) {
+      if (!navigator.clipboard || !navigator.clipboard.writeText) return;   // falls back to a plain anchor jump
+      e.preventDefault();
+      navigator.clipboard.writeText(location.origin + location.pathname + '#' + it.id).then(function () {
+        a.textContent = 'Copied'; a.classList.add('done');
+        setTimeout(function () { a.textContent = 'Link'; a.classList.remove('done'); }, 1400);
+      }, function () { location.hash = it.id; });
+    });
+    it.appendChild(a);
+    // in the titles-only view, each entry opens its own abstract
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'ex'; b.textContent = 'Abstract'; b.setAttribute('aria-expanded', 'false');
+    b.addEventListener('click', function () { unfold(it, !it.classList.contains('open')); });
+    it._ex = b; it.appendChild(b);
+  });
+  function unfold(it, yes) { it.classList.toggle('open', yes); it._ex.setAttribute('aria-expanded', yes ? 'true' : 'false'); it._ex.textContent = yes ? 'Close' : 'Abstract'; }
+
+  // filter: one free-text box, one row of venue chips, one view switch
+  var chips = [
+    ['All', function () { return true; }],
+    ['NeurIPS', function (i) { return /neurips/.test(i._meta); }],
+    ['WACV', function (i) { return /wacv/.test(i._meta); }],
+    ['CoRL', function (i) { return /corl/.test(i._meta); }],
+    ['JMM', function (i) { return /jmm/.test(i._meta); }],
+    ['Mathematics', function (i) { return i._sec === 'mathematics'; }],
+    ['Sole author', function (i) { return /sole author/.test(i._meta); }],
+    ['First author', function (i) { return /first author/.test(i._meta); }]
+  ];
+  var box = document.createElement('div'); box.className = 'filter'; box.setAttribute('role', 'search');
+  box.innerHTML = '<div class="f-field"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>' +
+    '<input type="search" placeholder="Filter by title, venue or any word" autocomplete="off" spellcheck="false" aria-label="Filter the entries">' +
+    '<span class="f-where" aria-hidden="true"></span><kbd class="f-key">/</kbd><button type="button" class="f-clear" aria-label="Clear the filter" hidden>&times;</button></div>' +
+    '<p class="f-n" aria-live="polite"></p>' +
+    '<div class="f-view" role="group" aria-label="How much of each entry to show"><button type="button" aria-pressed="true">Full</button><button type="button" aria-pressed="false">Titles</button></div>' +
+    '<div class="f-chips" role="group" aria-label="Filter by venue or authorship"></div>' +
+    '<span class="f-meter" aria-hidden="true"><i></i></span>';
+  var input = box.querySelector('input'), row = box.querySelector('.f-chips'), note = box.querySelector('.f-n'), cur = 0;
+  var views = box.querySelectorAll('.f-view button'), wipe = box.querySelector('.f-clear'), meter = box.querySelector('.f-meter i');
+  chips.forEach(function (c, k) {
+    var n = items.filter(c[1]).length; if (!n) return;
+    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', k ? 'false' : 'true');
+    b.innerHTML = c[0] + '<i>' + n + '</i>';
+    b.addEventListener('click', function () { cur = k; apply(); });
+    c[2] = b; row.appendChild(b);
+  });
+  // a count that names a venue sets that venue's chip on the way to the list
+  Array.prototype.forEach.call(main.querySelectorAll('[data-chip]'), function (a) {
+    a.addEventListener('click', function () {
+      for (var k = 0; k < chips.length; k++) if (chips[k][0] === a.getAttribute('data-chip') && chips[k][2]) { cur = k; input.value = ''; apply(); }
+    });
+  });
+  var anchor = main.querySelector('.jump') || main.querySelector('.facts');
+  if (anchor) anchor.parentNode.insertBefore(box, anchor.nextSibling);
+
+  // matched words are tinted where they stand, without touching the page's markup
+  var paint = window.CSS && CSS.highlights && window.Highlight && document.createTreeWalker;
+  function tint(words) {
+    if (!paint) return;
+    CSS.highlights.delete('find');
+    if (!words.length) return;
+    var ranges = [];
+    items.forEach(function (it) {
+      if (it.hidden || ranges.length > 1500) return;
+      Array.prototype.forEach.call(it.querySelectorAll('h3, p:not(.meta)'), function (el) {
+        var walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), node;
+        while ((node = walk.nextNode())) {
+          var low = node.nodeValue.toLowerCase();
+          words.forEach(function (w) {
+            for (var p = low.indexOf(w); p > -1; p = low.indexOf(w, p + w.length)) {
+              var r = document.createRange(); r.setStart(node, p); r.setEnd(node, p + w.length); ranges.push(r);
+            }
+          });
+        }
+      });
+    });
+    if (ranges.length) CSS.highlights.set('find', new (Function.prototype.bind.apply(Highlight, [null].concat(ranges)))());
+  }
+  var keys = window.matchMedia('(hover: hover)').matches;
+  function apply() {
+    var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), active = !!words.length || cur !== 0, n = 0;
+    var hit = function (it) { return words.every(function (w) { return it._text.indexOf(w) > -1; }); };
+    chips.forEach(function (c, k) {
+      if (!c[2]) return;
+      c[2].setAttribute('aria-pressed', k === cur ? 'true' : 'false');
+      var m = items.filter(function (it) { return c[1](it) && hit(it); }).length;        // each chip counts what it would show now
+      c[2].lastChild.textContent = m; c[2].classList.toggle('none', !m);
+    });
+    main.classList.toggle('filtering', active);
+    items.forEach(function (it) {
+      var ok = chips[cur][1](it) && hit(it);
+      it.hidden = !ok; if (ok) { n++; if (active) it.classList.add('in'); }
+    });
+    // a heading stays only while something under it does, and carries the count
+    var h2 = null, h3 = null;
+    Array.prototype.forEach.call(main.children, function (k) {
+      if (k.tagName === 'H2') { h2 = k; h3 = null; k._n = 0; }
+      else if (k.tagName === 'H3' && k.classList.contains('sub')) { h3 = k; k._n = 0; }
+      else if (k.classList.contains('item') && !k.hidden) { if (h2) h2._n++; if (h3) h3._n++; }
+    });
+    heads.forEach(function (h) { h.hidden = active && !h._n; if (active) h.classList.add('in'); if (h._count) h._count.textContent = h._n; });
+    note.innerHTML = active
+      ? '<b>' + n + '</b> of ' + items.length + (n ? '' : ', nothing matches') + '<button type="button">Clear</button>'
+      : '<b>' + items.length + '</b> entries';
+    var clr = note.querySelector('button');
+    if (clr) clr.addEventListener('click', function () { showAll(); input.focus(); });
+    wipe.hidden = !input.value; box.querySelector('.f-key').hidden = !keys || !!input.value;
+    meter.style.setProperty('--f', n / items.length); box.classList.toggle('on', active);
+    tint(words);
+  }
+  wipe.addEventListener('click', function () { input.value = ''; apply(); input.focus(); });
+  function showAll() { input.value = ''; cur = 0; apply(); }
+  window.__showAll = showAll;                                 // the search box calls this before jumping to a hidden entry
+  input.addEventListener('input', apply);
+  document.addEventListener('keydown', function (e) {
+    var t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
+    if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); input.focus(); input.select(); }
+    else if (e.key === 'Escape' && t === input) { showAll(); input.blur(); }
+  });
+  apply();
+
+  // titles only: remembered between visits; an entry linked by its #id arrives open
+  function compact(yes) {
+    main.classList.toggle('compact', yes);
+    views[0].setAttribute('aria-pressed', yes ? 'false' : 'true'); views[1].setAttribute('aria-pressed', yes ? 'true' : 'false');
+    if (!yes) items.forEach(function (it) { if (it.classList.contains('open')) unfold(it, false); });
+    else aim();
+  }
+  function aim() {
+    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (el && el._ex && main.classList.contains('compact')) unfold(el, true);
+  }
+  Array.prototype.forEach.call(views, function (b, k) {
+    b.addEventListener('click', function () { compact(k === 1); store.set('hy:view', k === 1 ? 'compact' : 'full'); });
+  });
+  // on wide screens the toolbar follows the reader down the list
+  var pinned = false, pinQ = false;
+  function pin() {
+    pinQ = false;
+    var y = getComputedStyle(box).position === 'sticky' && box.getBoundingClientRect().top <= parseFloat(getComputedStyle(box).top) + 1 && window.scrollY > 40;
+    if (y !== pinned) { pinned = y; box.classList.toggle('stuck', y); }
+  }
+  window.addEventListener('scroll', function () { if (!pinQ) { pinQ = true; requestAnimationFrame(pin); } }, { passive: true });
+  pin();
+  window.addEventListener('hashchange', aim);
+  if (store.get('hy:view') === 'compact') compact(true);
+
+  // section rail: marks the section in view
+  var marks = heads.filter(function (h) { return h.id; });
+  if (marks.length < 3) return;
+  var rail = document.createElement('div'); rail.className = 'rail'; rail.setAttribute('role', 'navigation'); rail.setAttribute('aria-label', 'Sections of this page');
+  var short = { accepted: 'Accepted', mathematics: 'Mathematics' }, where = box.querySelector('.f-where');
+  var links = marks.map(function (h) {
+    var a = document.createElement('a'); a.href = '#' + h.id; a.textContent = short[h.id] || h._label;
+    if (h.tagName === 'H3') a.className = 'sub';
+    rail.appendChild(a); return a;
+  });
+  document.body.appendChild(rail);
+  var queued = false;
+  function spy() {
+    queued = false; var on = -1;
+    for (var k = 0; k < marks.length; k++) { if (!marks[k].hidden && marks[k].getBoundingClientRect().top < 260) on = k; }
+    where.textContent = on > -1 ? links[on].textContent : '';
+    links.forEach(function (a, k) { a.classList.toggle('on', k === on); if (k === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  }
+  window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+  spy();
+})();
+
+// ── 4. homepage ──────────────────────────────────────────────────────────
 (function () {
   if (!document.documentElement.classList.contains('home')) return;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
