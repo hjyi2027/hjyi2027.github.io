@@ -439,7 +439,8 @@
       }, function () { location.hash = it.id; });
     });
     it.appendChild(a);
-    // in the titles-only view, each entry opens its own abstract
+    // in the titles-only view, each entry opens its own abstract (if it has one yet)
+    if (!it.querySelector(':scope > p:not([class])')) return;
     var b = document.createElement('button'); b.type = 'button'; b.className = 'ex'; b.textContent = 'Abstract'; b.setAttribute('aria-expanded', 'false');
     b.addEventListener('click', function () { unfold(it, !it.classList.contains('open')); });
     it._ex = b; it.appendChild(b);
