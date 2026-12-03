@@ -453,6 +453,7 @@
     ['NeurIPS', function (i) { return /neurips/.test(i._meta); }],
     ['WACV', function (i) { return /wacv/.test(i._meta); }],
     ['CoRL', function (i) { return /corl/.test(i._meta); }],
+    ['AAAI', function (i) { return /aaai/.test(i._meta); }],
     ['JMM', function (i) { return /jmm/.test(i._meta); }],
     ['Mathematics', function (i) { return i._sec === 'mathematics'; }],
     ['Sole author', function (i) { return /sole author/.test(i._meta); }],

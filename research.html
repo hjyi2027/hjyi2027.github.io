@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2026-12-03">
+<link rel="stylesheet" href="style.css?v=2026-12-03b">
 <script>document.documentElement.classList.add('js-reveal')</script>
 </head>
 <body>
@@ -52,8 +52,8 @@
   <div><dt>Open problems and questions settled</dt><dd><a href="#open-problems">9</a></dd></div>
   <div><dt>New records</dt><dd><a href="#new-records">7</a></dd></div>
   <div><dt>JMM 2027 talks accepted</dt><dd><a href="#mathematics" data-chip="JMM">3</a></dd></div>
-  <div class="span2"><dt>Other acceptances: ACM SAC 2027, FSML 2026, and WACV and CoRL workshops</dt><dd><a href="#accepted">23</a></dd></div>
-  <div class="total"><dt>Papers in total</dt><dd><a href="#accepted">46</a></dd></div>
+  <div class="span2"><dt>Other acceptances: ACM SAC 2027, FSML 2026, and AAAI, WACV and CoRL workshops</dt><dd><a href="#accepted">26</a></dd></div>
+  <div class="total"><dt>Papers in total</dt><dd><a href="#accepted">49</a></dd></div>
 </dl>
 <div class="feat-head"><p class="num">Highlights</p><a class="link" href="#accepted">All entries <span class="arrow down" aria-hidden="true">&darr;</span></a></div>
 <div class="feature">
@@ -145,6 +145,24 @@
 <div class="item" id="p2-quantile">
   <h3>How one outlier pins the P2 streaming quantile estimator: Guard capture, catapults, and slow relaxation</h3>
   <p class="meta">2026 &middot; With Jeremy Barreto, Sofoklis Chatzizisis, Bryan Bu, Andrew Cai, Tanav Vura and Sai Anand &middot; Accepted as a full paper, ACM Symposium on Applied Computing (SAC 2027), Gwangju, April 2027</p>
+</div>
+
+<div class="item" id="who-wrote-reference">
+  <h3>Who wrote the reference? Writer identity outscores musical content in MusicCaps captioning metrics</h3>
+  <p class="meta">2026 &middot; First author, with Ryan David, Daniel Fu and Bryan Bu &middot; Accepted, AAAI 2027 EAIM workshop</p>
+  <p>Music captioning models are compared on MusicCaps by BLEU, METEOR, ROUGE-L and BERTScore against one reference caption per clip, each written by one of ten musicians. Those scores mostly measure whose writing a caption resembles. One training caption, used for all 2,839 test clips with no audio input, beats the published supervised LP-MusicCaps model on every reported metric (METEOR 23.6 against 20.6). The paper proposes same-writer discrimination, which counts how often a caption scores higher against its own reference than against references the same annotator wrote for other clips. Any caption that depends only on the annotator scores exactly 0.5, and the released models score 0.565 and 0.639.</p>
+</div>
+
+<div class="item" id="scored-secure">
+  <h3>Scored secure, acted for the attacker: Rescoring the released AgentDojo runs</h3>
+  <p class="meta">2026 &middot; First author, with Daniel Fu, Bryan Bu and June Young Kim &middot; Accepted, AAAI 2027 SAFE workshop</p>
+  <p>AgentDojo is a widely used prompt-injection benchmark for tool-using agents, and defense papers compare its targeted attack success rate. The paper re-executes the logged tool calls of all 35,875 user-task runs that the benchmark&rsquo;s authors released for 29 pipelines, reproducing 98.9% of the logged labels, and rescores them under all seven benchmark versions. Of the 16,048 attacked runs scored secure, 440 contain an executed call that acts for the attacker, such as sending it mail, money or data. These runs are 11.7% of all hijacked runs and raise single-pipeline attack success rates by up to 8.1 points. The paper recommends reporting an action-level rate beside the attack success rate, and stating the benchmark version.</p>
+</div>
+
+<div class="item" id="group-aware-consensus">
+  <h3>Group-aware consensus without the groups: Auditing how a publicly sourced AI constitution was selected</h3>
+  <p class="meta">2026 &middot; First author, with Bryan Bu, Daniel Fu and Ryan David &middot; Accepted for a short talk, AAAI 2027 SC4AI workshop</p>
+  <p>Collective Constitutional AI asked about 1,000 Americans to write and vote on rules for a chatbot. It built a public constitution from the statements with the highest group-aware consensus, which multiplies the agreement rates of opinion groups found by clustering the votes. The released notebook clusters a vote matrix sorted by participant identifier and writes the labels into a table kept in export order, so the groups no longer follow participants&rsquo; opinions: their agreement with a correct reconstruction is at chance level (Cohen&rsquo;s &kappa; = &minus;0.04). With groups independent of the votes, a statement&rsquo;s expected score depends only on its agreement rate and its number of viewers. Re-attaching the labels swaps 11 of the 116 shortlisted statements. The rule is fragile even when implemented correctly: the clustering seed decides whether there are two, three or four groups, and one added agree vote can push a statement out of the selection.</p>
 </div>
 
 <div class="item" id="lost-before-attack">
@@ -479,6 +497,6 @@
     <a href="#">Back to top <span aria-hidden="true">&uarr;</span></a>
   </div>
 </footer>
-<script src="site.js?v=2026-12-03" defer></script>
+<script src="site.js?v=2026-12-03b" defer></script>
 </body>
 </html>
