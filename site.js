@@ -900,8 +900,8 @@
     // the picture is exposed by 1.4 s and in focus by 2.4 s; the push keeps going, slower, to 9 s.
     // as the hero scrolls away the camera moves in again (pz) while the picture dims (out)
     var o = clock - (quick ? 4.6 : 0), open = quick ? 0 : 1 - smooth(0.3, 2.4, clock), push = quick ? 0 : 1 - smooth(0, 9, clock);
-    var expo = quick ? smooth(0, 1.1, o) : smooth(0.1, 1.4, clock), hz = quick ? smooth(0, 1.4, o) : smooth(0.2, 2.5, clock), hdr = 3.8 + 14 * open + 8 * out;
-    var D = Math.max(1.7, D0 + 0.8 * push * push - 1.1 * pz), F = D - (zf * (1 - att) + 2.3 * open + 1.5 * out), A = (13 * (1 - 0.55 * att) + 10 * open + 6 * out) * dpr;
+    var expo = quick ? smooth(0, 1.1, o) : smooth(0.1, 1.4, clock), hz = quick ? smooth(0, 1.4, o) : smooth(0.2, 2.5, clock), hdr = 9 - 5.2 * att + 8.8 * open + 8 * out;
+    var D = Math.max(1.7, D0 + 0.8 * push * push - 1.1 * pz), F = D - (zf * (1 - att) + 2.3 * open + 1.5 * out), A = ((28 - 5 * open) * (1 - 0.7911 * att) + 6 * out) * dpr;
     // the camera moves in on a point off the object's middle, on the side away from the text,
     // so the object grows into the empty part of the frame (right on a wide screen, down in the band)
     kx = Math.max(0, D0 / D - 1) * 1.6 * unit; ky = band ? kx : 0; if (band) kx = 0;
@@ -917,6 +917,8 @@
       SC[i] = Math.min(60 * dpr, A * Math.abs(1 - F / d));
       SF[i] = 0.4 + 0.6 * smooth(-1.1, 1.1, z2);                                                      // lights on the far side are dimmer
     }
+    // the lit triangle is the subject: its three points stay sharp wherever they lie
+    if (tri && triA > 0) for (j = 0; j < 3; j++) SC[tri[j]] *= 1 - 0.85 * triA;
     // a low haze of light behind the object: the light that comes up behind the title
     I = 0.1 * hz * (1 - 0.9 * out);
     if (I > 0.001) oval(cx + kx + 0.1 * unit, cy + ky - 0.12 * unit, 3.0 * unit, 2.0 * unit, HAZE[0] * I, HAZE[1] * I, HAZE[2] * I, -1);
