@@ -433,10 +433,10 @@ main.filtering .feat-head{display:none}
 /* a second tier: six more, three across */
 .feature:has(+ .feature){margin-bottom:44px}
 .feature + .feature{margin-top:0}
-.feature.more{grid-template-columns:repeat(3,1fr);gap:36px 20px}
+.feature.more{grid-template-columns:repeat(4,1fr);gap:36px 20px}
 .feature.more .fig{border-radius:16px}
 .feature.more .c-m{margin-top:14px}
-.feature.more .c-t{font-size:clamp(23px,2.2vw,27px);line-height:1.1}
+.feature.more .c-t{font-size:clamp(20px,1.7vw,23px);line-height:1.12}
 .fig .acf rect,.fig .lk{fill:var(--accent)}
 .fig .sq{fill:var(--fg)}
 .fig .sq.lo{fill-opacity:.28}
