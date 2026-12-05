@@ -3,7 +3,7 @@
 //   1. shared: reveals, clock, copy button, counts
 //   2. search: one box that reaches every page, section and paper
 //   3. research page: filter, titles-only view, section rail, copyable links
-//   4. homepage: the hero figure
+//   4. homepage: the hero figure, filmed
 
 // ── 1. shared ────────────────────────────────────────────────────────────
 (function () {
@@ -231,7 +231,7 @@
   function close() {
     if (pal.hidden) return;
     pal.hidden = true; document.documentElement.classList.remove('pal-open');
-    if (back && back.focus) back.focus();
+    if (back && back.focus) back.focus({ preventScroll: true });
   }
   function go(e) {
     var to = new URL(e.u, location.href), same = to.origin === location.origin && to.pathname === location.pathname && to.hash;
@@ -280,10 +280,17 @@
       menu.hidden = !open; mb.setAttribute('aria-expanded', open ? 'true' : 'false');
       mb.firstChild.textContent = open ? 'Close' : 'Menu';
       root.classList.toggle('menu-open', open);
-      if (open) { var first = menu.querySelector('a'); if (first) first.focus(); } else if (refocus) mb.focus();
+      if (open) { var first = menu.querySelector('a'); if (first) first.focus(); } else if (refocus) mb.focus({ preventScroll: true });
     };
     mb.addEventListener('click', function () { setMenu(menu.hidden); });
-    menu.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a')) setMenu(false); });
+    menu.addEventListener('click', function (e) {
+      var a = e.target.closest && e.target.closest('a');
+      if (!a) return;
+      var away = /^https?:$/.test(a.protocol) && !a.target && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey &&
+        !(a.hash && a.pathname === location.pathname && a.search === location.search);
+      if (!away) setMenu(false);
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted && !menu.hidden) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) setMenu(false, true); });
     if (window.matchMedia) {
       var wide = window.matchMedia('(min-width: 761px)'), shut = function () { if (wide.matches && !menu.hidden) setMenu(false); };
@@ -535,18 +542,20 @@
       ? '<b>' + n + '</b> of ' + items.length + (n ? '' : ', nothing matches') + '<button type="button">Clear</button>'
       : '<b>' + items.length + '</b> entries';
     var clr = note.querySelector('button');
-    if (clr) clr.addEventListener('click', function () { showAll(); input.focus(); });
+    if (clr) clr.addEventListener('click', function () { showAll(); focusBox(); });
     wipe.hidden = !input.value; box.querySelector('.f-key').hidden = !keys || !!input.value;
     meter.style.setProperty('--f', n / items.length); box.classList.toggle('on', active);
     tint(words);
   }
-  wipe.addEventListener('click', function () { input.value = ''; apply(); input.focus(); });
+  // focus the field; scroll to it only if it is off screen (it sits inside the scroll padding)
+  function focusBox() { var q = input.getBoundingClientRect(); input.focus({ preventScroll: q.top >= 0 && q.bottom <= window.innerHeight }); }
+  wipe.addEventListener('click', function () { input.value = ''; apply(); focusBox(); });
   function showAll() { input.value = ''; cur = 0; apply(); }
   window.__showAll = showAll;                                 // the search box calls this before jumping to a hidden entry
   input.addEventListener('input', apply);
   document.addEventListener('keydown', function (e) {
     var t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
-    if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); input.focus(); input.select(); }
+    if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); focusBox(); input.select(); }
     else if (e.key === 'Escape' && t === input) { showAll(); input.blur(); }
   });
   apply();
@@ -600,144 +609,494 @@
 })();
 
 // ── 4. homepage ──────────────────────────────────────────────────────────
+// the hero figure, filmed. the object is the largest isosceles set in nine
+// dimensions: the 45 edge midpoints of a regular simplex with ten vertices, and
+// its centroid, 46 points. any three of them form an isosceles triangle, and one
+// such triangle is lit at a time. what is drawn is an orthogonal shadow of the
+// set in three dimensions (the ten vertices fall on two regular pentagons, one
+// turned 18 degrees against the other, so no two of the 46 points coincide),
+// seen through a lens: every point is a light, sharp where the focus lies and a
+// soft disc away from it.
+// at rest the focus lies on the lit triangle, and is pulled slowly to each new
+// one; the rest of the object falls away into soft discs (upright ovals, as an
+// anamorphic lens draws them) and the drawing's three labels stay up, dimmed.
+// the pointer is attention: near the object the lens stops down, everything
+// comes sharp, and the labels come up in full. a drag turns it; a press pushes
+// the nearest points away for a moment and sends one wave of light through the
+// set. as the page scrolls away the camera moves in while the picture dims, and
+// the labels go with it. hand-written webgl, no library. with reduced motion it
+// draws one still frame; without webgl (or without script) the stylesheet shows a
+// still of the same picture.
 (function () {
-  if (!document.documentElement.classList.contains('home')) return;
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // the hero figure: the largest isosceles set in nine dimensions. it is the 45
-  // edge midpoints of a regular simplex plus the simplex's centroid, 46 points,
-  // drawn turning in projection. any three of them form an isosceles triangle,
-  // and the figure marks one such triangle at a time.
-  // plain canvas 2d, no library. with reduced motion it draws one still frame.
+  var root = document.documentElement;
+  if (!root.classList.contains('home')) return;
   var cv = document.querySelector('canvas.field');
   if (!cv) return;
-  var host = cv.closest('.hero') || cv.parentNode;
-  var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, on = true, raf = 0;
-  var D = 10, i, j, k;
-  // a seeded generator, so the figure opens the same way on every visit
-  var seed = 20261105;
-  function rnd() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
-  // three orthonormal directions inside the simplex's own hyperplane
-  var ax = [];
-  for (k = 0; k < 3; k++) {
-    var v = [], m = 0, n = 0;
-    for (i = 0; i < D; i++) { v[i] = rnd() - 0.5; m += v[i]; }
-    for (i = 0; i < D; i++) v[i] -= m / D;
-    for (j = 0; j < k; j++) { var dot = 0; for (i = 0; i < D; i++) dot += v[i] * ax[j][i]; for (i = 0; i < D; i++) v[i] -= dot * ax[j][i]; }
-    for (i = 0; i < D; i++) n += v[i] * v[i];
-    n = Math.sqrt(n); for (i = 0; i < D; i++) v[i] /= n;
-    ax.push(v);
-  }
-  var pairs = []; for (i = 0; i < D; i++) for (j = i + 1; j < D; j++) pairs.push([i, j]);
-  var speed = [0.11, -0.07, 0.05, 0.09, -0.04];      // radians a second, one per coordinate plane
-  var P = [], M = [], tiltX = 0, tiltY = 0, aimX = 0, aimY = 0;
-  var hl = { a: 3, b: 17, t0: -1e9 }, lead = null, lead2 = null, HOLD = 4.2;
+  root.classList.add('filmed');
+  var fig = cv.parentNode, hero = cv.closest('.hero') || fig, inner = hero.querySelector('.hero-in') || hero;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var gl = null;
+  try { gl = cv.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false }); } catch (err) {}
+  if (!gl) { hero.classList.add('flat'); return; }             // no webgl: the stylesheet shows a still of the figure
 
+  function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
+  function smooth(a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); }
+  // a seeded generator, so the triangles come in the same order on every visit
+  var seed = 20261205;
+  function rnd() { seed = (seed + 0x6D2B79F5) | 0; var t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }
+
+  // the object. points 0 to 44 are the edge midpoints, 45 is the centroid, 46 to 55
+  // are the ten vertices of the simplex, which are scaffolding and not in the set.
+  var N = 56, SET = 46;
+  var PX = new Float32Array(N), PY = new Float32Array(N), PZ = new Float32Array(N), EI = [], EJ = [];
+  (function () {
+    var vx = [], vy = [], vz = [], a, i, j, k, n = 0, h = Math.SQRT1_2;
+    for (k = 0; k < 5; k++) {
+      a = k * Math.PI * 0.4 + 0.3; vx[k] = Math.cos(a); vy[k] = h; vz[k] = Math.sin(a);
+      a += Math.PI / 10; vx[k + 5] = Math.cos(a); vy[k + 5] = -h; vz[k + 5] = Math.sin(a);
+    }
+    for (i = 0; i < 10; i++) for (j = i + 1; j < 10; j++) { PX[n] = (vx[i] + vx[j]) / 2; PY[n] = (vy[i] + vy[j]) / 2; PZ[n] = (vz[i] + vz[j]) / 2; EI[n] = i; EJ[n] = j; n++; }
+    for (i = 0; i < 10; i++) { PX[46 + i] = vx[i]; PY[46 + i] = vy[i]; PZ[46 + i] = vz[i]; }
+  })();
+  // squared distance in nine dimensions between two points of the set, for a simplex of
+  // edge length root 2: 0.4 to the centroid, 0.5 between midpoints of edges that share
+  // a vertex, 1 between midpoints of edges that do not. so every midpoint is as far from
+  // the centroid as every other, and three midpoints have only two lengths to share
+  // among three sides: any three points of the set have two equal sides.
+  function far(a, b) { if (a === 45 || b === 45) return 0.4; return (EI[a] === EI[b] || EI[a] === EJ[b] || EJ[a] === EI[b] || EJ[a] === EJ[b]) ? 0.5 : 1; }
+
+  // webgl: one batch of quads, drawn additively. a quad is a light (a soft core or a
+  // disc of confusion), a line with a soft profile, or a flat fill.
+  var MAXQ = 420, data = new Float32Array(MAXQ * 32), nq = 0, prog, buf, ibuf, uRes, uSize, uFade, ready = false;
+  var VS = 'attribute vec2 p;attribute vec2 q;attribute vec4 c;uniform vec2 r;varying vec2 u;varying vec4 k;void main(){u=q;k=c;gl_Position=vec4(p.x/r.x*2.-1.,1.-p.y/r.y*2.,0.,1.);}';
+  var FS = '#ifdef GL_FRAGMENT_PRECISION_HIGH\nprecision highp float;\n#else\nprecision mediump float;\n#endif\nvarying vec2 u;varying vec4 k;uniform vec2 s;uniform float f;void main(){' +
+    'float d=length(u);' +
+    'float g=exp(-d*d*3.4)*(1.-smoothstep(.55,1.,d));' +                        // a soft core
+    'float o=1.-smoothstep(.6,1.,d);' +                                      // a disc of confusion, flat with a soft edge
+    'float m=mix(g,o,clamp(k.a,0.,1.));' +
+    'vec2 x=gl_FragCoord.xy;' +
+    'float v=smoothstep(0.,f,x.y)*smoothstep(0.,f,x.x)*smoothstep(0.,f,s.x-x.x);' +   // the light dies away before the sides and the foot of the canvas
+    'float n=fract(sin(dot(x,vec2(12.9898,78.233)))*43758.5453)-.5;' +     // the haze is dithered so it cannot band
+    'gl_FragColor=vec4(k.rgb*m*v+step(k.a,-.5)*n/255.,1.);}';
+  function setup() {
+    function sh(type, src) { var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
+    var a = sh(gl.VERTEX_SHADER, VS), b = sh(gl.FRAGMENT_SHADER, FS), idx, l, i;
+    if (!a || !b) return false;
+    prog = gl.createProgram(); gl.attachShader(prog, a); gl.attachShader(prog, b);
+    gl.bindAttribLocation(prog, 0, 'p'); gl.bindAttribLocation(prog, 1, 'q'); gl.bindAttribLocation(prog, 2, 'c');
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return false;
+    gl.useProgram(prog); uRes = gl.getUniformLocation(prog, 'r'); uSize = gl.getUniformLocation(prog, 's'); uFade = gl.getUniformLocation(prog, 'f');
+    buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data.byteLength, gl.DYNAMIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 32, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 32, 8);
+    gl.enableVertexAttribArray(2); gl.vertexAttribPointer(2, 4, gl.FLOAT, false, 32, 16);
+    idx = new Uint16Array(MAXQ * 6);
+    for (i = 0; i < MAXQ; i++) { l = i * 4; idx[i * 6] = l; idx[i * 6 + 1] = l + 1; idx[i * 6 + 2] = l + 2; idx[i * 6 + 3] = l + 2; idx[i * 6 + 4] = l + 1; idx[i * 6 + 5] = l + 3; }
+    ibuf = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, ibuf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW);
+    gl.disable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE);
+    return true;
+  }
+  function vert(o, x, y, u, v, r, g, b, a) { data[o] = x; data[o + 1] = y; data[o + 2] = u; data[o + 3] = v; data[o + 4] = r; data[o + 5] = g; data[o + 6] = b; data[o + 7] = a; }
+  function oval(x, y, rx, ry, r, g, b, a) {
+    if (nq >= MAXQ) return;
+    var o = nq * 32;
+    vert(o, x - rx, y - ry, -1, -1, r, g, b, a); vert(o + 8, x + rx, y - ry, 1, -1, r, g, b, a);
+    vert(o + 16, x - rx, y + ry, -1, 1, r, g, b, a); vert(o + 24, x + rx, y + ry, 1, 1, r, g, b, a);
+    nq++;
+  }
+  function disc(x, y, rad, r, g, b, a) { oval(x, y, rad, rad, r, g, b, a); }
+  // a line from a to b with half-widths wa and wb and brightness ia and ib at its ends
+  function seg(ax, ay, bx, by, wa, wb, col, ia, ib, a) {
+    if (nq >= MAXQ) return;
+    var dx = bx - ax, dy = by - ay, l = Math.sqrt(dx * dx + dy * dy);
+    if (l < 0.5) return;
+    var nx = -dy / l, ny = dx / l, o = nq * 32;
+    vert(o, ax + nx * wa, ay + ny * wa, 0, -1, col[0] * ia, col[1] * ia, col[2] * ia, a); vert(o + 8, bx + nx * wb, by + ny * wb, 0, -1, col[0] * ib, col[1] * ib, col[2] * ib, a);
+    vert(o + 16, ax - nx * wa, ay - ny * wa, 0, 1, col[0] * ia, col[1] * ia, col[2] * ia, a); vert(o + 24, bx - nx * wb, by - ny * wb, 0, 1, col[0] * ib, col[1] * ib, col[2] * ib, a);
+    nq++;
+  }
+  // a line as the lens sees it: a hairline in focus, wider and fainter with the circle of confusion at each end
+  function line(a, b, col, I) {
+    var w = 1.35 * dpr, ca = SC[a], cb = SC[b];
+    seg(SX[a], SY[a], SX[b], SY[b], w + ca * 0.9, w + cb * 0.9, col, I * SF[a] * w / (w + ca * 0.9), I * SF[b] * w / (w + cb * 0.9), clamp((ca + cb) / (10 * dpr), 0, 1) * 0.7);
+  }
+  // a point light of core radius r0 seen with a circle of confusion c. it holds its
+  // brightness while the disc is small, then thins out as the disc grows.
+  function light(x, y, r0, c, col, I, hdr) {
+    var rr = r0 * r0 + c * c, gain = Math.min(1, hdr * r0 * r0 / rr) * I;
+    if (gain < 0.004) return;
+    var a = clamp((c - 0.5 * r0) / (2.2 * r0), 0, 1), R = Math.sqrt(rr) * (2.3 - 1.25 * a);
+    // a point in focus stays round; a disc of confusion is drawn as an upright oval
+    oval(x, y, R * (1 - 0.22 * a), R, col[0] * gain, col[1] * gain, col[2] * gain, a);
+  }
+
+  // state
+  var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, kx = 0, ky = 0, unit = 100, band = false, bg = [0.035, 0.039, 0.047];
+  var D0 = 3.2, TILT = 0.5, ROLL = 0.3, TURN = 0.05, HOLD = 8;
+  var SX = new Float32Array(N), SY = new Float32Array(N), SC = new Float32Array(N), SS = new Float32Array(N), SF = new Float32Array(N);
+  var WX = new Float32Array(N), WY = new Float32Array(N), WZ = new Float32Array(N);
+  var clock = 0, started = false, quick = false, yaw = 0.62, vyaw = 0, pitch = 0, panX = 0, panY = 0, aimX = 0, aimY = 0;
+  var att = 0, lab = 0, out = 0, pz = 0, scrollAtt = 0, zf = 0.5, near = false, held = false, lit = false, up = false, away = false;
+  var pulses = [], tri = null, triT = 0, triA = 0, hist = [], lastX = 0, lastY = 0, pid = null, touch = false, travel = 0, downT = 0;
+  var lead = [0, 0, -1, 0, 0], lead2 = [0, 0, -1, 0, 0], labels = [], LB = [], COL = [0, 0, 0];
+  // a press displaces the points near it; each springs back to its place
+  var OX = new Float32Array(N), OY = new Float32Array(N), OZ = new Float32Array(N), UX = new Float32Array(N), UY = new Float32Array(N), UZ = new Float32Array(N);
+  var zeta = 1, resp = 0.5;
+
+  // any three points of the set. the first one returned is the apex, where the two equal sides meet.
+  function three() {
+    var a = Math.floor(rnd() * SET), b, c, ab, bc, ca;
+    do { b = Math.floor(rnd() * SET); } while (b === a);
+    do { c = Math.floor(rnd() * SET); } while (c === a || c === b);
+    ab = far(a, b); bc = far(b, c); ca = far(c, a);
+    return ab === ca ? [a, b, c, ab === bc] : ab === bc ? [b, c, a, false] : [c, a, b, false];
+  }
+  // where point i is drawn with the object turned to yw, up to scale (enough for a ratio of lengths)
+  var VW = [0, 0];
+  function view(i, yw) {
+    var cw = Math.cos(yw), sw = Math.sin(yw), ct = Math.cos(TILT + pitch + panY), st = Math.sin(TILT + pitch + panY), cr = Math.cos(ROLL), sr = Math.sin(ROLL);
+    var x1 = cw * PX[i] + sw * PZ[i], z1 = cw * PZ[i] - sw * PX[i], y2 = ct * PY[i] - st * z1, z2 = st * PY[i] + ct * z1, s = 1 / (D0 - z2);
+    VW[0] = (x1 * cr - y2 * sr) * s; VW[1] = (x1 * sr + y2 * cr) * s;
+    return VW;
+  }
+  // how far a triple's ticked sides are from equal as drawn (0 is equal) at the turn yw:
+  // the two sides at the apex, or for three equal sides the longest against the shortest
+  function skew(t, yw) {
+    var a = view(t[0], yw), ax = a[0], ay = a[1], b = view(t[1], yw), bx = b[0], by = b[1], c = view(t[2], yw);
+    var p = Math.hypot(bx - ax, by - ay), q = Math.hypot(c[0] - ax, c[1] - ay), r = Math.hypot(c[0] - bx, c[1] - by);
+    var hi = Math.max(p, q), lo = Math.min(p, q);
+    if (t[3]) { hi = Math.max(hi, r); lo = Math.min(lo, r); }
+    return 1 - lo / (hi || 1);
+  }
+  // of eighty such triples, light one whose equal sides look equal from now to the end of its
+  // hold as the object turns, with an apex angle between about 35 and 110 degrees, and of a
+  // middling size from here: not a sliver, not the whole figure
+  function pick() {
+    var best = null, miss = 1e9, want = 0.9 * unit * unit, yw = yaw + panX, t, ux, uy, vx, vy, ar, g, n, k, sk;
+    for (n = 0; n < 80; n++) {
+      t = three();
+      ux = SX[t[1]] - SX[t[0]]; uy = SY[t[1]] - SY[t[0]]; vx = SX[t[2]] - SX[t[0]]; vy = SY[t[2]] - SY[t[0]];
+      ar = Math.abs(ux * vy - uy * vx);
+      g = Math.acos(clamp((ux * vx + uy * vy) / (Math.hypot(ux, uy) * Math.hypot(vx, vy) || 1), -1, 1)) * 57.3;
+      for (sk = 0, k = 0; k <= 4; k++) sk = Math.max(sk, skew(t, yw + TURN * HOLD * k / 4));
+      ar = Math.abs(ar - want) / want + 16 * Math.max(0, sk - 0.05) + 4 * (Math.max(0, 35 - g) / 35 + Math.max(0, g - 110) / 70);
+      if (ar < miss) { miss = ar; best = t; }
+    }
+    return best;
+  }
+
+  // the drawing's labels are real text over the canvas; their leaders are drawn with the lights
+  ['Centroid', 'Edge midpoint, 1 of 45', 'Regular simplex in nine dimensions'].forEach(function (text, n) {
+    var s = document.createElement('span'); s.className = 'fig-l'; s.setAttribute('aria-hidden', 'true'); s.textContent = text;
+    fig.appendChild(s); labels.push(s);
+  });
+
+  // the right edge of the hero's words, as drawn (line by line, so a short line does not count as wide)
+  function wordsRight() {
+    var m = 0, rg = document.createRange();
+    Array.prototype.forEach.call(hero.querySelectorAll('.hero-text > *'), function (el) {
+      rg.selectNodeContents(el);
+      Array.prototype.forEach.call(rg.getClientRects(), function (q) { if (q.width > 1 && q.right > m) m = q.right; });
+    });
+    return m;
+  }
   function size() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var r = cv.getBoundingClientRect(), hi = inner.getBoundingClientRect(), hr = hero.getBoundingClientRect(), fr, m, sx, sy, sw, sh, small, at, tl, tr, tx;
+    // at most about 3.4 million pixels, however large and dense the screen
+    dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(3.4e6 / Math.max(1, r.width * r.height)));
+    W = Math.max(2, Math.round(r.width * dpr)); H = Math.max(2, Math.round(r.height * dpr));
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    // the stage is where the drawing sat: beside the text on a wide screen, the band under it on a narrow one
+    band = getComputedStyle(fig).position === 'static';
+    if (band) { fr = fig.getBoundingClientRect(); sx = fr.left - r.left; sy = fr.top - r.top; sw = fr.width; sh = fr.height; }
+    else { sx = hi.left + hi.width * 0.45 - r.left; sy = hi.top - r.top; sw = hi.width * 0.55; sh = Math.min(hi.height, Math.max(200, document.documentElement.clientHeight - (hi.top + window.scrollY))); }
+    cx = (sx + sw * (band ? 0.5 : 0.53)) * dpr; cy = (sy + sh / 2) * dpr;
+    unit = Math.min(sw, sh) * (band ? 0.31 : 0.3) * dpr;
+    if (!band) {
+      // beside the text the object keeps clear of the words. at rest it reaches about 1.32
+      // units from its middle, so it gets the room between the last letter and the edge of
+      // the frame: smaller where the headline is wide, moved right where there is space
+      tl = wordsRight() - r.left + 44; tr = Math.min(hi.right - r.left + 40, r.width - 64);
+      unit = Math.min(unit, Math.max(0, tr - tl) / 2.64 * dpr);
+      cx = clamp(cx, tl * dpr + 1.32 * unit, tr * dpr - 1.32 * unit);
+    }
+    m = /rgba?\((\d+)[, ]+(\d+)[, ]+(\d+)/.exec(getComputedStyle(document.body).backgroundColor);
+    if (m) bg = [m[1] / 255, m[2] / 255, m[3] / 255];
+    // the labels keep the places they had in the drawing
+    small = sw < 480;
+    at = small ? [[0.70, 0.14], [0.04, 0.88], null] : [[0.78, 0.14], [0.06, 0.88], [0.04, 0.10]];
+    labels[1].textContent = small ? 'Edge midpoint' : 'Edge midpoint, 1 of 45';
+    tx = band && hero.querySelector('.hero-text') ? hero.querySelector('.hero-text').getBoundingClientRect().left - r.left : 0;
+    labels.forEach(function (s, n) {
+      s.hidden = !at[n]; if (!at[n]) { LB[n] = null; return; }
+      var x = sx + sw * at[n][0], y = sy + sh * at[n][1];
+      if (band && n) x = Math.max(x, tx);
+      s.style.transform = 'translate(' + Math.round(x + r.left - hr.left) + 'px,' + Math.round(y + r.top - hr.top - 6) + 'px)';
+      LB[n] = [x * dpr, y * dpr, s.offsetWidth * dpr];
+    });
+    if (ready) { gl.viewport(0, 0, W, H); gl.uniform2f(uRes, W, H); gl.uniform2f(uSize, W, H); gl.uniform1f(uFade, 80 * dpr); }
   }
-  size(); window.addEventListener('resize', function () { size(); kick(); });
-  host.addEventListener('pointermove', function (e) {
-    var r = cv.getBoundingClientRect();
-    aimX = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / (r.width / 2)));
-    aimY = Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / (r.height / 2)));
-  }, { passive: true });
-  host.addEventListener('pointerleave', function () { aimX = 0; aimY = 0; });
-  document.addEventListener('visibilitychange', function () { on = !document.hidden; if (on) kick(); });
-  new IntersectionObserver(function (es) { on = es[0].isIntersecting && !document.hidden; if (on) kick(); }).observe(cv);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(kick);
 
-  var INK = 'rgba(23,23,26,', BLUE = 'rgba(39,71,212,', FONT = '11.5px "Geist Mono", ui-monospace, Menlo, monospace';
-  function place(t) {
-    var cx = W / 2, cy = H / 2, s = Math.min(W, H) * 0.56, c;
-    var ca = Math.cos(tiltX * 0.5), sa = Math.sin(tiltX * 0.5), cb = Math.cos(tiltY * 0.4), sb = Math.sin(tiltY * 0.4);
-    for (i = 0; i < D; i++) {
-      var q = []; for (c = 0; c < D; c++) q[c] = (c === i ? 1 : 0) - 1 / D;
-      for (k = 0; k < 5; k++) {                                  // turn the whole simplex in ten dimensions
-        var th = speed[k] * t, co = Math.cos(th), si = Math.sin(th), x0 = q[2 * k], y0 = q[2 * k + 1];
-        q[2 * k] = x0 * co - y0 * si; q[2 * k + 1] = x0 * si + y0 * co;
+  function spring(dt) {
+    var w = 6.2832 / resp, k = w * w, c = 2 * zeta * w, i, sum = 0;
+    for (i = 0; i < N; i++) {
+      UX[i] += (-k * OX[i] - c * UX[i]) * dt; UY[i] += (-k * OY[i] - c * UY[i]) * dt; UZ[i] += (-k * OZ[i] - c * UZ[i]) * dt;
+      OX[i] += UX[i] * dt; OY[i] += UY[i] * dt; OZ[i] += UZ[i] * dt;
+      sum += Math.abs(OX[i]) + Math.abs(OY[i]) + Math.abs(OZ[i]) + 0.1 * (Math.abs(UX[i]) + Math.abs(UY[i]) + Math.abs(UZ[i]));
+    }
+    if (sum < 0.002) { zeta = 1; resp = 0.5; }
+  }
+  // a press at (ax, ay), in units of the object: the points near it are pushed away and spring back
+  function poke(ax, ay, power) {
+    var i, dx, dy, dz, d, f;
+    for (i = 0; i < N; i++) {
+      dx = WX[i] - ax; dy = WY[i] - ay; dz = WZ[i]; d = Math.sqrt(dx * dx + dy * dy + dz * dz) + 0.001;
+      f = power * 2.6 * Math.exp(-d * d / 0.72) / d;
+      UX[i] += dx * f; UY[i] += dy * f; UZ[i] += dz * f * 0.6;
+    }
+    zeta = 0.5; resp = 0.62;
+  }
+  function update(dt) {
+    clock += dt;
+    var want = (near || held) ? 1 : scrollAtt, t, i;
+    att += (want - att) * (1 - Math.exp(-dt / (want > att ? 0.3 : 0.75)));
+    // once the picture is up the labels stay, dimmed; attention brings them up in full
+    if (!up && clock > 2.6) { up = true; hero.classList.add('up'); }
+    lab += ((lit ? 1 : up ? 0.66 : 0) - lab) * (1 - Math.exp(-dt / (lit ? 0.25 : 0.45)));
+    spring(dt);
+    if (!held) {
+      yaw += (TURN + vyaw) * dt;
+      vyaw *= Math.exp(-dt / 1.1);                               // the turn it was given runs down
+      pitch -= pitch * (1 - Math.exp(-dt / 1.5));                // and it tips back to its mark
+    }
+    panX += (aimX - panX) * (1 - Math.exp(-dt / 0.6)); panY += (aimY - panY) * (1 - Math.exp(-dt / 0.6));
+    for (i = pulses.length - 1; i >= 0; i--) { pulses[i].t += dt; if (pulses[i].t > 1.7) pulses.splice(i, 1); }
+    // one isosceles triangle at a time, each held for eight seconds between two slow dissolves
+    if (clock > 2.2) {
+      if (!tri) tri = pick();
+      triT += dt; t = triT / HOLD;
+      triA = smooth(0, 0.17, t) * (1 - smooth(0.82, 1, t));
+      if (t >= 1) { triT = 0; tri = pick(); }
+    }
+    // the focus follows the lit triangle: a slow pull each time a new one comes up
+    zf += (mark() - zf) * (1 - Math.exp(-dt / 1.2));
+  }
+  // a leader's end [x, y, point, offset x, offset y]: on its point, plus what is left of the slide from the last one
+  function follow(L, i) {
+    if (L[2] !== i) { if (L[2] >= 0) { L[3] = L[0] - SX[i]; L[4] = L[1] - SY[i]; } L[2] = i; }
+    L[3] *= 0.94; L[4] *= 0.94; L[0] = SX[i] + L[3]; L[1] = SY[i] + L[4];
+  }
+  // of the points a to b, the one drawn nearest (x, y)
+  function nearest(a, b, x, y) { var at = a, m = 1e12, i, d; for (i = a; i < b; i++) { d = (SX[i] - x) * (SX[i] - x) + (SY[i] - y) * (SY[i] - y); if (d < m) { m = d; at = i; } } return at; }
+  // the focus mark: the depth of the lit triangle, kept off the two ends of the object
+  function mark() { return tri ? clamp((WZ[tri[0]] + WZ[tri[1]] + WZ[tri[2]]) / 3, -0.25, 0.75) : 0.5; }
+
+  var WARM = [1, 0.88, 0.7], AMBER = [1, 0.64, 0.25], COOL = [0.5, 0.64, 0.8], HAZE = [0.44, 0.56, 0.7];
+  function draw() {
+    var i, j, x, y, z, x1, z1, y2, z2, d, s, a, b, q, I, c, glow, col, pu, dd, big, lo, hi, mx, my, nx, ny, l, w, ex, n, L;
+    nq = 0;
+    // the opening: the exposure comes up, the lens pulls from far out of focus to its resting focus, the camera pushes in.
+    // the picture is exposed by 1.4 s and in focus by 2.4 s; the push keeps going, slower, to 9 s.
+    // as the hero scrolls away the camera moves in again (pz) while the picture dims (out)
+    var o = clock - (quick ? 4.6 : 0), open = quick ? 0 : 1 - smooth(0.3, 2.4, clock), push = quick ? 0 : 1 - smooth(0, 9, clock);
+    var expo = quick ? smooth(0, 1.1, o) : smooth(0.1, 1.4, clock), hz = quick ? smooth(0, 1.4, o) : smooth(0.2, 2.5, clock), hdr = 3.8 + 14 * open + 8 * out;
+    var D = Math.max(1.7, D0 + 0.8 * push * push - 1.1 * pz), F = D - (zf * (1 - att) + 2.3 * open + 1.5 * out), A = (13 * (1 - 0.55 * att) + 10 * open + 6 * out) * dpr;
+    // the camera moves in on a point off the object's middle, on the side away from the text,
+    // so the object grows into the empty part of the frame (right on a wide screen, down in the band)
+    kx = Math.max(0, D0 / D - 1) * 1.6 * unit; ky = band ? kx : 0; if (band) kx = 0;
+    var e = expo * (1 - 0.92 * out) * (1 + 0.12 * att), f = unit * D0;
+    var cw = Math.cos(yaw + panX), sw = Math.sin(yaw + panX), ct = Math.cos(TILT + pitch + panY), st = Math.sin(TILT + pitch + panY), cr = Math.cos(ROLL), sr = Math.sin(ROLL);
+    for (i = 0; i < N; i++) {
+      x = PX[i]; y = PY[i]; z = PZ[i];
+      x1 = cw * x + sw * z; z1 = cw * z - sw * x; y2 = ct * y - st * z1; z2 = st * y + ct * z1;     // turn, then tip the top toward the camera
+      x = x1 * cr - y2 * sr; y2 = x1 * sr + y2 * cr; x1 = x;                                        // and lean its axis a little
+      x1 += OX[i]; y2 += OY[i]; z2 += OZ[i];                                                          // where a press has pushed it
+      WX[i] = x1; WY[i] = y2; WZ[i] = z2;
+      d = D - z2; s = f / d; SS[i] = s; SX[i] = cx + kx + x1 * s; SY[i] = cy + ky - y2 * s;
+      SC[i] = Math.min(60 * dpr, A * Math.abs(1 - F / d));
+      SF[i] = 0.4 + 0.6 * smooth(-1.1, 1.1, z2);                                                      // lights on the far side are dimmer
+    }
+    // a low haze of light behind the object: the light that comes up behind the title
+    I = 0.1 * hz * (1 - 0.9 * out);
+    if (I > 0.001) oval(cx + kx + 0.1 * unit, cy + ky - 0.12 * unit, 3.0 * unit, 2.0 * unit, HAZE[0] * I, HAZE[1] * I, HAZE[2] * I, -1);
+    // the simplex: its 45 edges, each with a point of the set at its middle
+    I = 0.06 * e;
+    for (i = 0; i < 45; i++) line(46 + EI[i], 46 + EJ[i], COOL, I);
+    // the lit triangle: its two equal sides bright, each with the geometer's tick, the third side fainter
+    if (tri && triA > 0.01) {
+      I = triA * e;
+      for (j = 0; j < 3; j++) {
+        a = tri[j]; b = tri[(j + 1) % 3]; q = j !== 1 || tri[3];
+        line(a, b, AMBER, I * (q ? 0.62 : 0.3));
+        if (q) {
+          mx = (SX[a] + SX[b]) / 2; my = (SY[a] + SY[b]) / 2; nx = SY[a] - SY[b]; ny = SX[b] - SX[a]; l = Math.sqrt(nx * nx + ny * ny) || 1; nx *= 5 * dpr / l; ny *= 5 * dpr / l;
+          c = (SC[a] + SC[b]) / 2; w = 1.35 * dpr;
+          seg(mx - nx, my - ny, mx + nx, my + ny, w + c * 0.9, w + c * 0.9, AMBER, I * 0.62 * w / (w + c * 0.9), I * 0.62 * w / (w + c * 0.9), 0);
+        }
       }
-      var x = 0, y = 0, z = 0;
-      for (c = 0; c < D; c++) { x += q[c] * ax[0][c]; y += q[c] * ax[1][c]; z += q[c] * ax[2][c]; }
-      var x1 = x * ca + z * sa, z1 = z * ca - x * sa, y1 = y * cb + z1 * sb, z2 = z1 * cb - y * sb;   // lean toward the pointer
-      var f = 1 / (1 - z2 * 0.28);
-      P[i] = [cx + x1 * s * f, cy + y1 * s * f, z2];
+      if (nq < MAXQ) {                                                                             // and a breath of light inside it
+        n = nq * 32; I *= 0.012; a = tri[0]; b = tri[1]; c = tri[2];
+        vert(n, SX[a], SY[a], 0, 0, AMBER[0] * I, AMBER[1] * I, AMBER[2] * I, 0); vert(n + 8, SX[b], SY[b], 0, 0, AMBER[0] * I, AMBER[1] * I, AMBER[2] * I, 0);
+        vert(n + 16, SX[c], SY[c], 0, 0, AMBER[0] * I, AMBER[1] * I, AMBER[2] * I, 0); vert(n + 24, SX[c], SY[c], 0, 0, AMBER[0] * I, AMBER[1] * I, AMBER[2] * I, 0);
+        nq++;
+      }
     }
-    for (k = 0; k < pairs.length; k++) {
-      var A = P[pairs[k][0]], B = P[pairs[k][1]];
-      M[k] = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2, (A[2] + B[2]) / 2];
+    for (i = 0; i < N; i++) {
+      big = Math.pow(SS[i] / unit, 1.3); glow = 0;
+      for (n = 0; n < pulses.length; n++) { pu = pulses[n]; dd = Math.sqrt((WX[i] - pu.x) * (WX[i] - pu.x) + (WY[i] - pu.y) * (WY[i] - pu.y) + WZ[i] * WZ[i]) - pu.t * 1.9; glow += Math.exp(-dd * dd / 0.07) * (1 - pu.t / 1.7) * (1 - pu.t / 1.7); }
+      if (i >= SET) {
+        light(SX[i], SY[i], 1.05 * dpr * big, SC[i], COOL, (0.36 + 0.3 * att + 0.8 * glow) * e * SF[i], 3);
+      } else {
+        q = tri && (i === tri[0] || i === tri[1] || i === tri[2]) ? triA : 0;
+        col = COL; col[0] = WARM[0] + (AMBER[0] - WARM[0]) * q; col[1] = WARM[1] + (AMBER[1] - WARM[1]) * q; col[2] = WARM[2] + (AMBER[2] - WARM[2]) * q;
+        c = i === 45 ? 1.45 : 1;
+        light(SX[i], SY[i], (1.5 + 0.45 * q + 0.3 * glow) * c * dpr * big, SC[i], col, (0.92 + 1.3 * glow) * e * SF[i], hdr);
+        I = 0.07 * e * SF[i] * (1 + 2 * q + 1.5 * glow) / (1 + SC[i] * SC[i] / (9 * dpr * dpr));   // halation round a light that is in focus
+        if (I > 0.004) disc(SX[i], SY[i], 12 * c * dpr * big, col[0] * I, col[1] * I, col[2] * I, 0);
+      }
     }
+    // the labels' leaders: to the centroid, and to the edge midpoint and the vertex of the simplex nearest their labels
+    lo = LB[1] ? nearest(0, 45, LB[1][0] + LB[1][2], LB[1][1]) : 0;
+    hi = LB[2] ? nearest(SET, N, LB[2][0] + LB[2][2], LB[2][1]) : SET;
+    follow(lead, lo); follow(lead2, hi);
+    if (lab > 0.01 && LB[2]) light(SX[hi], SY[hi], 1.3 * dpr * Math.pow(SS[hi] / unit, 1.3), Math.min(SC[hi], 2 * dpr), COOL, 0.5 * lab * e / (1 + Math.abs(lead2[3]) + Math.abs(lead2[4])), 3);
+    if (lab > 0.01) for (n = 0; n < 3; n++) {
+      L = LB[n]; if (!L) continue;
+      x = n === 0 ? SX[45] : n === 1 ? lead[0] : lead2[0]; y = n === 0 ? SY[45] : n === 1 ? lead[1] : lead2[1];
+      ex = n ? L[0] + L[2] + 7 * dpr : L[0] - 7 * dpr;                     // the centroid's label stands right of the object, the other two left of it
+      seg(x, y, ex, L[1], 1.2 * dpr, 1.2 * dpr, WARM, 0.2 * lab * e, 0.2 * lab * e, 0);
+    }
+    gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.bufferSubData(gl.ARRAY_BUFFER, 0, data.subarray(0, nq * 32));
+    gl.drawElements(gl.TRIANGLES, nq * 6, gl.UNSIGNED_SHORT, 0);
   }
-  function label(text, lx, ly, px, py, col) {
-    ctx.font = FONT; ctx.textBaseline = 'middle';
-    var w = ctx.measureText(text).width, left = px < lx + w / 2, ex = left ? lx - 7 : lx + w + 7;
-    ctx.strokeStyle = col + '0.55)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(ex, ly); ctx.stroke();
-    ctx.fillStyle = col + '1)'; ctx.fillText(text, lx, ly);
+
+  // where the object is on the screen decides two things: it dims and loses focus as it
+  // leaves by the top, and on a narrow screen (no pointer to bring near) it has the
+  // reader's attention while it sits in the middle of the screen.
+  function place() {
+    var vh = window.innerHeight || 800, c = cv.getBoundingClientRect().top + cy / dpr, on;
+    out = smooth(0.3 * vh, -0.12 * vh, c);
+    pz = smooth(0.45 * vh, -0.12 * vh, c);
+    scrollAtt = band ? smooth(0.8 * vh, 0.64 * vh, c) * smooth(0.14 * vh, 0.3 * vh, c) : 0;
+    on = near || held || scrollAtt > 0.5;
+    if (on !== lit) { lit = on; hero.classList.toggle('lit', on); }
+    if ((out > 0.5) !== away) { away = out > 0.5; hero.classList.toggle('away', away); }
   }
-  function tick(ax0, ay0, bx, by) {                               // the mark geometers put on equal sides
-    var mx = (ax0 + bx) / 2, my = (ay0 + by) / 2, dx = bx - ax0, dy = by - ay0, l = Math.sqrt(dx * dx + dy * dy) || 1;
-    ctx.moveTo(mx - dy / l * 5, my + dx / l * 5); ctx.lineTo(mx + dy / l * 5, my - dx / l * 5);
-  }
-  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+  var raf = 0, last = 0, seen = true, shown = !document.hidden, menuUp = false;
   function frame(now) {
     raf = 0;
-    if (!on || !W) return;
-    var t = reduce ? 38 : now / 1000, cx = W / 2, cy = H / 2;
-    tiltX += (aimX - tiltX) * 0.05; tiltY += (aimY - tiltY) * 0.05;
-    place(t);
-    ctx.clearRect(0, 0, W, H);
-
-    // the simplex: its 45 edges and 10 vertices, drawn light
-    ctx.beginPath();
-    for (k = 0; k < pairs.length; k++) { var A = P[pairs[k][0]], B = P[pairs[k][1]]; ctx.moveTo(A[0], A[1]); ctx.lineTo(B[0], B[1]); }
-    ctx.strokeStyle = INK + '0.13)'; ctx.lineWidth = 1; ctx.stroke();
-
-    // one isosceles triangle: the centroid and two midpoints, a new pair every few seconds
-    var u = t - hl.t0;
-    if (u > HOLD || u < 0) {                                     // of a dozen random pairs, keep the widest triangle
-      var best = -1;
-      for (k = 0; k < 12; k++) {
-        var pa = (rnd() * 45) | 0, pb = (rnd() * 45) | 0;
-        var ar = Math.abs((M[pa][0] - cx) * (M[pb][1] - cy) - (M[pa][1] - cy) * (M[pb][0] - cx));
-        if (pa !== pb && ar > best) { best = ar; hl.a = pa; hl.b = pb; }
-      }
-      hl.t0 = t; u = 0;
+    if (!ready) return;
+    if (!started) {
+      // hold on black until the title sequence starts (the inline script in <head> sets .go)
+      if (root.classList.contains('js-reveal') && !root.classList.contains('go')) { gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT); kick(); return; }
+      started = true; quick = root.classList.contains('seen'); clock = quick ? 4.6 : 0; last = 0;
     }
-    var e = reduce ? 1 : Math.max(0, Math.min(1, u / 0.7, (HOLD - u) / 0.7)), a = M[hl.a], b = M[hl.b];
-    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.closePath();
-    ctx.fillStyle = BLUE + (0.09 * e) + ')'; ctx.fill();
-    ctx.strokeStyle = BLUE + (0.9 * e) + ')'; ctx.lineWidth = 1.4; ctx.stroke();
-    ctx.beginPath(); tick(cx, cy, a[0], a[1]); tick(cx, cy, b[0], b[1]); ctx.stroke();
-
-    for (i = 0; i < D; i++) {
-      ctx.beginPath(); ctx.arc(P[i][0], P[i][1], 3.4, 0, 6.2832);
-      ctx.fillStyle = '#fafaf8'; ctx.fill(); ctx.strokeStyle = INK + '0.5)'; ctx.lineWidth = 1; ctx.stroke();
-    }
-    for (k = 0; k < M.length; k++) {
-      var d = Math.max(0, Math.min(1, (M[k][2] + 0.5))), hot = k === hl.a || k === hl.b;
-      ctx.beginPath(); ctx.arc(M[k][0], M[k][1], 2.3 + 1.9 * d, 0, 6.2832);
-      ctx.fillStyle = INK + (0.5 + 0.5 * d) + ')'; ctx.fill();
-      if (hot && e > 0) { ctx.fillStyle = BLUE + e + ')'; ctx.fill(); }
-    }
-    ctx.beginPath(); ctx.arc(cx, cy, 9, 0, 6.2832); ctx.fillStyle = BLUE + '0.14)'; ctx.fill();
-    ctx.beginPath(); ctx.arc(cx, cy, 4.6, 0, 6.2832); ctx.fillStyle = BLUE + '1)'; ctx.fill();
-
-    // labels, each tied to the part it names
-    // the midpoint nearest the lower left and the vertex nearest the upper left carry the other two
-    var lo = M[0], hi = P[0], ez = reduce ? 1 : 0.06;
-    for (k = 1; k < M.length; k++) if (M[k][1] - M[k][0] > lo[1] - lo[0]) lo = M[k];
-    for (i = 1; i < D; i++) if (P[i][1] + P[i][0] < hi[1] + hi[0]) hi = P[i];
-    if (!lead) { lead = [lo[0], lo[1]]; lead2 = [hi[0], hi[1]]; }
-    lead[0] += (lo[0] - lead[0]) * ez; lead[1] += (lo[1] - lead[1]) * ez;
-    lead2[0] += (hi[0] - lead2[0]) * ez; lead2[1] += (hi[1] - lead2[1]) * ez;
-    var small = W < 480;
-    label('Centroid', W * (small ? 0.70 : 0.78), H * 0.14, cx, cy, BLUE);
-    label(small ? 'Edge midpoint' : 'Edge midpoint, 1 of 45', W * (small ? 0.04 : 0.06), H * 0.88, lead[0], lead[1], INK);
-    if (!small) label('Regular simplex in nine dimensions', W * 0.04, H * 0.10, lead2[0], lead2[1], INK);
-    if (!reduce) kick();
+    var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016, n = Math.max(1, Math.ceil(dt / 0.017)), m;
+    last = now;
+    place();
+    for (m = 0; m < n; m++) update(dt / n);
+    draw();
+    kick();
   }
-  kick();
+  function kick() { if (!raf && ready && seen && shown && !still && !menuUp) raf = requestAnimationFrame(frame); }
+  // the still frame: the settled picture, a triangle lit, in or out of attention
+  function once() {
+    if (!ready) return;
+    lead = [0, 0, -1, 0, 0]; lead2 = [0, 0, -1, 0, 0];
+    clock = 60; out = 0; pz = 0; scrollAtt = 0; att = near ? 1 : 0; lab = near ? 1 : 0.66; triA = 1;
+    if (!up) { up = true; hero.classList.add('up'); }
+    if (lit !== near) { lit = near; hero.classList.toggle('lit', near); }
+    draw(); if (!tri) tri = pick();
+    zf = mark(); draw();
+  }
+
+  // hands
+  function over(e) {
+    var r = cv.getBoundingClientRect(), dx = e.clientX - r.left - (cx + kx) / dpr, dy = e.clientY - r.top - (cy + ky) / dpr, rho = unit / dpr * 1.35;
+    return dx * dx + dy * dy < rho * rho;
+  }
+  function setNear(y) { if (y === near) return; near = y; hero.classList.toggle('near', y); if (still) once(); else kick(); }
+  hero.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'touch') return;
+    var r = hero.getBoundingClientRect();
+    aimX = ((e.clientX - r.left) / r.width - 0.5) * 0.1; aimY = ((e.clientY - r.top) / r.height - 0.5) * 0.06;
+    setNear(over(e));
+  }, { passive: true });
+  hero.addEventListener('pointerleave', function () { aimX = 0; aimY = 0; if (!held) setNear(false); });
+  // a pointer's place, in units of the object
+  function hx(e, r) { return ((e.clientX - r.left) * dpr - cx - kx) / unit; }
+  function hy(e, r) { return -((e.clientY - r.top) * dpr - cy - ky) / unit; }
+  cv.addEventListener('pointerdown', function (e) {
+    if (e.button || still || held || !ready || !over(e)) return;    // one hand at a time: a second finger does nothing
+    if (e.pointerType !== 'touch') e.preventDefault();
+    try { cv.setPointerCapture(e.pointerId); } catch (err) {}
+    var r = cv.getBoundingClientRect(), x = hx(e, r), y = hy(e, r);
+    held = true; pid = e.pointerId; touch = e.pointerType === 'touch'; travel = 0; downT = e.timeStamp;
+    vyaw = 0; lastX = e.clientX; lastY = e.clientY; hist = [[e.timeStamp, e.clientX]];
+    hero.classList.add('held');
+    // a mouse or pen press lights and pushes the points under it at once. a finger waits
+    // for the release, since a touch that turns into a scroll should leave the object alone
+    if (!touch) { pulses.push({ x: x, y: y, t: 0 }); if (pulses.length > 3) pulses.shift(); poke(x, y, 0.5); }
+    kick();
+  });
+  cv.addEventListener('pointermove', function (e) {
+    if (!held || e.pointerId !== pid) return;
+    var rho = unit / dpr;
+    travel += Math.abs(e.clientX - lastX) + Math.abs(e.clientY - lastY);
+    yaw += (e.clientX - lastX) / rho * 0.9; pitch = clamp(pitch + (e.clientY - lastY) / rho * 0.6, -0.45, 0.6);
+    lastX = e.clientX; lastY = e.clientY;
+    hist.push([e.timeStamp, e.clientX]); if (hist.length > 8) hist.shift();
+  });
+  function release(e) {
+    if (!held || e.pointerId !== pid) return;
+    held = false; pid = null; hero.classList.remove('held');
+    var n = hist.length, a, b, dt, i, r, x, y;
+    if (n > 1 && e.timeStamp - hist[n - 1][0] < 60) {
+      b = hist[n - 1]; a = hist[0];
+      for (i = n - 2; i >= 0; i--) if (b[0] - hist[i][0] > 100) break; else a = hist[i];
+      dt = (b[0] - a[0]) / 1000;
+      if (dt > 0.008) vyaw = clamp((b[1] - a[1]) / dt / (unit / dpr) * 0.9, -3, 3);
+    }
+    // a tap: a finger that lifted where it landed, soon after
+    if (touch && e.type === 'pointerup' && travel < 8 && e.timeStamp - downT < 400) {
+      r = cv.getBoundingClientRect(); x = hx(e, r); y = hy(e, r);
+      pulses.push({ x: x, y: y, t: 0 }); if (pulses.length > 3) pulses.shift(); poke(x, y, 0.7);
+    }
+    if (e.pointerType === 'touch') setNear(false);
+    kick();
+  }
+  cv.addEventListener('pointerup', release); cv.addEventListener('pointercancel', release); cv.addEventListener('lostpointercapture', release);
+  if (window.visualViewport) visualViewport.addEventListener('resize', function () { cv.style.touchAction = visualViewport.scale > 1.01 ? 'auto' : ''; });
+
+  // start
+  // no picture to draw (no webgl, or the context is lost): the stylesheet's still takes its place
+  function flat() { cv.style.visibility = 'hidden'; hero.classList.add('flat'); }
+  function begin() {
+    ready = setup();
+    if (!ready) { flat(); return; }
+    cv.style.visibility = ''; hero.classList.remove('flat');
+    size();
+    gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT);
+    if (still) once(); else { last = 0; kick(); }
+  }
+  function resize() { size(); if (still) once(); else kick(); }
+  cv.addEventListener('webglcontextlost', function (e) {
+    e.preventDefault(); ready = false;
+    if (raf) { cancelAnimationFrame(raf); raf = 0; }
+    held = false; near = false; lit = false; up = false; pid = null;
+    hero.classList.remove('held', 'near', 'lit', 'up');
+    flat();
+  });
+  cv.addEventListener('webglcontextrestored', begin);
+  window.addEventListener('resize', resize);
+  if (window.ResizeObserver) new ResizeObserver(resize).observe(hero);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+  document.addEventListener('visibilitychange', function () { shown = !document.hidden; last = 0; kick(); });
+  // off screen, the loop stops. the strip behind the bar counts as off screen
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; last = 0; kick(); }, { rootMargin: '-96px 0px 0px 0px' }).observe(cv);
+  if (window.MutationObserver) new MutationObserver(function () { var m = root.classList.contains('menu-open'); if (m !== menuUp) { menuUp = m; last = 0; kick(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
+  begin();
 })();
