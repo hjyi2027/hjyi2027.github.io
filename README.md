@@ -4,14 +4,14 @@ personal site of hyunjun yi. hand-written html, one stylesheet, one script. no b
 
 ## pages
 
-- `index.html`: home. name, a short intro, the venues, one line of honors, and a drawing of the largest isosceles set in nine dimensions
+- `index.html`: home. name, a short intro, the venues, one line of honors, and the largest isosceles set in nine dimensions, filmed: its 46 points drawn as lights through a lens, one isosceles triangle lit at a time. the page opens like a title card. the set turns, comes into focus under the pointer, can be pressed and dragged, and the camera moves in as the page scrolls away
 - `research.html`: every paper with its status and links, under a counts strip, a map of the page and eight highlight cards. the source of truth for the counts
 - `404.html`: not-found page (absolute paths, since it is served from any url)
 
 ## files
 
-- `style.css`: tokens, base, frame, homepage, inner pages, research tools, search, motion, print. one light theme: instrument serif headlines, geist text, geist mono labels. copy is in sentence case, paper titles too
-- `site.js`: reveals, the search box, the research filter and rail, the homepage drawing. every part is optional and the pages read the same with it off
+- `style.css`: tokens, base, frame, homepage, inner pages, research tools, search, motion, print. one dark theme (print stays black on white): instrument serif headlines, geist text, geist mono labels, one amber accent, a little film grain. copy is in sentence case, paper titles too
+- `site.js`: reveals, the search box, the research filter and rail, the homepage scene (webgl, no library). every part is optional and the pages read the same with it off. without webgl or javascript the homepage shows an svg still of the same set, and with reduced motion one still frame
 - `og.png`: 1200x630 link-preview image
 - `sitemap.xml`, `robots.txt`, `.nojekyll`
 
