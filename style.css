@@ -441,9 +441,15 @@ main.filtering .feat-head{display:none}
   33%,57%{d:path("M160 100L224.7 79L200 155Z")}
   66%,90%{d:path("M95.3 79L160 32L224.7 79Z")}
   100%{d:path("M160 32L200 155L120 155Z")}}
-/* a second tier: six more, three across */
+/* the tiers under the first: three across, then four */
 .feature:has(+ .feature){margin-bottom:44px}
 .feature + .feature{margin-top:0}
+/* the middle tier shares row lines, so a status line that wraps does not push one title below the others */
+.feature.mid{grid-template-columns:repeat(3,1fr);gap:36px 22px}
+.feature.mid .card{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+.feature.mid .fig{border-radius:18px}
+.feature.mid .c-m{margin-top:16px}
+.feature.mid .c-t{font-size:clamp(24px,2.3vw,30px);line-height:1.08}
 .feature.more{grid-template-columns:repeat(4,1fr);gap:36px 20px}
 .feature.more .fig{border-radius:16px}
 .feature.more .c-m{margin-top:14px}
@@ -757,6 +763,7 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
   .menu-btn[aria-expanded="true"] .menu-i i:first-child{transform:translateY(3.75px) rotate(45deg)}
   .menu-btn[aria-expanded="true"] .menu-i i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
   .feature{grid-template-columns:1fr;gap:32px;margin:40px 0}
+  .feature.mid{grid-template-columns:1fr;gap:32px}
   /* the second tier becomes a row to swipe through */
   .feature.more{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding:0 var(--gutter) 8px;scrollbar-width:none}
   .feature.more::-webkit-scrollbar{display:none}
