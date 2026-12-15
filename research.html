@@ -52,8 +52,8 @@
   <div><dt>Open problems and questions settled</dt><dd><a href="#open-problems">5</a></dd></div>
   <div><dt>New records</dt><dd><a href="#new-records">2</a></dd></div>
   <div><dt>JMM 2027 talks accepted</dt><dd><a href="#mathematics" data-chip="JMM">3</a></dd></div>
-  <div class="span2"><dt>Other acceptances: ACM SAC 2027, CVIS 2026, FSML 2026, and AAAI, WACV and CoRL workshops</dt><dd><a href="#accepted">27</a></dd></div>
-  <div class="total"><dt>Papers in total</dt><dd><a href="#accepted">39</a></dd></div>
+  <div class="span2"><dt>Other acceptances: ACM SAC 2027, CVIS 2026, FSML 2026, AAAI bridges, and AAAI, WACV and CoRL workshops</dt><dd><a href="#accepted">33</a></dd></div>
+  <div class="total"><dt>Papers in total</dt><dd><a href="#accepted">44</a></dd></div>
 </dl>
 <div class="feat-head"><p class="num">Highlights</p><a class="link" href="#accepted">All entries <span class="arrow down" aria-hidden="true">&darr;</span></a></div>
 <div class="feature">
@@ -122,7 +122,7 @@
     <span class="c-s">The constant in the upper bound drops from 1/&radic;2 to 1/2.</span>
   </a>
 </div>
-<p class="jump"><a href="#accepted">Accepted</a> <a href="#open-problems">Open problems</a> <span class="stamp">Updated <time datetime="2026-12-09">9 December 2026</time></span></p>
+<p class="jump"><a href="#accepted">Accepted</a> <a href="#open-problems">Open problems</a> <span class="stamp">Updated <time datetime="2026-12-16">16 December 2026</time></span></p>
 
 <h2 class="chap" id="accepted"><span class="h-t">Peer-reviewed <em>and accepted.</em></span></h2>
 
@@ -157,7 +157,7 @@
 
 <div class="item" id="who-wrote-reference">
   <h3>Who wrote the reference? Writer identity outscores musical content in MusicCaps captioning metrics</h3>
-  <p class="meta">2026 &middot; First author, with Ryan David, Daniel Fu and Bryan Bu &middot; Accepted, AAAI 2027 EAIM workshop</p>
+  <p class="meta">2026 &middot; First author, with Daniel Fu and Bryan Bu &middot; Accepted, AAAI 2027 EAIM workshop</p>
   <p>Music captioning models are compared on MusicCaps by BLEU, METEOR, ROUGE-L and BERTScore against one reference caption per clip, each written by one of ten musicians. Those scores mostly measure whose writing a caption resembles. One training caption, used for all 2,839 test clips with no audio input, beats the published supervised LP-MusicCaps model on every reported metric (METEOR 23.6 against 20.6). The paper proposes same-writer discrimination, which counts how often a caption scores higher against its own reference than against references the same annotator wrote for other clips. Any caption that depends only on the annotator scores exactly 0.5, and the released models score 0.565 and 0.639.</p>
 </div>
 
@@ -169,13 +169,43 @@
 
 <div class="item" id="group-aware-consensus">
   <h3>Group-aware consensus without the groups: Auditing how a publicly sourced AI constitution was selected</h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, Daniel Fu and Ryan David &middot; Accepted for a short talk, AAAI 2027 SC4AI workshop</p>
+  <p class="meta">2026 &middot; First author, with Bryan Bu, Daniel Fu and Andrew Cai &middot; Accepted for a short talk, AAAI 2027 SC4AI workshop</p>
   <p>Collective Constitutional AI asked about 1,000 Americans to write and vote on rules for a chatbot. It built a public constitution from the statements with the highest group-aware consensus, which multiplies the agreement rates of opinion groups found by clustering the votes. The released notebook clusters a vote matrix sorted by participant identifier and writes the labels into a table kept in export order, so the groups no longer follow participants&rsquo; opinions: their agreement with a correct reconstruction is at chance level (Cohen&rsquo;s &kappa; = &minus;0.04). With groups independent of the votes, a statement&rsquo;s expected score depends only on its agreement rate and its number of viewers. Re-attaching the labels swaps 11 of the 116 shortlisted statements. The rule is fragile even when implemented correctly: the clustering seed decides whether there are two, three or four groups, and one added agree vote can push a statement out of the selection.</p>
+</div>
+
+<div class="item" id="worst-case-noise-floor">
+  <h3>Worst-case continual-learning metrics have a noise floor</h3>
+  <p class="meta">2026 &middot; First author, with Bryan Bu, Daniel Fu and Ryan David &middot; Accepted for archival publication and a poster, AAAI 2027 NeuroAI workshop</p>
+  <p>Average forgetting, windowed forgetting and minimum accuracy take a maximum or a minimum over checkpoints of accuracies estimated on a finite test set, which biases them towards more forgetting. The paper bounds this noise floor, shows that its n<sup>&minus;1/2</sup> rate is sharp, and gives a cross-fitted estimate that errs the other way, so that in expectation the two bracket the true value. The released code of the benchmark that revealed the stability gap draws a new evaluation subset at every training iteration. Replaying that protocol on logged runs of a close replication raises windowed forgetting by 7.0 points with 100 items per task, matching the 7.0 &plusmn; 1.6 reported with the benchmark, while one fixed subset raises it by 1.2. With one fixed subset of 1,000 items the floors are at most 0.9 points, and the measured stability gaps change little under cross-fitting.</p>
+</div>
+
+<div class="item" id="who-gets-treated">
+  <h3>Who gets treated at test time? A policy bug in the tumor-growth benchmark for counterfactual treatment-response forecasting</h3>
+  <p class="meta">2026 &middot; First author, with Daniel Fu, Bryan Bu, Stefan Pappas, Haoyu Zhang and Andrew Cai &middot; Accepted, AAAI 2027 MedWM workshop</p>
+  <p>Counterfactual treatment-response forecasting is mostly benchmarked on a simulator of tumour growth, where a parameter &gamma; sets the strength of confounding. The shared test-set generators, reused in the Causal Transformer, COSTAR and ACTIN codebases, read each test patient&rsquo;s treatment policy from the wrong row of a matrix, so test patients are treated according to another patient&rsquo;s history. At &gamma; = 4, large tumours receive chemotherapy at 19% of test steps against 64% in training. A reimplementation reproduces the original test sets exactly. From &gamma; = 1 to &gamma; = 4, the one-step error of a balanced network in the style of the counterfactual recurrent network goes from 0.87 to 1.47 on those sets, and from 0.73 to 0.79 on corrected ones. The fix is one line.</p>
+</div>
+
+<div class="item" id="failed-conversation">
+  <h3>What a failed conversation leaves behind: Wrong and locked records in released &tau;&sup2;-bench runs</h3>
+  <p class="meta">2026 &middot; First author, with Bryan Bu, Daniel Fu, Ryan David and Lucas Guo &middot; Accepted, AAAI 2027 Bench2Evidence bridge</p>
+  <p>An agent that fails a benchmark task may have done nothing, or it may have cancelled the wrong reservation. &tau;&sup2;-bench scores both as zero. The paper replays the 2,624 airline and retail conversations released with the benchmark, reproducing every official database label and every logged write call, and sorts them by the records they leave behind. On the 112 tasks whose instructions and gold answers never changed, 71 to 91% of airline failures and 40 to 77% of retail failures leave at least one customer record wrong. Most wrong retail records are locked, meaning no agent tool can change them back. In retail, three pairs of models differ in pass rate and none differ in wrong-record rate.</p>
+</div>
+
+<div class="item" id="co-drift">
+  <h3>Accumulated evidence creates spurious causal edges when mechanisms co-drift</h3>
+  <p class="meta">2026 &middot; First author, with Bryan Bu, Daniel Fu and Ryan David &middot; Accepted, AAAI 2027 Continual Causality bridge</p>
+  <p>Continual causal discovery updates its independence tests as batches of data arrive, and the cheapest way is to accumulate sufficient statistics. When mechanisms drift between batches, the pooled data show dependences that no single batch has. For linear tests the paper gives the exact size of the effect: the accumulated partial covariance is the average within-batch one plus a co-drift term, the covariance across batches of the two variables&rsquo; regression coefficients. Centring each batch removes drifting means but leaves drifting slopes. In simulation, accumulation gives the PC algorithm 2.93 to 10.37 false edges per graph after 48 batches, against 0.10 to 0.23 for a batch-stratified test that keeps a few running sums.</p>
+</div>
+
+<div class="item" id="which-accusation">
+  <h3>Which accusation sticks? The referent of a moral charge predicts how consumers neutralize it</h3>
+  <p class="meta">2026 &middot; First author, with Bryan Bu, Ryan David and Daniel Fu &middot; Accepted for a non-archival presentation, AAAI 2027 Cog2Soc bridge</p>
+  <p>The April 2024 HBO documentary on the clothing retailer Brandy Melville made several separate charges at once. Wikipedia pageviews rose 16.8-fold, but a synthetic control over 19 donor brands finds no detectable change in brand or purchase-intent search over 29 months, though only a decline of about 34% or more would have reached its 0.10 placebo level. The second study codes 450 comments from the brand&rsquo;s Reddit community, of which 239 engage a moral charge. Commenters excuse the brand by pointing to the rest of the industry in 31 of 76 comments about charges the whole category shares, against 5 of 80 about charges specific to the firm (odds ratio 10.3). Separate language-model coders labelled charges and strategies, and neither saw the hypotheses.</p>
 </div>
 
 <div class="item" id="lost-before-attack">
   <h3><a href="https://openreview.net/forum?id=ot53Wwa6QJ">Lost before any attack: Auditing the invisible watermark shipped with SDXL and FLUX.1</a></h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted as a full paper, WACV 2027 SIGNAL workshop &middot; <a href="https://openreview.net/forum?id=ot53Wwa6QJ">OpenReview</a></p>
+  <p class="meta">2026 &middot; First author, with Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted as a full paper, WACV 2027 SIGNAL workshop &middot; Also accepted, AAAI 2027 DiMiGenAIS workshop, with Bryan Bu and Daniel Fu &middot; <a href="https://openreview.net/forum?id=ot53Wwa6QJ">OpenReview</a></p>
   <p>The reference code of Stable Diffusion XL and FLUX.1 marks every output with an open-source invisible watermark, and Stability AI distributes a detector for it. Auditing the shipped chain from embedder to detector shows most marks are unreadable before any processing: the embedder and detector disagree on a colour offset (0.5 against 128), and FLUX.1&rsquo;s documented 48-bit message has 46 bits. The official detector flags only 45.5% of SDXL-generated images as watermarked. A one-line detector change raises that to 90.9%, and a repaired embedder reaches 100%.</p>
 </div>
 
