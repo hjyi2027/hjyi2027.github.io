@@ -48,7 +48,7 @@ a{color:inherit}
   background:var(--fg);color:var(--on-fg);text-decoration:none;font-size:14px;z-index:30;
   transition:top 160ms var(--ease)}
 .skip:focus{top:12px}
-/* ── frame: the bar on every page, the footer ───────────── */
+/* ── frame: the bar on every page ───────────────────────── */
 /* at the top of a page the bar is only its contents. once the page moves it
    draws in to a floating capsule, with the reading progress along the top edge. */
 .bar{position:sticky;top:0;z-index:20;padding:8px var(--gutter);pointer-events:none}
@@ -95,15 +95,6 @@ a{color:inherit}
 .link{display:inline-flex;align-items:baseline;gap:.4em;padding-bottom:2px;font-size:15px}
 .arrow{display:inline-block;transition:transform 320ms var(--ease-out)}
 a:hover .arrow{transform:translateX(4px)}
-/* the footer: one quiet line under a hairline */
-.foot{--base:#050506;
-  margin-top:clamp(72px,10vw,144px);overflow:hidden;background:linear-gradient(#090a0c,var(--base) 180px);color:var(--fg)}
-.foot-base{max-width:var(--maxw);margin:0 auto;padding:22px var(--gutter) 30px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;
-  border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
-.foot-base p{margin:0}
-.foot-links{display:flex;flex-wrap:wrap;gap:6px 24px}
-.foot-base a{color:var(--fg-2);text-decoration:none;transition:color 160ms var(--ease)}
-.foot-base a:hover{color:var(--fg)}
 /* ── shared pieces ──────────────────────────────────────── */
 .kicker,.num,.eyebrow{display:block;margin:0 0 20px;font-family:var(--mono);font-weight:400;font-size:11px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 /* counts: a ruled strip, a serif numeral over its label */
@@ -210,7 +201,7 @@ html.js-reveal:not(.filmed) .hero-fig{animation:fade-in 600ms 3s backwards}
 /* on the stage each instrument has room for two columns */
 /* the third instrument spans the grid */
 /* ═══ inner pages: research, cv, 404 ═════════════════════ */
-.wrap{max-width:1080px;margin:0 auto;padding:clamp(56px,8vw,112px) var(--gutter) 0;counter-reset:sec item}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(56px,8vw,112px) var(--gutter) clamp(72px,10vw,144px);counter-reset:sec item}
 .page-title{margin:0 0 28px;font-family:var(--display);font-weight:400;font-size:clamp(60px,9vw,128px);line-height:.94;letter-spacing:-.02em}
 .lede{max-width:64ch;margin:0 0 20px;font-size:19px;line-height:1.55;color:var(--fg-2);text-wrap:pretty}
 .lede a{color:var(--fg)}
@@ -562,6 +553,7 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
 @media (max-width:960px){
   .hero-in{display:block;min-height:0}
   .hero-text{width:auto;padding:48px 0 0}
+  .hero{padding-bottom:40px}
   .hero-fig{position:static;height:360px;height:min(360px,calc(100svh - var(--bar-h) - 24px));margin:8px calc(var(--gutter)*-1) 0}
   html:not(.js-reveal) .hero-fig,.hero.flat .hero-fig,html.js-reveal:not(.filmed) .hero-fig{background-position:50%;background-size:auto 100%}
   .two{grid-template-columns:1fr;align-items:start;gap:32px}
@@ -635,7 +627,6 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
   .row{grid-template-columns:1fr;gap:4px}
   .row .when{padding-top:0}
   .stamp{margin-left:0;flex-basis:100%;margin-top:6px}
-  .foot-base{flex-direction:column}
 }
 @media (max-width:380px){
   .bar-in{gap:8px}
@@ -665,7 +656,7 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
     --faint:#a3a3ab;--on-fg:#fff;--accent:#2747d4;--accent-soft:rgba(39,71,212,.10);--warm:#b4552a}   /* paper keeps the daylight palette */
   html{color-scheme:light}
   body{font-size:11pt}
-  .bar,.skip,.foot,.kicker,.jump,.filter,.feat-head,.hero-fig,.hero-cta,.feature{display:none!important}
+  .bar,.skip,.kicker,.jump,.filter,.feat-head,.hero-fig,.hero-cta,.feature{display:none!important}
   body::after{display:none}
   .badge.solved,.tag.on{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .wrap{max-width:none;padding:0}
