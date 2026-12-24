@@ -96,7 +96,7 @@ a{color:inherit}
 .arrow{display:inline-block;transition:transform 320ms var(--ease-out)}
 a:hover .arrow{transform:translateX(4px)}
 /* ── shared pieces ──────────────────────────────────────── */
-.kicker,.num,.eyebrow{display:block;margin:0 0 20px;font-family:var(--mono);font-weight:400;font-size:11px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kicker,.num{display:block;margin:0 0 20px;font-family:var(--mono);font-weight:400;font-size:11px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 /* counts: a ruled strip, a serif numeral over its label */
 .facts{display:grid;grid-template-columns:repeat(4,1fr);margin:0;border-top:1px solid var(--line)}
 .facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:10px;padding:26px 28px 4px;border-left:1px solid var(--line);min-width:0}
@@ -123,11 +123,6 @@ a:hover .arrow{transform:translateX(4px)}
 .poster .w,.big .w,.page-title .w{display:block}
 .poster-sub{margin:28px 0 0;max-width:40ch;font-size:19px;line-height:1.55;color:var(--fg-2);text-wrap:pretty}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin:36px 0 0}
-.hero-at{margin:44px 0 0;max-width:46ch;font-size:13px;line-height:1.6;color:var(--muted)}
-.hero-at span{margin-right:6px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
-.hero-at + .hero-at{margin-top:10px}
-.hero-at a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:2px}
-.hero-at a:hover{color:var(--fg);text-decoration-color:currentColor}
 /* the hero figure: the set filmed as lights in the dark. its canvas runs behind the
    whole hero and up under the bar, so the light has no edge; the object is placed
    where the drawing sat (site.js reads that place from .hero-in). */
@@ -135,14 +130,6 @@ a:hover .arrow{transform:translateX(4px)}
 .field{position:absolute;left:0;top:calc(var(--bar-h)*-1);width:100%;height:calc(100% + var(--bar-h));display:block;touch-action:pan-y pinch-zoom}
 .hero.near .field{cursor:grab}
 .hero.held .field{cursor:grabbing}
-/* the drawing's three labels, in the page's own mono. once the picture is up they stay,
-   dimmed, so the figure reads as his drawing; they come up fully while the object has
-   the reader's attention */
-.fig-l{position:absolute;left:0;top:0;font-family:var(--mono);font-size:11.5px;line-height:1;white-space:nowrap;color:var(--fg-2);
-  pointer-events:none;opacity:0;transition:opacity 450ms var(--ease-film)}
-.hero.up .fig-l{opacity:.66;transition:opacity 1200ms var(--ease-film)}
-.hero.lit .fig-l{opacity:1;transition:opacity 700ms var(--ease-film) 140ms}
-.hero.away .fig-l{opacity:0;transition:opacity 450ms var(--ease-film)}
 /* still:start */
 /* without script, or without webgl, the figure is a still of the same picture: the same
    camera, the first triangle. (.js-reveal is set by the inline script in <head>, so a page
@@ -516,11 +503,8 @@ main.filtering h2{margin-top:56px}
   html.go.home:not(.seen) .poster .w{animation:title-in 900ms var(--ease-film) 60ms backwards}
   html.go.home:not(.seen) .poster .w:nth-child(2){animation-delay:420ms}
   html.go.home:not(.seen) .poster .w:nth-child(3){animation-delay:580ms}
-  html.go.home:not(.seen) .eyebrow{animation:fade-in 800ms var(--ease-film) 300ms backwards}
   html.go.home:not(.seen) .poster-sub{animation:fade-in 700ms var(--ease-film) 660ms backwards}
   html.go.home:not(.seen) .hero-cta{animation:fade-in 600ms var(--ease-film) 740ms backwards}
-  html.go.home:not(.seen) .hero-at{animation:fade-in 800ms var(--ease-film) 880ms backwards}
-  html.go.home:not(.seen) .hero-at + .hero-at{animation-delay:960ms}
   /* coming back to the homepage later in the same session: one short dissolve */
   html.go.home.seen .hero-text > *{animation:fade-in 520ms var(--ease-film) backwards}
   /* inner pages: the same card, shorter. the bar stays put */
@@ -637,7 +621,6 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
   .fig *{animation:none!important}
   .now::before{animation:none}
   .feature.in .dr{transition:none}
-  .fig-l,.hero.up .fig-l,.hero.lit .fig-l,.hero.away .fig-l{transition:none}
   .hero.near .field{cursor:auto}
   .bar::before{display:none}
   .bar-in{transition:none;animation:none}

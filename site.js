@@ -11,7 +11,7 @@
 
   // reveal each block once as it arrives. siblings that enter on the same
   // frame stagger, so a section lands as a sequence rather than a slab.
-  var sel = '.kicker, .num, .eyebrow, .lede, h2, h3.sub, .item, .links, .page-title, .poster, .rows, .facts, .feature, .poster-sub, .hero-cta, .hero-at, .nf-fig';
+  var sel = '.kicker, .num, .lede, h2, h3.sub, .item, .links, .page-title, .poster, .rows, .facts, .feature, .poster-sub, .hero-cta, .nf-fig';
   document.querySelectorAll('.poster, .page-title').forEach(function (h) {
     h.querySelectorAll('.w').forEach(function (w, k) { w.style.setProperty('--k', k); });
   });
@@ -251,12 +251,12 @@
 // soft disc away from it.
 // at rest the focus lies on the lit triangle, and is pulled slowly to each new
 // one; the rest of the object falls away into soft discs (upright ovals, as an
-// anamorphic lens draws them) and the drawing's three labels stay up, dimmed.
+// anamorphic lens draws them).
 // the pointer is attention: near the object the lens stops down, everything
-// comes sharp, and the labels come up in full. a drag turns it; a press pushes
+// comes sharp. a drag turns it; a press pushes
 // the nearest points away for a moment and sends one wave of light through the
-// set. as the page scrolls away the camera moves in while the picture dims, and
-// the labels go with it. hand-written webgl, no library. with reduced motion it
+// set. as the page scrolls away the camera moves in while the picture dims.
+// hand-written webgl, no library. with reduced motion it
 // draws one still frame; without webgl (or without script) the stylesheet shows a
 // still of the same picture.
 (function () {
@@ -369,9 +369,9 @@
   var SX = new Float32Array(N), SY = new Float32Array(N), SC = new Float32Array(N), SS = new Float32Array(N), SF = new Float32Array(N);
   var WX = new Float32Array(N), WY = new Float32Array(N), WZ = new Float32Array(N);
   var clock = 0, started = false, quick = false, yaw = 0.62, vyaw = 0, pitch = 0, panX = 0, panY = 0, aimX = 0, aimY = 0;
-  var att = 0, lab = 0, out = 0, pz = 0, scrollAtt = 0, zf = 0.5, near = false, held = false, lit = false, up = false, away = false;
+  var att = 0, out = 0, pz = 0, scrollAtt = 0, zf = 0.5, near = false, held = false;
   var pulses = [], tri = null, triT = 0, triA = 0, hist = [], lastX = 0, lastY = 0, pid = null, touch = false, travel = 0, downT = 0;
-  var lead = [0, 0, -1, 0, 0], lead2 = [0, 0, -1, 0, 0], labels = [], LB = [], COL = [0, 0, 0];
+  var COL = [0, 0, 0];
   // a press displaces the points near it; each springs back to its place
   var OX = new Float32Array(N), OY = new Float32Array(N), OZ = new Float32Array(N), UX = new Float32Array(N), UY = new Float32Array(N), UZ = new Float32Array(N);
   var zeta = 1, resp = 0.5;
@@ -418,12 +418,6 @@
     return best;
   }
 
-  // the drawing's labels are real text over the canvas; their leaders are drawn with the lights
-  ['Centroid', 'Edge midpoint, 1 of 45', 'Regular simplex in nine dimensions'].forEach(function (text, n) {
-    var s = document.createElement('span'); s.className = 'fig-l'; s.setAttribute('aria-hidden', 'true'); s.textContent = text;
-    fig.appendChild(s); labels.push(s);
-  });
-
   // the right edge of the hero's words, as drawn (line by line, so a short line does not count as wide)
   function wordsRight() {
     var m = 0, rg = document.createRange();
@@ -434,7 +428,7 @@
     return m;
   }
   function size() {
-    var r = cv.getBoundingClientRect(), hi = inner.getBoundingClientRect(), hr = hero.getBoundingClientRect(), fr, m, sx, sy, sw, sh, small, at, tl, tr, tx;
+    var r = cv.getBoundingClientRect(), hi = inner.getBoundingClientRect(), hr = hero.getBoundingClientRect(), fr, m, sx, sy, sw, sh, tl, tr;
     // at most about 3.4 million pixels, however large and dense the screen
     dpr = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(3.4e6 / Math.max(1, r.width * r.height)));
     W = Math.max(2, Math.round(r.width * dpr)); H = Math.max(2, Math.round(r.height * dpr));
@@ -455,18 +449,6 @@
     }
     m = /rgba?\((\d+)[, ]+(\d+)[, ]+(\d+)/.exec(getComputedStyle(document.body).backgroundColor);
     if (m) bg = [m[1] / 255, m[2] / 255, m[3] / 255];
-    // the labels keep the places they had in the drawing
-    small = sw < 480;
-    at = small ? [[0.70, 0.14], [0.04, 0.88], null] : [[0.78, 0.14], [0.06, 0.88], [0.04, 0.10]];
-    labels[1].textContent = small ? 'Edge midpoint' : 'Edge midpoint, 1 of 45';
-    tx = band && hero.querySelector('.hero-text') ? hero.querySelector('.hero-text').getBoundingClientRect().left - r.left : 0;
-    labels.forEach(function (s, n) {
-      s.hidden = !at[n]; if (!at[n]) { LB[n] = null; return; }
-      var x = sx + sw * at[n][0], y = sy + sh * at[n][1];
-      if (band && n) x = Math.max(x, tx);
-      s.style.transform = 'translate(' + Math.round(x + r.left - hr.left) + 'px,' + Math.round(y + r.top - hr.top - 6) + 'px)';
-      LB[n] = [x * dpr, y * dpr, s.offsetWidth * dpr];
-    });
     if (ready) { gl.viewport(0, 0, W, H); gl.uniform2f(uRes, W, H); gl.uniform2f(uSize, W, H); gl.uniform1f(uFade, 80 * dpr); }
   }
 
@@ -493,9 +475,6 @@
     clock += dt;
     var want = (near || held) ? 1 : scrollAtt, t, i;
     att += (want - att) * (1 - Math.exp(-dt / (want > att ? 0.3 : 0.75)));
-    // once the picture is up the labels stay, dimmed; attention brings them up in full
-    if (!up && clock > 2.6) { up = true; hero.classList.add('up'); }
-    lab += ((lit ? 1 : up ? 0.66 : 0) - lab) * (1 - Math.exp(-dt / (lit ? 0.25 : 0.45)));
     spring(dt);
     if (!held) {
       yaw += (TURN + vyaw) * dt;
@@ -514,19 +493,12 @@
     // the focus follows the lit triangle: a slow pull each time a new one comes up
     zf += (mark() - zf) * (1 - Math.exp(-dt / 1.2));
   }
-  // a leader's end [x, y, point, offset x, offset y]: on its point, plus what is left of the slide from the last one
-  function follow(L, i) {
-    if (L[2] !== i) { if (L[2] >= 0) { L[3] = L[0] - SX[i]; L[4] = L[1] - SY[i]; } L[2] = i; }
-    L[3] *= 0.94; L[4] *= 0.94; L[0] = SX[i] + L[3]; L[1] = SY[i] + L[4];
-  }
-  // of the points a to b, the one drawn nearest (x, y)
-  function nearest(a, b, x, y) { var at = a, m = 1e12, i, d; for (i = a; i < b; i++) { d = (SX[i] - x) * (SX[i] - x) + (SY[i] - y) * (SY[i] - y); if (d < m) { m = d; at = i; } } return at; }
   // the focus mark: the depth of the lit triangle, kept off the two ends of the object
   function mark() { return tri ? clamp((WZ[tri[0]] + WZ[tri[1]] + WZ[tri[2]]) / 3, -0.25, 0.75) : 0.5; }
 
   var WARM = [1, 0.88, 0.7], AMBER = [1, 0.64, 0.25], COOL = [0.5, 0.64, 0.8], HAZE = [0.44, 0.56, 0.7];
   function draw() {
-    var i, j, x, y, z, x1, z1, y2, z2, d, s, a, b, q, I, c, glow, col, pu, dd, big, lo, hi, mx, my, nx, ny, l, w, ex, n, L;
+    var i, j, x, y, z, x1, z1, y2, z2, d, s, a, b, q, I, c, glow, col, pu, dd, big, mx, my, nx, ny, l, w, n;
     nq = 0;
     // the opening: the exposure comes up, the lens pulls from far out of focus to its resting focus, the camera pushes in.
     // the picture is exposed by 1.4 s and in focus by 2.4 s; the push keeps going, slower, to 9 s.
@@ -590,17 +562,6 @@
         if (I > 0.004) disc(SX[i], SY[i], 12 * c * dpr * big, col[0] * I, col[1] * I, col[2] * I, 0);
       }
     }
-    // the labels' leaders: to the centroid, and to the edge midpoint and the vertex of the simplex nearest their labels
-    lo = LB[1] ? nearest(0, 45, LB[1][0] + LB[1][2], LB[1][1]) : 0;
-    hi = LB[2] ? nearest(SET, N, LB[2][0] + LB[2][2], LB[2][1]) : SET;
-    follow(lead, lo); follow(lead2, hi);
-    if (lab > 0.01 && LB[2]) light(SX[hi], SY[hi], 1.3 * dpr * Math.pow(SS[hi] / unit, 1.3), Math.min(SC[hi], 2 * dpr), COOL, 0.5 * lab * e / (1 + Math.abs(lead2[3]) + Math.abs(lead2[4])), 3);
-    if (lab > 0.01) for (n = 0; n < 3; n++) {
-      L = LB[n]; if (!L) continue;
-      x = n === 0 ? SX[45] : n === 1 ? lead[0] : lead2[0]; y = n === 0 ? SY[45] : n === 1 ? lead[1] : lead2[1];
-      ex = n ? L[0] + L[2] + 7 * dpr : L[0] - 7 * dpr;                     // the centroid's label stands right of the object, the other two left of it
-      seg(x, y, ex, L[1], 1.2 * dpr, 1.2 * dpr, WARM, 0.2 * lab * e, 0.2 * lab * e, 0);
-    }
     gl.clearColor(bg[0], bg[1], bg[2], 1); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.bufferSubData(gl.ARRAY_BUFFER, 0, data.subarray(0, nq * 32));
     gl.drawElements(gl.TRIANGLES, nq * 6, gl.UNSIGNED_SHORT, 0);
@@ -610,13 +571,10 @@
   // leaves by the top, and on a narrow screen (no pointer to bring near) it has the
   // reader's attention while it sits in the middle of the screen.
   function place() {
-    var vh = window.innerHeight || 800, c = cv.getBoundingClientRect().top + cy / dpr, on;
+    var vh = window.innerHeight || 800, c = cv.getBoundingClientRect().top + cy / dpr;
     out = smooth(0.3 * vh, -0.12 * vh, c);
     pz = smooth(0.45 * vh, -0.12 * vh, c);
     scrollAtt = band ? smooth(0.8 * vh, 0.64 * vh, c) * smooth(0.14 * vh, 0.3 * vh, c) : 0;
-    on = near || held || scrollAtt > 0.5;
-    if (on !== lit) { lit = on; hero.classList.toggle('lit', on); }
-    if ((out > 0.5) !== away) { away = out > 0.5; hero.classList.toggle('away', away); }
   }
 
   var raf = 0, last = 0, seen = true, shown = !document.hidden;
@@ -639,10 +597,7 @@
   // the still frame: the settled picture, a triangle lit, in or out of attention
   function once() {
     if (!ready) return;
-    lead = [0, 0, -1, 0, 0]; lead2 = [0, 0, -1, 0, 0];
-    clock = 60; out = 0; pz = 0; scrollAtt = 0; att = near ? 1 : 0; lab = near ? 1 : 0.66; triA = 1;
-    if (!up) { up = true; hero.classList.add('up'); }
-    if (lit !== near) { lit = near; hero.classList.toggle('lit', near); }
+    clock = 60; out = 0; pz = 0; scrollAtt = 0; att = near ? 1 : 0; triA = 1;
     draw(); if (!tri) tri = pick();
     zf = mark(); draw();
   }
@@ -720,8 +675,8 @@
   cv.addEventListener('webglcontextlost', function (e) {
     e.preventDefault(); ready = false;
     if (raf) { cancelAnimationFrame(raf); raf = 0; }
-    held = false; near = false; lit = false; up = false; pid = null;
-    hero.classList.remove('held', 'near', 'lit', 'up');
+    held = false; near = false; pid = null;
+    hero.classList.remove('held', 'near');
     flat();
   });
   cv.addEventListener('webglcontextrestored', begin);
