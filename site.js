@@ -1,6 +1,6 @@
 // hyunjun yi — one script for every page. every part is optional:
 // the pages read the same with it switched off.
-//   1. shared: reveals, counts
+//   1. shared: reveals
 //   2. research page: entry layout, filter
 //   3. homepage: the hero figure, filmed
 
@@ -11,7 +11,7 @@
 
   // reveal each block once as it arrives. siblings that enter on the same
   // frame stagger, so a section lands as a sequence rather than a slab.
-  var sel = '.kicker, .num, .lede, h2, h3.sub, .item, .links, .page-title, .poster, .rows, .facts, .feature, .poster-sub, .hero-cta, .nf-fig';
+  var sel = '.kicker, .lede, h2, h3.sub, .item, .page-title, .poster, .rows, .poster-sub, .hero-cta, .nf-fig';
   document.querySelectorAll('.poster, .page-title').forEach(function (h) {
     h.querySelectorAll('.w').forEach(function (w, k) { w.style.setProperty('--k', k); });
   });
@@ -40,17 +40,6 @@
     nodes.forEach(function (n) { io.observe(n); });
   }
 
-  // a light follows the pointer across the drafting paper of a figure.
-  if (!reduce && window.matchMedia('(hover: hover)').matches) {
-    document.addEventListener('pointermove', function (e) {
-      var host = e.target.closest && e.target.closest('.card, .rows.pics a');
-      var fig = host && host.querySelector('.fig');
-      if (!fig) return;
-      var r = fig.getBoundingClientRect();
-      fig.style.setProperty('--mx', (e.clientX - r.left) + 'px'); fig.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    }, { passive: true });
-  }
-
   // the bar draws in to a capsule once the page has moved.
   var moved = false;
   function onScroll() { var y = window.scrollY > 24; if (y !== moved) { moved = y; root.classList.toggle('scrolled', y); } }
@@ -59,32 +48,6 @@
   // 404: name the address that was asked for.
   var nf = document.querySelector('.nf-path');
   if (nf) { nf.textContent = 'No page at ' + location.pathname.slice(0, 80); nf.hidden = false; }
-
-  // counts tick up from zero the first time they are seen. a sign or unit
-  // around the number ($, +, k) stays put while the digits run.
-  if (!reduce && 'IntersectionObserver' in window) {
-    var cells = [];
-    document.querySelectorAll('.facts dd').forEach(function (dd) {
-      var el = dd.children.length === 1 && dd.children[0].tagName === 'A' ? dd.children[0] : dd;
-      var m = !el.children.length && /^(\D{0,2})(\d{1,3}(?:,\d{3})+|\d+)(\D{0,3})$/.exec(el.textContent.trim());
-      if (!m) return;
-      cells.push({ box: dd, el: el, to: +m[2].replace(/,/g, ''), pre: m[1], post: m[3], comma: m[2].indexOf(',') > -1, end: el.textContent });
-    });
-    var countText = function (c, n) { return c.pre + (c.comma ? n.toLocaleString('en-US') : n) + c.post; };
-    var cio = new IntersectionObserver(function (es) {
-      es.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        cio.unobserve(e.target);
-        var c = cells.filter(function (x) { return x.box === e.target; })[0], t0 = performance.now(), dur = 700 + Math.min(c.to, 40) * 12;
-        (function step(now) {
-          var u = Math.min((now - t0) / dur, 1), v = 1 - Math.pow(1 - u, 3);
-          c.el.textContent = countText(c, Math.round(c.to * v));
-          if (u < 1) requestAnimationFrame(step); else c.el.textContent = c.end;
-        })(t0);
-      });
-    }, { threshold: 0.6 });
-    cells.forEach(function (c) { cio.observe(c.box); });
-  }
 })();
 
 // ── 2. research page ─────────────────────────────────────────────────────
@@ -116,18 +79,13 @@
     parts.forEach(function (p) { var t = document.createElement('span'); t.className = 'tag' + (/^jmm /i.test(p) ? ' on' : ''); t.textContent = p; td.appendChild(t); });
   });
 
-  // each entry is written as a title, one record line and an abstract. here the
-  // record line is laid out in parts: status above the title, authorship under
-  // it, and the links as buttons after the abstract. the written line stays in
-  // the page, hidden, so the filter and a script-free reader
-  // both still use it. an entry that has a highlight card borrows its figure.
+  // each entry is written as a title and one record line. here the record line
+  // is laid out in parts: status above the title, authorship under it, and the
+  // links as buttons. the written line stays in the page, hidden, so the filter
+  // and a script-free reader both still use it.
   var WHEN = /^((january|february|march|april|may|june|july|august|september|october|november|december) )?\d{4}$/;
   var LINK = /^(pdf|openreview|code|doi|zenodo|review thread|arxiv:\S+|earlier version, doi)$/;
   var WHO = /^(sole author|first author|co-first author|with )/;
-  var figs = {};
-  Array.prototype.forEach.call(document.querySelectorAll('.feature .card'), function (c) {
-    var f = c.querySelector('.fig'); if (f) figs[(c.getAttribute('href') || '').slice(1)] = f;
-  });
   function make(tag, cls) { var e = document.createElement(tag); e.className = cls; return e; }
   items.forEach(function (it) {
     var meta = it.querySelector('.meta'), h = it.querySelector('h3');
@@ -172,7 +130,6 @@
     if (by.childNodes.length) it.insertBefore(by, h.nextSibling);
     if (act.childNodes.length) it.appendChild(act);
     meta.hidden = true; it.classList.add('rich');
-    if (figs[it.id]) { var t = figs[it.id].cloneNode(true); t.classList.add('thumb'); it.insertBefore(t, top); it.classList.add('has-fig'); }
   });
 
   // filter: one free-text box and a count
@@ -182,11 +139,7 @@
     '<button type="button" class="f-clear" aria-label="Clear the filter" hidden>&times;</button></div>' +
     '<p class="f-n" aria-live="polite"></p>';
   var input = box.querySelector('input'), note = box.querySelector('.f-n'), wipe = box.querySelector('.f-clear');
-  // a count that names a venue types that venue into the box on the way to the list
-  Array.prototype.forEach.call(main.querySelectorAll('[data-chip]'), function (a) {
-    a.addEventListener('click', function () { input.value = a.getAttribute('data-chip'); apply(); });
-  });
-  var anchor = main.querySelector('.jump') || main.querySelector('.facts');
+  var anchor = main.querySelector('.r-intro');
   if (anchor) anchor.parentNode.insertBefore(box, anchor.nextSibling);
 
   // matched words are tinted where they stand, without touching the page's markup

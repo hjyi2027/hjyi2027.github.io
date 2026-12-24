@@ -4,8 +4,8 @@ personal site of hyunjun yi. hand-written html, one stylesheet, one script. no b
 
 ## pages
 
-- `index.html`: home. name, a short intro, the venues, one line of honors, and the largest isosceles set in nine dimensions, filmed: its 46 points drawn as lights through a lens, one isosceles triangle lit at a time. the page opens like a title card. the set turns, comes into focus under the pointer, can be pressed and dragged, and the camera moves in as the page scrolls away
-- `research.html`: every paper with its status and links, under a counts strip and ten highlight cards. the source of truth for the counts
+- `index.html`: home. name, a short intro, one button, and the largest isosceles set in nine dimensions, filmed: its 46 points drawn as lights through a lens, one isosceles triangle lit at a time. the page opens like a title card. the set turns, comes into focus under the pointer, can be pressed and dragged, and the camera moves in as the page scrolls away
+- `research.html`: every listed paper with its status, authors and links: a title, one record line, no abstract. a filter field above the list
 - `404.html`: not-found page (absolute paths, since it is served from any url)
 
 ## files
@@ -18,13 +18,12 @@ personal site of hyunjun yi. hand-written html, one stylesheet, one script. no b
 ## when a paper changes status
 
 1. edit its entry in `research.html` (title link, the `.meta` line, position in the list)
-2. update the counts strip at the top of `research.html`, the two description metas, and the `updated` stamp. the ten highlight cards under the counts (two large, then two rows of four) repeat a status line each; keep them in step with their entries, and the open problems table with the mathematics entries
-3. if a new venue accepts a paper, add it to the `accepted at` line (`.hero-at`) in `index.html`
-4. bump `lastmod` in `sitemap.xml`
+2. update the two description metas if a count they name changes, and keep the open problems table in step with the mathematics entries
+3. bump `lastmod` in `sitemap.xml`
 
 a mathematics paper is listed only once it is on arxiv or has been accepted somewhere (the three jmm 2027 talks). zenodo-only preprints stay off the page until then.
 
-the filter reads `research.html` directly, so it needs no edits.
+the filter and the section counts read `research.html` directly, so they need no edits.
 
 when `style.css` or `site.js` changes, bump the `?v=` tag on their links in all three pages, so returning visitors don't mix new pages with an old cached file.
 

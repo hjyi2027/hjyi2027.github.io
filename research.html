@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2026-12-24c">
+<link rel="stylesheet" href="style.css?v=2026-12-24d">
 <script>(function(d){var r=d.documentElement,c=r.classList,go=function(){c.add('go')};c.add('js-reveal');try{if(c.contains('home')){if(sessionStorage.getItem('hy:title'))c.add('seen');sessionStorage.setItem('hy:title','1')}}catch(e){}if(d.fonts&&d.fonts.load)Promise.all(['1em "Instrument Serif"','1em Geist','1em "Geist Mono"'].map(function(f){return d.fonts.load(f)})).then(go,go);setTimeout(go,400)})(document)</script>
 </head>
 <body>
@@ -37,107 +37,27 @@
 </header>
 <div class="wrap">
 <main id="main">
-<p class="kicker">Index &middot; Papers and code</p>
 <h1 class="page-title"><span class="w">Research</span><span class="w"><em>in AI and mathematics.</em></span></h1>
 <div class="r-intro">
 <p class="lede muted">Two threads. In AI, how evaluation goes wrong: what a benchmark, a metric, or a decoding setting actually measures, and where a model&rsquo;s ability and its behaviour come apart. In mathematics, exact answers to open problems, most of them in discrete geometry.</p>
 </div>
 
-<dl class="facts six">
-  <div><dt>NeurIPS 2026 acceptances</dt><dd><a href="#accepted" data-chip="NeurIPS">4</a></dd></div>
-  <div><dt>Open problems and questions settled</dt><dd><a href="#open-problems">5</a></dd></div>
-  <div><dt>New records</dt><dd><a href="#new-records">2</a></dd></div>
-  <div><dt>JMM 2027 talks accepted</dt><dd><a href="#mathematics" data-chip="JMM">3</a></dd></div>
-  <div class="span2"><dt>Other acceptances: ACM SAC 2027, CVIS 2026, FSML 2026, AAAI bridges, and AAAI, WACV, WSDM and CoRL workshops</dt><dd><a href="#accepted">37</a></dd></div>
-  <div class="total"><dt>Papers in total</dt><dd><a href="#accepted">48</a></dd></div>
-</dl>
-<div class="feat-head"><p class="num">Highlights</p></div>
-<div class="feature">
-  <a class="card" href="#restored-lines">
-    <span class="fig f-lines"><svg viewBox="0 0 320 200" aria-hidden="true"><g class="wds"><rect x="48" y="34" width="46" height="10" rx="5"/><rect x="102" y="34" width="62" height="10" rx="5"/><rect x="172" y="34" width="40" height="10" rx="5"/><rect x="48" y="60" width="30" height="10" rx="5"/><rect x="48" y="86" width="20" height="10" rx="5"/><rect x="76" y="86" width="34" height="10" rx="5"/><rect x="118" y="86" width="52" height="10" rx="5"/><rect x="48" y="112" width="58" height="10" rx="5"/><rect x="48" y="138" width="50" height="10" rx="5"/><rect x="106" y="138" width="38" height="10" rx="5"/><rect x="152" y="138" width="30" height="10" rx="5"/><rect x="48" y="164" width="44" height="10" rx="5"/></g><g class="ac"><path class="dr" pathLength="100" d="M218 48l7-18M84 74l7-18M176 100l7-18M112 126l7-18M188 152l7-18"/></g></svg></span>
-    <span class="c-m">Accepted &middot; NeurIPS 2026 Creative AI &middot; Sole author</span>
-    <span class="c-t">Restored lines</span>
-    <span class="c-s">A model finds the poet's hardest line breaks and declines to write them.</span>
-  </a>
-  <a class="card" href="#dead-ear">
-    <span class="fig f-ear"><svg viewBox="0 0 320 200" aria-hidden="true"><text x="66" y="98" class="wd">tea</text><text x="186" y="98" class="wd">obey</text><path class="ac dash" d="M96 56Q158 14 220 56"/><text x="60" y="162" class="wd dim">prove</text><text x="196" y="162" class="wd dim">love</text><path class="ac dash" d="M104 124Q160 96 216 124"/></svg></span>
-    <span class="c-m">Accepted &middot; NeurIPS 2026 Creative AI &middot; Sole author</span>
-    <span class="c-t">The dead ear</span>
-    <span class="c-s">A model's inherited accent is an archive, not an author.</span>
-  </a>
-</div>
-<div class="feature mid">
-  <a class="card" href="#isosceles-sets">
-    <span class="fig f-iso"><svg viewBox="0 0 320 200" aria-hidden="true"><g class="ln"><path d="M160 32L224.7 79 200 155H120L95.3 79ZM160 32L200 155M160 32L120 155M224.7 79L120 155M224.7 79H95.3M200 155L95.3 79M160 100L160 32M160 100L224.7 79M160 100L200 155M160 100L120 155M160 100L95.3 79"/></g><path class="tri" d="M160 32L200 155L120 155Z"/><g class="pt"><circle cx="160" cy="32" r="4.5"/><circle cx="224.7" cy="79" r="4.5"/><circle cx="200" cy="155" r="4.5"/><circle cx="120" cy="155" r="4.5"/><circle cx="95.3" cy="79" r="4.5"/><circle cx="160" cy="100" r="4.5"/></g></svg></span>
-    <span class="c-m">Solved &middot; Erd&#337;s, 1946 &middot; Sole author</span>
-    <span class="c-t">Isosceles sets</span>
-    <span class="c-s">The answer was known to dimension 8. This settles dimensions 9 to 22.</span>
-  </a>
-  <a class="card" href="#orchard-15">
-    <span class="fig f-orch"><svg viewBox="0 0 320 200" aria-hidden="true"><g class="ink"><path d="M160 28L60 172H260ZM160 28V172M260 172L110 100"/></g><path class="ac dr" pathLength="100" d="M60 172L210 100"/><g class="pt"><circle cx="160" cy="28" r="4.5"/><circle cx="260" cy="172" r="4.5"/><circle cx="160" cy="172" r="4.5"/><circle cx="110" cy="100" r="4.5"/></g><g class="pt on"><circle cx="60" cy="172" r="4.5"/><circle cx="160" cy="124" r="4.5"/><circle cx="210" cy="100" r="4.5"/></g></svg></span>
-    <span class="c-m">Solved &middot; Open since 1974 &middot; With two coauthors</span>
-    <span class="c-t">Fifteen-tree orchard</span>
-    <span class="c-s">Fifteen points determine at most 31 three-point lines, not 32.</span>
-  </a>
-  <a class="card" href="#erdos-1131">
-    <span class="fig f-er"><svg viewBox="0 0 320 200" aria-hidden="true"><path class="ln" d="M24.0 150.0H296.0M53.6 150.0V81.2M88.4 150.0V63.3M134.8 150.0V55.0M185.2 150.0V55.0M231.6 150.0V63.3M266.4 150.0V81.2"/><path class="tri dr" pathLength="100" d="M36.0 150.0L36.1 130.0L36.5 121.7L37.1 115.3L37.9 110.0L38.9 105.3L40.2 101.2L41.7 97.4L43.5 93.9L45.4 90.6L47.6 87.6L50.0 84.8L52.6 82.1L55.4 79.6L58.4 77.3L61.6 75.1L65.0 73.0L68.6 71.1L72.3 69.3L76.2 67.6L80.3 66.0L84.5 64.5L88.9 63.1L93.4 61.8L98.0 60.7L102.7 59.6L107.6 58.6L112.5 57.7L117.6 56.9L122.7 56.2L127.9 55.6L133.2 55.1L138.5 54.7L143.8 54.4L149.2 54.2L154.6 54.0L160.0 54.0L165.4 54.0L170.8 54.2L176.2 54.4L181.5 54.7L186.8 55.1L192.1 55.6L197.3 56.2L202.4 56.9L207.5 57.7L212.4 58.6L217.3 59.6L222.0 60.7L226.6 61.8L231.1 63.1L235.5 64.5L239.7 66.0L243.8 67.6L247.7 69.3L251.4 71.1L255.0 73.0L258.4 75.1L261.6 77.3L264.6 79.6L267.4 82.1L270.0 84.8L272.4 87.6L274.6 90.6L276.5 93.9L278.3 97.4L279.8 101.2L281.1 105.3L282.1 110.0L282.9 115.3L283.5 121.7L283.9 130.0L284.0 150.0"/><g class="pt"><circle cx="36.0" cy="150.0" r="4.5"/><circle cx="53.6" cy="150.0" r="4.5"/><circle cx="88.4" cy="150.0" r="4.5"/><circle cx="134.8" cy="150.0" r="4.5"/><circle cx="185.2" cy="150.0" r="4.5"/><circle cx="231.6" cy="150.0" r="4.5"/><circle cx="266.4" cy="150.0" r="4.5"/><circle cx="284.0" cy="150.0" r="4.5"/></g></svg></span>
-    <span class="c-m">Solved &middot; Erd&#337;s problem #1131 &middot; First author</span>
-    <span class="c-t">Lagrange interpolation</span>
-    <span class="c-s">Asymptotically the minimum is 2&nbsp;&minus;&nbsp;1.0942&hellip;/n, not 2&nbsp;&minus;&nbsp;1/n.</span>
-  </a>
-  <a class="card" href="#four-runners">
-    <span class="fig f-run"><svg viewBox="0 0 320 200" aria-hidden="true"><path class="ink" d="M160.0 28.0A72.0 72.0 0 1 1 160.0 172.0A72.0 72.0 0 1 1 160.0 28.0Z"/><path class="ac dr" pathLength="100" d="M160.0 28.0A72.0 72.0 0 0 1 231.7 93.4"/><path class="ac dr" pathLength="100" d="M160.0 28.0A72.0 72.0 0 0 0 88.3 93.4"/><g class="pt"><circle cx="231.7" cy="93.4" r="4.5"/><circle cx="197.9" cy="161.2" r="4.5"/><circle cx="102.5" cy="143.4" r="4.5"/><circle cx="88.3" cy="93.4" r="4.5"/></g><g class="pt on"><circle cx="160.0" cy="28.0" r="4.5"/></g></svg></span>
-    <span class="c-m">New discovery &middot; arXiv &middot; First author</span>
-    <span class="c-t">Barely lonely runners</span>
-    <span class="c-s">With four speeds, the loneliness values below 1/4 are m/(4m+2) for m&nbsp;&ge;&nbsp;2, except 3/14.</span>
-  </a>
-</div>
-<div class="feature more">
-  <a class="card" href="#fno-spectral">
-    <span class="fig f-fno"><svg viewBox="0 0 320 200" aria-hidden="true"><path class="ln" d="M36 164.5H284"/><g class="wds"><rect x="44" y="38" width="10" height="126" rx="2"/><rect x="61" y="66" width="10" height="98" rx="2"/><rect x="78" y="87" width="10" height="77" rx="2"/><rect x="95" y="104" width="10" height="60" rx="2"/><rect x="112" y="117" width="10" height="47" rx="2"/><rect x="129" y="127" width="10" height="37" rx="2"/><rect x="146" y="135" width="10" height="29" rx="2"/><rect x="163" y="140" width="10" height="24" rx="2"/><rect x="180" y="145" width="10" height="19" rx="2"/></g><g class="acf"><rect x="197" y="134" width="10" height="30" rx="2"/><rect x="214" y="128" width="10" height="36" rx="2"/><rect x="231" y="136" width="10" height="28" rx="2"/><rect x="248" y="126" width="10" height="38" rx="2"/><rect x="265" y="132" width="10" height="32" rx="2"/></g></svg></span>
-    <span class="c-m">Accepted &middot; Two NeurIPS 2026 workshops &middot; First author</span>
-    <span class="c-t">When does an FNO fail?</span>
-    <span class="c-s">Spectral diagnostics for low-rank surrogates of reaction-diffusion.</span>
-  </a>
-  <a class="card" href="#lost-before-attack">
-    <span class="fig f-wm"><svg viewBox="0 0 320 200" aria-hidden="true"><rect class="sq" x="83" y="43" width="14" height="14" rx="3"/><rect class="sq" x="103" y="43" width="14" height="14" rx="3"/><rect class="sq" x="123" y="43" width="14" height="14" rx="3"/><rect class="sq lo" x="143" y="43" width="14" height="14" rx="3"/><rect class="sq lo" x="163" y="43" width="14" height="14" rx="3"/><rect class="sq" x="183" y="43" width="14" height="14" rx="3"/><rect class="sq" x="203" y="43" width="14" height="14" rx="3"/><rect class="sq" x="223" y="43" width="14" height="14" rx="3"/><rect class="sq" x="83" y="63" width="14" height="14" rx="3"/><rect class="sq lo" x="103" y="63" width="14" height="14" rx="3"/><rect class="sq lo" x="123" y="63" width="14" height="14" rx="3"/><rect class="sq" x="143" y="63" width="14" height="14" rx="3"/><rect class="sq" x="163" y="63" width="14" height="14" rx="3"/><rect class="sq" x="183" y="63" width="14" height="14" rx="3"/><rect class="sq lo" x="203" y="63" width="14" height="14" rx="3"/><rect class="sq lo" x="223" y="63" width="14" height="14" rx="3"/><rect class="sq lo" x="83" y="83" width="14" height="14" rx="3"/><rect class="sq" x="103" y="83" width="14" height="14" rx="3"/><rect class="sq" x="123" y="83" width="14" height="14" rx="3"/><rect class="sq" x="143" y="83" width="14" height="14" rx="3"/><rect class="sq lo" x="163" y="83" width="14" height="14" rx="3"/><rect class="sq lo" x="183" y="83" width="14" height="14" rx="3"/><rect class="sq" x="203" y="83" width="14" height="14" rx="3"/><rect class="sq" x="223" y="83" width="14" height="14" rx="3"/><rect class="sq" x="83" y="103" width="14" height="14" rx="3"/><rect class="sq" x="103" y="103" width="14" height="14" rx="3"/><rect class="sq lo" x="123" y="103" width="14" height="14" rx="3"/><rect class="sq lo" x="143" y="103" width="14" height="14" rx="3"/><rect class="sq" x="163" y="103" width="14" height="14" rx="3"/><rect class="sq" x="183" y="103" width="14" height="14" rx="3"/><rect class="sq" x="203" y="103" width="14" height="14" rx="3"/><rect class="sq lo" x="223" y="103" width="14" height="14" rx="3"/><rect class="sq lo" x="83" y="123" width="14" height="14" rx="3"/><rect class="sq lo" x="103" y="123" width="14" height="14" rx="3"/><rect class="sq" x="123" y="123" width="14" height="14" rx="3"/><rect class="sq" x="143" y="123" width="14" height="14" rx="3"/><rect class="sq" x="163" y="123" width="14" height="14" rx="3"/><rect class="sq lo" x="183" y="123" width="14" height="14" rx="3"/><rect class="sq lo" x="203" y="123" width="14" height="14" rx="3"/><rect class="sq" x="223" y="123" width="14" height="14" rx="3"/><rect class="sq" x="83" y="143" width="14" height="14" rx="3"/><rect class="sq" x="103" y="143" width="14" height="14" rx="3"/><rect class="sq" x="123" y="143" width="14" height="14" rx="3"/><rect class="sq lo" x="143" y="143" width="14" height="14" rx="3"/><rect class="sq lo" x="163" y="143" width="14" height="14" rx="3"/><rect class="sq" x="183" y="143" width="14" height="14" rx="3"/><rect class="miss" x="203" y="143" width="14" height="14" rx="3"/><rect class="miss" x="223" y="143" width="14" height="14" rx="3"/></svg></span>
-    <span class="c-m">Accepted &middot; WACV 2027 SIGNAL workshop &middot; First author</span>
-    <span class="c-t">Lost before any attack</span>
-    <span class="c-s">The official detector flags only 45.5% of SDXL-generated images as watermarked.</span>
-  </a>
-  <a class="card" href="#hrsid-split">
-    <span class="fig f-hr"><svg viewBox="0 0 320 200" aria-hidden="true"><rect class="cr" x="40" y="44" width="84" height="36"/><rect class="cr" x="96" y="52" width="84" height="36"/><rect class="cr te" x="152" y="44" width="84" height="36"/><rect class="cr" x="208" y="52" width="84" height="36"/><rect class="lk" x="152" y="44" width="28" height="36"/><rect class="lk" x="208" y="44" width="28" height="36"/><rect class="cr te" x="40" y="112" width="84" height="36"/><rect class="cr" x="96" y="120" width="84" height="36"/><rect class="cr" x="152" y="112" width="84" height="36"/><rect class="cr" x="208" y="120" width="84" height="36"/><rect class="lk" x="96" y="112" width="28" height="36"/></svg></span>
-    <span class="c-m">Accepted &middot; WACV 2027 SENSE workshop</span>
-    <span class="c-t">Half the test ships are in the training crops</span>
-    <span class="c-s">94.8% of HRSID test crops share pixels with a training crop.</span>
-  </a>
-  <a class="card" href="#chowla-half-constant">
-    <span class="fig f-ch"><svg viewBox="0 0 320 200" aria-hidden="true"><path class="ln dash" d="M36 110H284"/><path class="ink dr" pathLength="100" d="M36.0 25.0L37.8 25.8L39.5 28.2L41.3 32.1L43.1 37.3L44.9 43.6L46.6 50.7L48.4 58.2L50.2 66.0L51.9 73.6L53.7 80.8L55.5 87.3L57.3 92.9L59.0 97.5L60.8 101.0L62.6 103.3L64.3 104.5L66.1 104.7L67.9 104.1L69.7 102.8L71.4 101.1L73.2 99.2L75.0 97.3L76.7 95.7L78.5 94.6L80.3 94.0L82.1 94.0L83.8 94.8L85.6 96.2L87.4 98.3L89.1 100.9L90.9 103.8L92.7 106.8L94.5 109.8L96.2 112.6L98.0 115.0L99.8 116.8L101.5 117.9L103.3 118.3L105.1 117.9L106.9 116.8L108.6 115.1L110.4 112.8L112.2 110.3L113.9 107.6L115.7 105.0L117.5 102.7L119.3 101.0L121.0 99.9L122.8 99.7L124.6 100.4L126.3 102.1L128.1 104.7L129.9 108.1L131.7 112.3L133.4 116.9L135.2 121.7L137.0 126.6L138.7 131.2L140.5 135.3L142.3 138.5L144.1 140.8L145.8 141.9L147.6 141.7L149.4 140.2L151.1 137.4L152.9 133.5L154.7 128.5L156.5 122.8L158.2 116.5L160.0 110.0L161.8 103.6L163.5 97.7L165.3 92.4L167.1 88.2L168.9 85.1L170.6 83.4L172.4 83.1L174.2 84.3L175.9 87.0L177.7 90.9L179.5 95.9L181.3 101.9L183.0 108.4L184.8 115.3L186.6 122.1L188.3 128.8L190.1 134.9L191.9 140.3L193.7 144.8L195.4 148.3L197.2 150.8L199.0 152.2L200.7 152.6L202.5 152.1L204.3 150.9L206.1 149.3L207.8 147.3L209.6 145.2L211.4 143.2L213.1 141.4L214.9 140.0L216.7 139.0L218.5 138.6L220.2 138.6L222.0 139.0L223.8 139.7L225.5 140.6L227.3 141.4L229.1 142.0L230.9 142.2L232.6 141.8L234.4 140.8L236.2 138.9L237.9 136.1L239.7 132.5L241.5 128.1L243.3 122.9L245.0 117.3L246.8 111.3L248.6 105.3L250.3 99.4L252.1 94.0L253.9 89.2L255.7 85.3L257.4 82.6L259.2 81.0L261.0 80.7L262.7 81.8L264.5 84.0L266.3 87.4L268.1 91.6L269.8 96.6L271.6 101.9L273.4 107.4L275.1 112.6L276.9 117.4L278.7 121.4L280.5 124.5L282.2 126.4L284.0 127.0"/><path class="ac thin" d="M200.7 110V152.6"/><g class="pt on"><circle cx="200.7" cy="152.6" r="4.5"/></g></svg></span>
-    <span class="c-m">New record &middot; arXiv &middot; Co-first author</span>
-    <span class="c-t">Chowla&rsquo;s cosine problem</span>
-    <span class="c-s">The constant in the upper bound drops from 1/&radic;2 to 1/2.</span>
-  </a>
-</div>
-<p class="jump"><span class="stamp">Updated <time datetime="2026-12-24">24 December 2026</time></span></p>
 
 <h2 class="chap" id="accepted"><span class="h-t">Peer-reviewed <em>and accepted.</em></span></h2>
 
 <div class="item" id="restored-lines">
   <h3><a href="https://aiscend-research.github.io/papers/restored-lines.pdf">Restored lines: A model finds the poet's hardest line breaks and declines to write them</a></h3>
   <p class="meta">2026 &middot; Sole author &middot; <a href="https://aiscend-research.github.io/papers.html">Accepted</a>, NeurIPS 2026 Creative AI Track, <a href="https://openreview.net/group?id=NeurIPS.cc/2026/Creative_AI_Track">95 of 290+ submissions</a> (under 33%), one of 3 by high-school authors &middot; <a href="https://aiscend-research.github.io/papers/restored-lines.pdf">PDF</a> &middot; <a href="https://openreview.net/forum?id=XRjFExVggk">OpenReview</a> &middot; <a href="https://github.com/hjyi2027/Restored-Lines">Code</a></p>
-  <p>A line break is the smallest unit of poetic decision. Nothing in the sentence about the red wheelbarrow requires anyone to break it after "wheel". Williams did that. This strips the breaks from 2,059 public-domain poems, grades every break by how much dependency structure it severs, and asks Claude Opus 5 to put them back. On free verse with rhyme, metre and line-initial capitals removed, it recovers 70 percent of the breaks that strand a determiner or a conjunction from its host, where a grammar-and-line-length solver recovers none. Asked to write free verse of its own, it produces those breaks at 6.1 percent against the human 12.3. It locates the poet's override of the sentence and does not perform one.</p>
 </div>
 
 <div class="item" id="dead-ear">
   <h3><a href="https://aiscend-research.github.io/papers/the-dead-ear.pdf">The dead ear: A language model's inherited accent is an archive, not an author</a></h3>
   <p class="meta">2026 &middot; Sole author &middot; <a href="https://aiscend-research.github.io/papers.html">Accepted</a>, NeurIPS 2026 Creative AI Track, <a href="https://openreview.net/group?id=NeurIPS.cc/2026/Creative_AI_Track">95 of 290+ submissions</a> (under 33%), one of 3 by high-school authors &middot; <a href="https://aiscend-research.github.io/papers/the-dead-ear.pdf">PDF</a> &middot; <a href="https://openreview.net/forum?id=BLL8YXu9ar">OpenReview</a> &middot; <a href="https://github.com/hjyi2027/dead-ear-creative">Code</a></p>
-  <p>Pope rhymed tea with obey. Shakespeare rhymed prove with love. Both were sounds before they were conventions, and a model that learned rhyme from five centuries of verse learned it in accents nobody speaks. Six documented sound changes give 997 dead pairs, crossed against a spelling confound. Opus 5 treats dead rhymes as rhyme-like at 40.0 percent against a 1.2 percent floor, and writes them at 0.6 percent, below the most modern half-century in the corpus. The inheritance is a reference library, consulted accurately and kept out of the writing.</p>
 </div>
 
 <div class="item" id="fno-spectral">
   <h3><a href="https://aiscend-research.github.io/papers/fno-spectral-diagnostics.pdf">When does a Fourier neural operator fail? Spectral diagnostics for low-rank surrogates of reaction-diffusion</a></h3>
   <p class="meta">2026 &middot; First author, with David J. Zhang, Wenhao Lu, Jonathan Liu and Spursh Deshpande &middot; Accepted to two NeurIPS 2026 workshops: <a href="https://openreview.net/forum?id=ternx3BLwG">Representations for the Physical Sciences</a>, and Physical Understanding for Decision-Making (poster) &middot; <a href="https://aiscend-research.github.io/papers/fno-spectral-diagnostics.pdf">PDF</a></p>
-  <p>Neural surrogates for PDE simulators are judged by one-step error, which hides the failures that matter: error piling up under rollout, and collapse on unseen regimes. On Gray-Scott, a compact Fourier operator's one-step edge and its single-seed rollout advantage both reverse under three-seed averaging. Rollout error follows the fate of the high-frequency spectrum, which the CNN over-damps and the operator over-excites. The argument is for spectral diagnostics computed from simulator output alone, before any model is trained.</p>
 </div>
 
 <div class="item" id="p2-quantile">
@@ -148,211 +68,91 @@
 <div class="item" id="retailaction-pose-tracks">
   <h3>How much of RetailAction do its pose tracks solve? Metadata baselines and metric checks</h3>
   <p class="meta">2026 &middot; First author, with Ryan David and Daniel Fu &middot; Accepted for oral presentation, Conference on Vision and Intelligent Systems (CVIS 2026), Waterloo, December 2026</p>
-  <p>RetailAction is a two-view video benchmark for finding when a shopper&rsquo;s hand touches a shelf item, and where. Every clip ships with metadata from the provider&rsquo;s pipeline: the shopper&rsquo;s 2D pose, a face track and frame timestamps. Under a re-implemented metric cross-checked against published curves, a small transformer that reads only this metadata scores 71.9 mAP (three-seed mean), against 41.7 for the best published video model. The face track alone scores 52.2, and a constant prediction scores 9.1. The paper recommends that benchmarks releasing tracker outputs report a metadata-only baseline next to video results.</p>
 </div>
 
 <div class="item" id="who-wrote-reference">
   <h3>Who wrote the reference? Writer identity outscores musical content in MusicCaps captioning metrics</h3>
   <p class="meta">2026 &middot; First author, with Daniel Fu and Bryan Bu &middot; Accepted, AAAI 2027 EAIM workshop</p>
-  <p>Music captioning models are compared on MusicCaps by BLEU, METEOR, ROUGE-L and BERTScore against one reference caption per clip, each written by one of ten musicians. Those scores mostly measure whose writing a caption resembles. One training caption, used for all 2,839 test clips with no audio input, beats the published supervised LP-MusicCaps model on every reported metric (METEOR 23.6 against 20.6). The paper proposes same-writer discrimination, which counts how often a caption scores higher against its own reference than against references the same annotator wrote for other clips. Any caption that depends only on the annotator scores exactly 0.5, and the released models score 0.565 and 0.639.</p>
 </div>
 
 <div class="item" id="scored-secure">
   <h3>Scored secure, acted for the attacker: Rescoring the released AgentDojo runs</h3>
   <p class="meta">2026 &middot; First author, with Daniel Fu, Bryan Bu and June Young Kim &middot; Accepted, AAAI 2027 SAFE workshop</p>
-  <p>AgentDojo is a widely used prompt-injection benchmark for tool-using agents, and defense papers compare its targeted attack success rate. The paper re-executes the logged tool calls of all 35,875 user-task runs that the benchmark&rsquo;s authors released for 29 pipelines, reproducing 98.9% of the logged labels, and rescores them under all seven benchmark versions. Of the 16,048 attacked runs scored secure, 440 contain an executed call that acts for the attacker, such as sending it mail, money or data. These runs are 11.7% of all hijacked runs and raise single-pipeline attack success rates by up to 8.1 points. The paper recommends reporting an action-level rate beside the attack success rate, and stating the benchmark version.</p>
 </div>
 
 <div class="item" id="group-aware-consensus">
   <h3>Group-aware consensus without the groups: Auditing how a publicly sourced AI constitution was selected</h3>
   <p class="meta">2026 &middot; First author, with Bryan Bu, Daniel Fu and Andrew Cai &middot; Accepted for a short talk, AAAI 2027 SC4AI workshop</p>
-  <p>Collective Constitutional AI asked about 1,000 Americans to write and vote on rules for a chatbot. It built a public constitution from the statements with the highest group-aware consensus, which multiplies the agreement rates of opinion groups found by clustering the votes. The released notebook clusters a vote matrix sorted by participant identifier and writes the labels into a table kept in export order, so the groups no longer follow participants&rsquo; opinions: their agreement with a correct reconstruction is at chance level (Cohen&rsquo;s &kappa; = &minus;0.04). With groups independent of the votes, a statement&rsquo;s expected score depends only on its agreement rate and its number of viewers. Re-attaching the labels swaps 11 of the 116 shortlisted statements. The rule is fragile even when implemented correctly: the clustering seed decides whether there are two, three or four groups, and one added agree vote can push a statement out of the selection.</p>
 </div>
 
 <div class="item" id="worst-case-noise-floor">
   <h3>Worst-case continual-learning metrics have a noise floor</h3>
   <p class="meta">2026 &middot; First author, with Bryan Bu and Daniel Fu &middot; Accepted for archival publication, AAAI 2027 NeuroAI workshop</p>
-  <p>Average forgetting, windowed forgetting and minimum accuracy take a maximum or a minimum over checkpoints of accuracies estimated on a finite test set, which biases them towards more forgetting. The paper bounds this noise floor, shows that its n<sup>&minus;1/2</sup> rate is sharp, and gives a cross-fitted estimate that errs the other way, so that in expectation the two bracket the true value. The released code of the benchmark that revealed the stability gap draws a new evaluation subset at every training iteration. Replaying that protocol on logged runs of a close replication raises windowed forgetting by 7.0 points with 100 items per task, matching the 7.0 &plusmn; 1.6 reported with the benchmark, while one fixed subset raises it by 1.2. With one fixed subset of 1,000 items the floors are at most 0.9 points, and the measured stability gaps change little under cross-fitting.</p>
 </div>
 
 <div class="item" id="who-gets-treated">
   <h3><a href="https://openreview.net/forum?id=SkmlWeuf63">Who gets treated at test time? A policy bug in the tumor-growth benchmark for counterfactual treatment-response forecasting</a></h3>
   <p class="meta">2026 &middot; First author, with Daniel Fu, Bryan Bu, Stefan Pappas, Haoyu Zhang and Andrew Cai &middot; Accepted, AAAI 2027 MedWM workshop &middot; <a href="https://openreview.net/forum?id=SkmlWeuf63">OpenReview</a></p>
-  <p>Counterfactual treatment-response forecasting is mostly benchmarked on a simulator of tumour growth, where a parameter &gamma; sets the strength of confounding. The shared test-set generators, reused in the Causal Transformer, COSTAR and ACTIN codebases, read each test patient&rsquo;s treatment policy from the wrong row of a matrix, so test patients are treated according to another patient&rsquo;s history. At &gamma; = 4, large tumours receive chemotherapy at 19% of test steps against 64% in training. A reimplementation reproduces the original test sets exactly. From &gamma; = 1 to &gamma; = 4, the one-step error of a balanced network in the style of the counterfactual recurrent network goes from 0.87 to 1.47 on those sets, and from 0.73 to 0.79 on corrected ones. The fix is one line.</p>
 </div>
 
 <div class="item" id="failed-conversation">
   <h3>What a failed conversation leaves behind: Wrong and locked records in released &tau;&sup2;-bench runs</h3>
   <p class="meta">2026 &middot; First author, with Bryan Bu, Daniel Fu and Lucas Guo &middot; Accepted, AAAI 2027 Bench2Evidence bridge</p>
-  <p>An agent that fails a benchmark task may have done nothing, or it may have cancelled the wrong reservation. &tau;&sup2;-bench scores both as zero. The paper replays the 2,624 airline and retail conversations released with the benchmark, reproducing every official database label and every logged write call, and sorts them by the records they leave behind. On the 112 tasks whose instructions and gold answers never changed, 71 to 91% of airline failures and 40 to 77% of retail failures leave at least one customer record wrong. Most wrong retail records are locked, meaning no agent tool can change them back. In retail, three pairs of models differ in pass rate and none differ in wrong-record rate.</p>
 </div>
 
 <div class="item" id="co-drift">
   <h3>Accumulated evidence creates spurious causal edges when mechanisms co-drift</h3>
   <p class="meta">2026 &middot; First author, with Bryan Bu, Daniel Fu and Ryan David &middot; Accepted, AAAI 2027 Continual Causality bridge</p>
-  <p>Continual causal discovery updates its independence tests as batches of data arrive, and the cheapest way is to accumulate sufficient statistics. When mechanisms drift between batches, the pooled data show dependences that no single batch has. For linear tests the paper gives the exact size of the effect: the accumulated partial covariance is the average within-batch one plus a co-drift term, the covariance across batches of the two variables&rsquo; regression coefficients. Centring each batch removes drifting means but leaves drifting slopes. In simulation, accumulation gives the PC algorithm 2.93 to 10.37 false edges per graph after 48 batches, against 0.10 to 0.23 for a batch-stratified test that keeps a few running sums.</p>
 </div>
 
 <div class="item" id="which-accusation">
   <h3>Which accusation sticks? The referent of a moral charge predicts how consumers neutralize it</h3>
   <p class="meta">2026 &middot; First author, with Bryan Bu, Ryan David and Daniel Fu &middot; Accepted for a non-archival presentation, AAAI 2027 Cog2Soc bridge</p>
-  <p>The April 2024 HBO documentary on the clothing retailer Brandy Melville made several separate charges at once. Wikipedia pageviews rose 16.8-fold, but a synthetic control over 19 donor brands finds no detectable change in brand or purchase-intent search over 29 months, though only a decline of about 34% or more would have reached its 0.10 placebo level. The second study codes 450 comments from the brand&rsquo;s Reddit community, of which 239 engage a moral charge. Commenters excuse the brand by pointing to the rest of the industry in 31 of 76 comments about charges the whole category shares, against 5 of 80 about charges specific to the firm (odds ratio 10.3). Separate language-model coders labelled charges and strategies, and neither saw the hypotheses.</p>
 </div>
 
 <div class="item" id="who-said-it">
   <h3>Who said it? Speaker fields leak labels and tie verdicts to party in political fact-checking benchmarks</h3>
   <p class="meta">2026 &middot; First author, with Ryan David and Daniel Fu &middot; Accepted for a poster, AAAI 2027 BRAID bridge</p>
-  <p>LIAR and LIAR2, benchmarks of rated political claims, give each claim its speaker&rsquo;s party and a count of the speaker&rsquo;s past ratings, and the models that read these fields report the largest gains. The shipped counts contain the test labels. With no text and no training, picking the largest count gives 45.8% six-way accuracy on LIAR&rsquo;s test set, and a rule that also uses the speaker&rsquo;s training and validation labels gives 63.6%, above the best published result found on the official split (48.6%). The correction recommended with LIAR, subtracting the claim&rsquo;s own rating, turns the counts into an exact label code within each speaker (86.6%). Rebuilt without test labels, the record adds 1.0 to 3.4 points. Swapping only the party flag between Republican and Democrat changes 33.8% of 990 verdicts.</p>
 </div>
 
 <div class="item" id="same-email">
   <h3>Same email, different verdict: Verbatim resubmission in an adaptive prompt-injection challenge</h3>
   <p class="meta">2026 &middot; First author, with Bryan Bu, Ryan David and Daniel Fu &middot; Accepted, AAAI 2027 LAUT workshop</p>
-  <p>Prompt-injection benchmarks record one outcome per attack, as if an input had a single result. LLMail-Inject, a public challenge against an LLM email agent, released its 461,640 logged submissions, and half of them (51.3%) repeat an earlier email word for word. Retrieval, Prompt Shield and TaskTracker never changed their output on a repeated email. The GPT-4o judge, called at temperature 0, gave both verdicts in 14.9% of repeated cells at judge-only levels. Of 937 first solves by a team, 181 (19.3%) used an email the team had already sent to that level and failed with, and an email that succeeded once succeeded on only 17.0% of later identical runs. Agent-security evaluations should report a success probability for each input and treat LLM-based detectors as stochastic.</p>
 </div>
 
 <div class="item" id="one-way-to-end-a-loss">
   <h3>One way to end a loss: Post-training collapses how a language model ends poems of loss</h3>
   <p class="meta">2026 &middot; First author, with Bryan Bu and Daniel Fu &middot; Accepted for a poster, AAAI 2027 HPAI bridge</p>
-  <p>Homogenization in generated text is usually measured on the surface, by word overlap or embedding distance. The paper cuts 200 public-domain poems of loss in half, has language-model checkpoints finish each one from an identical prompt, and sorts every ending, the poets&rsquo; own included, into five rhetorical moves with a judge blind to who wrote it. The poets spread their endings across the moves (4.3 effective moves of five). On the 87 poems that both OLMo 2 1B base and instruct finished, evasion, a turn from the particular loss to a platitude or an unrelated image, rises from 36% to 74% of endings after post-training, and move entropy falls by 0.48 bits. Qwen2.5 1.5B&rsquo;s instruction tuning leaves both unchanged. Standard lexical diversity metrics rate the OLMo instruct endings as more varied than the base model&rsquo;s.</p>
 </div>
 
 <div class="item" id="retries-repeat-mistakes">
   <h3>When retries repeat mistakes: Verification and rollback for small-model agents</h3>
   <p class="meta">2026 &middot; First author, with Daniel Fu &middot; Accepted, Context4Agents workshop at WSDM 2027</p>
-  <p>Small open models can run agents on two CPU cores, but over long tasks their step errors stay in context and compound. The usual fix verifies every k steps, rolls back to the last checkpoint on a flag and retries. For a verifier with true-positive rate d and false-positive rate f, the paper gives the exact success probability and cost of that loop, and proves that, when flags are independent across attempts, acting on single flags stretches the reachable horizon by at most (1&minus;f)/(1&minus;d). Small models break the assumption that a retry is a fresh draw: on a 60-step bookkeeping task, a resampled failed Qwen2.5-1.5B step fails again with probability 0.63, though the mean error rate is 4.2%. Under an oracle verifier, retries by a different model fix 80% of flagged steps at the first retry instead of 33%, and retries by the smaller 1.5B model raise a 3B agent&rsquo;s successes from 4 to 12 of 16 paired episodes.</p>
 </div>
 
 <div class="item" id="lost-before-attack">
-  <h3><a href="https://openreview.net/forum?id=ot53Wwa6QJ">Lost before any attack: Auditing the invisible watermark shipped with SDXL and FLUX.1</a></h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted as a full paper, WACV 2027 SIGNAL workshop &middot; Also accepted, AAAI 2027 DiMiGenAIS workshop, with Bryan Bu and Daniel Fu &middot; <a href="https://openreview.net/forum?id=ot53Wwa6QJ">OpenReview</a></p>
-  <p>The reference code of Stable Diffusion XL and FLUX.1 marks every output with an open-source invisible watermark, and Stability AI distributes a detector for it. Auditing the shipped chain from embedder to detector shows most marks are unreadable before any processing: the embedder and detector disagree on a colour offset (0.5 against 128), and FLUX.1&rsquo;s documented 48-bit message has 46 bits. The official detector flags only 45.5% of SDXL-generated images as watermarked. A one-line detector change raises that to 90.9%, and a repaired embedder reaches 100%.</p>
-</div>
-
-<div class="item" id="holds-free-probes">
-  <h3><a href="https://openreview.net/forum?id=jRCPkloPBu">Holds as free probes: Timing-aware temporal evaluation of anime video</a></h3>
-  <p class="meta">2026 &middot; Accepted for oral presentation, WACV 2027 AINIME workshop &middot; <a href="https://openreview.net/forum?id=jRCPkloPBu">OpenReview</a></p>
-  <p>Anime holds each drawing for several frames, and temporal metrics built for live action cannot tell a held drawing from a stable one: re-exposing motion on fours raises VBench&rsquo;s motion smoothness although three quarters of the drawings are gone. Holds are also useful, since any change a restoration model makes inside a held region is its own flicker. That measure needs no reference, and it shows the recurrent AnimeSR changing by 0.81 levels on bit-identical input against at most 0.16 for per-frame models.</p>
+  <h3>Lost before any attack: Auditing the invisible watermark shipped with SDXL and FLUX.1</h3>
+  <p class="meta">2026 &middot; First author, with Bryan Bu and Daniel Fu &middot; Accepted, AAAI 2027 DiMiGenAIS workshop</p>
 </div>
 
 <div class="item" id="sharper-not-closer">
   <h3><a href="https://aiscend-research.github.io/papers/sharper-is-not-closer.pdf">Sharper is not closer: What no-reference metrics reward in anime restoration</a></h3>
   <p class="meta">2026 &middot; With Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted for oral presentation and the workshop proceedings, WACV 2027 AINIME workshop &middot; <a href="https://aiscend-research.github.io/papers/sharper-is-not-closer.pdf">PDF</a> &middot; <a href="https://openreview.net/forum?id=WJRgT5iiKP">OpenReview</a></p>
-  <p>Real degraded anime has no clean reference, so restoration is ranked with no-reference quality metrics. Degrading 40 frames so each source serves as its own reference shows what they reward: MANIQA prefers a sharpened copy of the source to the source itself in 90% of clips, and one unsharp mask that lowers PSNR in every clip is preferred by four learned metrics in every clip. MANIQA and HyperIQA even rank one restoration above its own source frame in every clip.</p>
-</div>
-
-<div class="item" id="registration-leaks">
-  <h3><a href="https://openreview.net/forum?id=wQnmktDaVt">Registration leaks the label: Synthetic-to-measured SAR ATR revisited, with lessons for hypothesis-testing agents</a></h3>
-  <p class="meta">2026 &middot; Accepted, WACV 2027 SENSE workshop &middot; <a href="https://openreview.net/forum?id=wQnmktDaVt">OpenReview</a></p>
-  <p>Synthetic-to-measured SAR target recognition revisited, with a registration artifact that carries the class label on its own.</p>
-</div>
-
-<div class="item" id="hrsid-split">
-  <h3><a href="https://openreview.net/forum?id=KiC6CwBoxf">Half the test ships are in the training crops: Auditing the HRSID split for SAR ship detection</a></h3>
-  <p class="meta">2026 &middot; Accepted, WACV 2027 SENSE workshop &middot; <a href="https://openreview.net/forum?id=KiC6CwBoxf">OpenReview</a></p>
-  <p>HRSID splits overlapping crops of 136 source images rather than the images themselves. 94.8% of test crops share pixels with a training crop and 53.5% of test ships lie entirely inside one, so pasting training boxes into the test crops, with no detector at all, scores 42.4 COCO AP. The overlap strips act as a natural experiment: a detector recalls 3.8 points more of the test ships it saw in training.</p>
-</div>
-
-<div class="item" id="same-plate-both-splits">
-  <h3><a href="https://openreview.net/forum?id=iXfz4OgVkP">Same plate, both splits: Train-test leakage in Nutrition5k and what it does to food foundation-model probes</a></h3>
-  <p class="meta">2026 &middot; Accepted, WACV 2027 FABRIC workshop &middot; <a href="https://openreview.net/forum?id=iXfz4OgVkP">OpenReview</a></p>
-  <p>Nutrition5k&rsquo;s authors state that no plate appears in both splits. The scan times and weighed ingredient masses it already ships reveal 4,211 pairs of scans of the same food, against 8.1 expected by chance, and 9.0% of the side-view test dishes are repeat scans of training food with identical labels. A frozen CLIP nearest-neighbour probe retrieves the training repeat for 57 of 63 leaked dishes, and the leak cuts its error from 92.4 to 81.0 kcal.</p>
-</div>
-
-<div class="item" id="selection-diversity">
-  <h3><a href="https://openreview.net/pdf?id=MQDgIUQB7U">Selection consumes diversity: A closed-form ceiling on self-improvement from verifier-filtered data</a></h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted, FSML 2026 workshop track (poster, Split, Croatia, December 14) &middot; <a href="https://openreview.net/pdf?id=MQDgIUQB7U">PDF</a> &middot; <a href="https://openreview.net/forum?id=MQDgIUQB7U">OpenReview</a></p>
-  <p>Rejection-sampling fine-tuning, STaR-style bootstrapping and self-rewarding models share one loop: sample, keep what a verifier scores highly, refit. Each round is truncation selection, so the breeder&rsquo;s equation applies. With a noiseless verifier the total gain over all rounds is finite and closed-form, and the gain being linear in the remaining spread is exactly the entropy-performance law reported for reinforcement learning of reasoning models. On real image data with a learned reward model, one pre-loop measurement predicts the total gain: 9.69 predicted, 9.74 measured.</p>
 </div>
 
 <div class="item" id="one-in-how-many">
   <h3><a href="https://aiscend-research.github.io/papers/one-in-how-many.pdf">One in how many? False alert rates of live facial recognition in London, from controlled test to routine use</a></h3>
   <p class="meta">2026 &middot; First author, with Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted for oral and poster presentation and the workshop proceedings, WACV 2027 RWS workshop &middot; <a href="https://aiscend-research.github.io/papers/one-in-how-many.pdf">PDF</a> &middot; <a href="https://openreview.net/forum?id=HlBYOAY7sI">OpenReview</a></p>
-  <p>The Metropolitan Police cite a controlled test putting false positives at about 1 in 6,000 passers. Transcribing all 729 routine deployments from 2023 to 2026, 10.1 million recorded faces and 58 false alerts, shows the denominator is unstable: recorded faces per hour at the same sites differ elevenfold between periods. The records cannot bound the rate at the level the test predicts, and detecting a twofold demographic difference would take 6 to 8 years of deployments.</p>
-</div>
-
-<div class="item" id="clothing-description">
-  <h3><a href="https://openreview.net/forum?id=4xNYvTW0N9">What a clothing description reveals: Singling out, linkability and inference in pedestrian attribute search under EU law</a></h3>
-  <p class="meta">2026 &middot; Accepted for oral and poster presentation, WACV 2027 RWS workshop &middot; <a href="https://openreview.net/forum?id=4xNYvTW0N9">OpenReview</a></p>
-  <p>The EU AI Act treats sex, age and hair colour as biometric categories, so a natural fix for attribute-based person search is to keep clothing only. This turns the three anonymisation tests of European data protection guidance into statistics and runs them on 224,589 annotated images. Clothing alone singles out 59.0% of people in random groups of 100, links a person across Market-1501 cameras at rank one in 38.9% of cases against 0.09% chance, and predicts the annotated sex label with AUC 0.67 to 0.79 on held-out datasets. Each measurement is mapped to the GDPR and AI Act provisions it informs.</p>
-</div>
-
-<div class="item" id="image-blind-baselines">
-  <h3><a href="https://openreview.net/forum?id=9uTXyRItGH">Image-blind baselines for single-scene hyperspectral and multimodal land-cover benchmarks</a></h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted, WACV 2027 CV4EO workshop &middot; <a href="https://openreview.net/forum?id=9uTXyRItGH">OpenReview</a></p>
-  <p>On a standard single-scene hyperspectral split, pixel coordinates alone reach 95.5 percent overall accuracy. The paper sets image-blind baselines that any reported model should have to beat.</p>
 </div>
 
 <div class="item" id="counting-ink">
-  <h3><a href="https://openreview.net/forum?id=WlSI4T6Oc3">Counting ink: What an autism scanpath-image benchmark measures</a></h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted, WACV 2027 CVPath-Vision4Neuro workshop &middot; Also accepted for a poster, AAAI 2027 AIMedHealth bridge, with Daniel Fu, as <a href="https://openreview.net/forum?id=VqlOVYRpuT">Counting ink: Data-quality baselines for an autism eye-tracking screening benchmark</a> &middot; <a href="https://openreview.net/forum?id=WlSI4T6Oc3">OpenReview</a></p>
-  <p>A public set of 547 eye-tracking scanpath images from 54 children has become a benchmark for image-based autism screening, with reported accuracies up to 99.8%. Under participant-grouped cross-validation, a score with no parameters, the share of non-black pixels, separates autistic from typically developing children with AUC 0.85, and probes on four ImageNet backbones add little to it. The images clip each trace at a fixed axes box, which 69.4% of autistic children&rsquo;s traces reach against 40.2% of the others. The benchmark mostly measures how much of a recording is lost, noisy or off screen, not where children look.</p>
-</div>
-
-<div class="item" id="slow-walkers">
-  <h3><a href="https://openreview.net/forum?id=aH7ICOqXAp">Slow walkers count more: How the ETH/UCY test protocol weights pedestrians</a></h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted, WACV 2027 UrbanState workshop &middot; <a href="https://openreview.net/forum?id=aH7ICOqXAp">OpenReview</a></p>
-  <p>Pedestrian forecasting is still ranked on ETH/UCY with a loader that cuts recordings into overlapping 8-second windows. The reported error is a weighted mean in which each pedestrian counts once per window they fill, so slow walkers dominate and anyone who crosses in under 8 seconds counts zero: 39% of pedestrians are never evaluated, and one who barely moves supplies 9.7% of the ZARA2 test samples. Counting each pedestrian once raises average error by 10 to 57% and reverses one published model ranking, and confidence intervals are 2.3 to 8.1 times too narrow.</p>
-</div>
-
-<div class="item" id="crossing-frame">
-  <h3><a href="https://openreview.net/forum?id=N5Rv6QIZcN">Crossing or leaving the frame? An audit of event anchoring in pedestrian crossing prediction benchmarks</a></h3>
-  <p class="meta">2026 &middot; Accepted, WACV 2027 HOUR workshop &middot; <a href="https://openreview.net/forum?id=N5Rv6QIZcN">OpenReview</a></p>
-  <p>An audit of how crossing-prediction benchmarks anchor the event they ask a model to predict, and what a model can read off the anchoring alone.</p>
-</div>
-
-<div class="item" id="answerable-without-watching">
-  <h3><a href="https://openreview.net/forum?id=sxHB6o7n7v">Answerable without watching: Option and split provenance in Social-IQ 2.0 and its derivatives</a></h3>
-  <p class="meta">2026 &middot; Accepted, WACV 2027 HOUR workshop &middot; <a href="https://openreview.net/forum?id=sxHB6o7n7v">OpenReview</a></p>
-  <p>How much of a four-way video question-answering benchmark, and the test sets derived from it, can be answered from the answer options and split construction without the video.</p>
+  <h3><a href="https://openreview.net/forum?id=VqlOVYRpuT">Counting ink: Data-quality baselines for an autism eye-tracking screening benchmark</a></h3>
+  <p class="meta">2026 &middot; First author, with Daniel Fu &middot; Accepted for a poster, AAAI 2027 AIMedHealth bridge &middot; <a href="https://openreview.net/forum?id=VqlOVYRpuT">OpenReview</a></p>
 </div>
 
 <div class="item" id="synergy-noise-floors">
   <h3><a href="https://aiscend-research.github.io/papers/synergy-noise-floors.pdf">Is the synergy above the noise? Noise floors for understanding-generation claims in unified multimodal models</a></h3>
   <p class="meta">2026 &middot; First author, with Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted for the workshop proceedings, WACV 2027 UniMUG workshop &middot; <a href="https://aiscend-research.github.io/papers/synergy-noise-floors.pdf">PDF</a> &middot; <a href="https://openreview.net/forum?id=PVmYloBnLR">OpenReview</a></p>
-  <p>Unified multimodal models are justified by synergy between generating and understanding images, usually from ablations run once. Seed variance turns out to be a stable multiple of binomial variance, so every accuracy-type benchmark has a noise floor computable from its size and score. Of 261 results from 28 papers, 42% lie within their floor, claimed benefits clear it less often than claimed harms, and no paper reports seed variation. The paper gives minimum detectable differences for 25 benchmarks.</p>
-</div>
-
-<div class="item" id="seconds-to-spare">
-  <h3><a href="https://openreview.net/forum?id=Lj0aErWl0u">Seconds to spare: Interception slack for fair and graded robot tennis benchmarks</a></h3>
-  <p class="meta">2026 &middot; Accepted, RoboLetics 3.0 workshop at CoRL 2026 (3-minute talk and poster) &middot; <a href="https://openreview.net/forum?id=Lj0aErWl0u">OpenReview</a></p>
-  <p>Sport benchmarks for human-robot interaction compare bodies that differ in speed, reach and latency, and a raw success rate mixes what a body allows with what its controller achieves. Interception slack, the spare time with which a body could reach the ball, gives an exact feasibility ceiling, and factoring success into ceiling and efficiency reverses raw rankings. Slack marks 12 to 67% of shots as impossible for a given body, and wheelchair tennis&rsquo;s two-bounce rule is worth 0.05 to 0.13 s against a gap of at least 0.88 s to an able-bodied player.</p>
-</div>
-
-<div class="item" id="hertz-not-reactivity">
-  <h3><a href="https://openreview.net/forum?id=wUAHiqqioS">Hertz is not reactivity: Reaction latency of chunked robot policies under stochastic inference latency</a></h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted, Efficient Foundation Models for Real-Time Embodied AI (EEAI) workshop at CoRL 2026, poster &middot; <a href="https://openreview.net/forum?id=wUAHiqqioS">OpenReview</a></p>
-  <p>Speed results for robot foundation models are reported as frequencies, and none of them says how old the observation behind the executing action is. Modelling chunked execution under random inference latency as a renewal process gives the mean reaction latency in closed form, &mu; + E[t<sup>2</sup>]/(2E[t]). Under heavy-tailed latency, delaying each inference start to a computable threshold cuts reaction latency by 13 to 20% at no cost in motion. Across 88 simulated configurations, predicted reaction latency ranks tracking error with Spearman &rho; = 0.98, against 0.84 and 0.75 for the two frequencies people usually report.</p>
-</div>
-
-<div class="item" id="capped-at-100">
-  <h3><a href="https://openreview.net/forum?id=M9vcpS65wU">Capped at 100: Per-image detection limits and the comparability of SKU-110K scores</a></h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted, WACV 2027 Physical Retail AI (PRAW) workshop, poster &middot; <a href="https://openreview.net/forum?id=M9vcpS65wU">OpenReview</a></p>
-  <p>SKU-110K is scored with COCO-style average precision, which keeps 100 detections per image by default, yet 95.9% of its test images hold more than 100 products. From the annotations alone, no detector can exceed 0.675 recall or 0.673 AP under that cap. Common toolchains apply the cap inconsistently, so the same detections from one detector score anywhere from 0.326 to 0.470 AP depending on the convention, and the cap even reverses which NMS threshold looks best. Only 3 of 10 published results state the cap.</p>
-</div>
-
-<div class="item" id="seen-scenes">
-  <h3><a href="https://openreview.net/forum?id=wyXhV01u3W">Seen scenes, blind answers: An audit of the ReVA drone video QA benchmark</a></h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted, WACV 2027 MAVU workshop, poster &middot; <a href="https://openreview.net/forum?id=wyXhV01u3W">OpenReview</a></p>
-  <p>ReVA&rsquo;s paper states its splits are disjoint by video sequence. The public annotation files show 1,012 of 1,014 test clips also appear in training, and the validation file publishes the answers of 392 test items. Copying labelled answers plus a text-only classifier scores 90.5% on validation without a single pixel, and on genuinely held-out recordings the text-only classifier still scores 58.1% against 25% chance.</p>
-</div>
-
-<div class="item" id="sharper-not-truer">
-  <h3><a href="https://openreview.net/forum?id=iJcwwNo4TH">Sharper is not truer: Super-resolution rewrites license plates before they are read</a></h3>
-  <p class="meta">2026 &middot; Accepted, WACV 2027 RWS workshop, poster &middot; <a href="https://openreview.net/forum?id=iJcwwNo4TH">OpenReview</a></p>
-  <p>Super-resolution is the usual proposal for plates captured too small to read. Across six general-purpose upscalers and two open plate readers on the OpenALPR benchmark, only one of 48 comparisons with plain bicubic interpolation read more plates with confidence, by 2.6 points, and GAN training cost 10 to 28 points. Real-ESRGAN changed the read of 58% of plates and broke half the reads bicubic got right. The paper proves no upscaler can raise the Bayes accuracy of plate reading, and two diffusion runs on the same capture disagreed on 40% of plates. Voting over five captured frames helped where upscaling hurt.</p>
-</div>
-
-<div class="item" id="sarlang-no-image">
-  <h3><a href="https://openreview.net/forum?id=4r9Wlw0WrW">No image needed: Answer priors and a lenient scorer in a SAR vision-language benchmark</a></h3>
-  <p class="meta">2026 &middot; Accepted as a non-archival presentation, WACV 2027 SENSE workshop &middot; <a href="https://openreview.net/forum?id=4r9Wlw0WrW">OpenReview</a></p>
-  <p>Auditing the question-answering part of SARLANG-1M without opening a single image: answering each question with the most common training answer for its template scores 65.0% under strict exact match. The released scorer counts a prediction as correct whenever the reference appears anywhere inside it, so the string &ldquo;yes | no&rdquo; scores 42.7% and one 965-character string scores 100.0% on 99,522 test questions. Two more remote-sensing scorers share the substring rule, and three give an empty answer full marks.</p>
-</div>
-
-<div class="item" id="fifty-ms-late">
-  <h3><a href="https://openreview.net/forum?id=psZO48VUdL">Fifty milliseconds late: Latency and saccades in event-based eye-tracking benchmarks</a></h3>
-  <p class="meta">2026 &middot; Accepted, WACV 2027 EOF workshop &middot; <a href="https://openreview.net/forum?id=psZO48VUdL">OpenReview</a></p>
-  <p>Event cameras are proposed for eye tracking on smart glasses because they follow fast eye movements with little delay, yet the benchmarks score only spatial error at labelled instants. On the 3ET+ 2024 challenge labels, a tracker with no spatial error that reports every position 50 ms late scores 1.25 to 1.35 pixels, close to the best entry&rsquo;s 1.44. The metrics cannot tell latency from spatial error, and they dilute it: saccades fill 7.9% of the time but carry 56% of the error that 10 ms of lag causes. The paper proposes a latency-aware protocol.</p>
 </div>
 
 
@@ -361,7 +161,6 @@
 <div class="item" id="litefno">
   <h3><a href="https://doi.org/10.5281/zenodo.23195718">[Re] Reimplementing LiteFNO with a CNN control: An inconclusive test of Fourier inductive bias at low resolution</a></h3>
   <p class="meta">2026 &middot; With Jacob Goldstein, Kristen Zhou, Wenhao Lu, David J. Zhang, Spursh Deshpande and Jayvant Rajesh &middot; Under open review at ReScience C &middot; <a href="https://github.com/ReScience/submissions/issues/111">Review thread</a> &middot; <a href="https://doi.org/10.5281/zenodo.23195718">DOI</a> &middot; <a href="https://github.com/hjyi2027/litefno-repro">Code</a></p>
-  <p>A from-scratch reproduction of the lightweight Fourier neural operator, plus a parameter-matched low-rank CNN ablation the original paper does not include. On Gray-Scott at 32x32 across three seeds the CNN baseline matches or beats LiteFNO on one-step error and on autoregressive rollout, so the study finds no consistent evidence for a Fourier inductive-bias advantage at this scale.</p>
 </div>
 
 
@@ -390,31 +189,26 @@
 <div class="item" id="isosceles-sets">
   <h3><a href="https://arxiv.org/abs/2611.05421">Isosceles sets and two-distance sets in Euclidean space</a></h3>
   <p class="meta"><span class="badge solved">Solved &middot; Erd&#337;s, 1946</span> November 2026 &middot; Sole author &middot; <a href="https://arxiv.org/abs/2611.05421">arXiv:2611.05421</a> &middot; <a href="https://doi.org/10.5281/zenodo.22928431">Earlier version, DOI</a></p>
-  <p>A finite set is isosceles if every three of its points form an isosceles triangle. Erd&#337;s asked in 1946 for the largest such set in dimension d, and the answer was known only up to d = 8. This proves iso(d) = max{g(d), m(d) + 1, m(d&minus;1) + 3} for every d &ge; 2, where g and m count the largest two-distance and spherical two-distance sets, which reduces the question to those two classical ones. With the recent values of g it gives iso(d) = (d+1 choose 2) + 1 for 9 &le; d &le; 21 and iso(22) = 276, each with a unique extremal set: the edge-midpoints of a regular simplex plus its centroid for d &le; 21, and the McLaughlin configuration plus its centre for d = 22. It also shows g(23) &le; 299, so iso(23) = max{g(23), 278} &le; 299. The proofs start from Blokhuis&rsquo; decomposition of isosceles sets into mutually orthogonal two-distance sets.</p>
 </div>
 
 <div class="item" id="erdos-1131">
   <h3><a href="https://arxiv.org/abs/2612.04889">Sharp asymptotics for an extremal problem of Erd&#337;s on Lagrange interpolation</a></h3>
   <p class="meta"><span class="badge solved">Solved &middot; Erd&#337;s problem #1131</span> December 2026 &middot; First author, with Karam Gill and Bryan Bu &middot; <a href="https://arxiv.org/abs/2612.04889">arXiv:2612.04889</a></p>
-  <p>Take n nodes in [&minus;1, 1] and let I be the integral over [&minus;1, 1] of the sum of the squares of the fundamental polynomials of Lagrange interpolation at those nodes. Erd&#337;s, Szabados, Varma and V&eacute;rtesi proved in 1994 that the smallest possible I lies between 2 &minus; O((log n)<sup>2</sup>/n) and 2 &minus; 2/(2n&minus;1), and asked whether it equals 2 &minus; (1+o(1))/n. This is <a href="https://www.erdosproblems.com/1131">Erd&#337;s problem #1131</a>. The paper shows that the answer is no and finds the second term: min I = 2 &minus; (c<sub>*</sub>+o(1))/n with c<sub>*</sub> = &Gamma;(1/4)<sup>4</sup>/(16&pi;<sup>2</sup>) = 1.0942&hellip;, the constant Brutman and Toledano obtained by numerical extrapolation. It also proves min I &gt; 2 &minus; 5/n for every n &ge; 3. The upper bound comes from the Gauss-Lobatto nodes of the weight (1&minus;x<sup>2</sup>)<sup>1/4</sup>, and the phases of every asymptotic minimiser converge to the phases of those nodes.</p>
 </div>
 
 <div class="item" id="two-distance-d21">
   <h3><a href="https://arxiv.org/abs/2610.40367">Johnson optimality and uniqueness for distance ratio 1:&radic;2</a></h3>
   <p class="meta"><span class="badge solved">Solved</span> October 2026 &middot; With Bryan Bu, Chin-Yen Lee, Yu-Hang Sheng, Meng-Tsung Tsai and Wei-Hsuan Yu &middot; <a href="https://arxiv.org/abs/2610.40367">arXiv:2610.40367</a> &middot; Submitted to Discrete Mathematics</p>
-  <p>Proves that a two-distance set in R<sup>d</sup> with distance ratio 1:&radic;2 has at most d(d+1)/2 points for every d &ge; 9, with equality in full affine dimension only for the Johnson construction, the simplex-midpoint set; for d &ge; 10 full dimension is automatic. The proof splits on whether the short-distance graph is connected: the connected case uses root lattices and intersection theorems, the disconnected case an orthogonal decomposition into component direction spaces. A relative bound for Euclidean two-distance sets, whose equality case forces sphericity, combines with the Larman-Rogers-Seidel theorem to give the maximum two-distance set size d(d+1)/2 for 9 &le; d &le; 21 and 275 for d = 22, without exhaustive enumeration. My <a href="#isosceles-sets">isosceles-sets paper</a> also uses this result.</p>
 </div>
 
 <div class="item" id="orchard-15">
   <h3><a href="https://doi.org/10.5281/zenodo.23343123">The orchard-planting problem for fifteen points</a></h3>
   <p class="meta"><span class="badge solved">Solved &middot; Open since 1974</span> September 2026 &middot; With Bryan Zachary Bu and Karam Gill &middot; Accepted, JMM 2027 (AMS Contributed Paper Session on Combinatorics) &middot; <a href="https://doi.org/10.5281/zenodo.23343123">DOI</a></p>
-  <p>Proves t<sub>3</sub>(15) = 31, the largest number of three-point lines through fifteen points. It has been known since 1974 that t<sub>3</sub>(15) is 31 or 32, and OEIS still lists it that way (<a href="https://oeis.org/A003035">A003035</a>), so 15 is not a sporadic exception to the Burr-Gr&uuml;nbaum-Sloane formula. The proof enumerates 7,955,290 isomorphism classes of partial Steiner triple systems and shows none is realisable in the real projective plane, using Pappus and Desargues as filters and exact Gr&ouml;bner-basis computations for the rest, cross-validated by a SAT encoding of oriented matroids. It also confirms t<sub>3</sub>(13) = 22 and t<sub>3</sub>(14) = 26, which had only been announced from an unpublished computation.</p>
 </div>
 
 <div class="item" id="neumaier">
   <h3><a href="https://doi.org/10.5281/zenodo.23343392">A parity obstruction for Neumaier graphs with e = s &minus; 2</a></h3>
   <p class="meta"><span class="badge solved">Answers an open question</span> September 2026 &middot; With Bryan Zachary Bu and Karam Gill &middot; Accepted, JMM 2027 (AMS Contributed Paper Session on Graph Theory) &middot; <a href="https://doi.org/10.5281/zenodo.23343392">DOI</a></p>
-  <p>Proves that if &mu; is odd then 4 divides s, which explains why these parameter sets vanish in the computations of Abiad, De Boeck and Zeijlemaker and answers their question. It also eliminates five further open parameter sets from their table.</p>
 </div>
 
 
@@ -423,13 +217,11 @@
 <div class="item" id="chowla-half-constant">
   <h3><a href="https://arxiv.org/abs/2610.17160">A half-constant upper bound for Chowla&rsquo;s cosine problem</a></h3>
   <p class="meta"><span class="badge">New record</span> October 2026 &middot; Co-first author, with Bryan Bu, Fayzan Khan, Jeremy Barreto, Atharv Jha, Ishaan Chandupatla and Madhav Nagpal &middot; <a href="https://arxiv.org/abs/2610.17160">arXiv:2610.17160</a></p>
-  <p>Chowla asked in 1965 how deep the negative dip of a cosine sum with n frequencies has to be. Call the least possible depth &lambda;(n). The best known lower bound is of order n<sup>1/5</sup> (<a href="https://arxiv.org/abs/2509.05260">Bedert, 2025</a>), and the classical Sidon-difference construction gives the upper bound (1+o(1))&radic;(n/2). This paper lowers the leading constant to 1/2: &lambda;(n) &le; &frac12;&radic;n + O(n<sup>1/4</sup>&radic;log n). The construction combines a two-sided Sidon square identity with a Singer difference set, a Fej&eacute;r-kernel majorant, a parity-biased deletion and an exact-cardinality random selection. In the other direction it carries the L<sup>1</sup> norm through Bedert&rsquo;s estimate, giving a lower bound of order n<sup>1/4</sup> for sets inside [1, cn] and one that recovers the exponent 1/5 and improves it when the L<sup>1</sup> norm is small.</p>
 </div>
 
 <div class="item" id="almost-equidistant">
   <h3><a href="https://doi.org/10.5281/zenodo.23661262">Almost-equidistant sets and triangle-free graphs</a></h3>
   <p class="meta"><span class="badge">New record</span> September 2026 &middot; With Bryan Zachary Bu and Karam Gill &middot; Accepted, JMM 2027, presented by me (AMS Contributed Paper Session on Graph Theory) &middot; <a href="https://doi.org/10.5281/zenodo.23661262">DOI</a></p>
-  <p>The pairs at non-unit distance in an almost-equidistant set form a triangle-free graph, and this studies f(d), the largest such set in R<sup>d</sup>, through that graph in both directions. Constructions from the Hoffman-Singleton, Gewirtz, M<sub>22</sub> and Higman-Sims graphs give f(10) &ge; 26 and f(22) &ge; 100, and beat the previous record 2d + 4 for every 20 &le; d &le; 57; the method gives nothing beyond d = 57. On the upper-bound side it proves rank(A &minus; &lambda;<sub>2</sub>I) &gt; n/(8(&lambda;<sub>2</sub>+1)) for every triangle-free graph, so the conjecture f(d) = O(d) holds whenever the non-unit distances are bounded away from 1. A strongly regular graph meeting the Krein bound with triangle-free parameters would give f(d) &ge; (1+o(1))d<sup>4/3</sup> and make the Kupavskii-Mustafa-Swanepoel bound sharp.</p>
 </div>
 
 
@@ -438,12 +230,11 @@
 <div class="item" id="four-runners">
   <h3><a href="https://arxiv.org/abs/2610.40694">Barely lonely runners: four to seven speeds and short odd relations</a></h3>
   <p class="meta">October 2026 &middot; First author, with Karam Gill, Rayoon Kim and Bryan Bu &middot; <a href="https://arxiv.org/abs/2610.40694">arXiv:2610.40694</a> &middot; <a href="https://doi.org/10.5281/zenodo.23763103">Zenodo</a></p>
-  <p>In the lonely runner problem, ML(v) is the largest loneliness any time t achieves for speeds v, and Kravitz asked which values below 1/n occur. This classifies the primitive sets of four to seven speeds with ML &lt; 1/n. For four speeds they are {1,2,3,4k}, {x,y,x+y,x+2y} with gcd(x,y) = 1 and y &#8802; x, 2x mod 4, and {1,3,4,14}, so the values below 1/4 are every m/(4m+2) with m &ge; 2 except 3/14. For six speeds they are three infinite families and nine further sets, with values (P&minus;1)/(6P) for P &ge; 7 prime to 6. For seven speeds they are {1,2,3,4,5,6,7s} and 27 further sets, and for five speeds the method recovers a theorem of Bonfioli. Every coordinate-free subtorus of codimension two has the loneliness of three runners, so the accumulation points of the four-runner spectrum are exactly the three-runner values, as Giri and Kravitz conjectured. It also sharpens a theorem of Beck and Everett: when ML(v) &le; 1/(n+1), the speeds satisfy a relation m&middot;v = 0 with odd coordinate sum, and the bound on |m|<sup>2</sup> drops from 4(n+1)<sup>2</sup>/(n&minus;1) to below 2(n+1)<sup>2</sup>/(n&minus;1), with m in {&minus;1,0,1}<sup>n</sup> once n &ge; 9. The paper conjectures that every set of n &ge; 4 speeds with ML &lt; 1/n contains a, b and a+b. It proves this for n &le; 7 and checks it for eight speeds up to 256.</p>
 </div>
 
 
 </main>
 </div>
-<script src="site.js?v=2026-12-24c" defer></script>
+<script src="site.js?v=2026-12-24d" defer></script>
 </body>
 </html>

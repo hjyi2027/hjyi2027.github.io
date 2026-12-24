@@ -86,33 +86,22 @@ a{color:inherit}
   background:color-mix(in srgb,var(--on-fg) 12%,transparent);transition:transform 320ms var(--ease-out)}
 .pill:hover .pill-dot{transform:translateX(2px)}
 /* a text link whose underline draws itself on hover */
-.link,.lede a,.row .what p a,.item .meta a,.item h3 a,.row .what strong a,table.problems td:first-child a{
+.link,.lede a,.item .meta a,.item h3 a,table.problems td:first-child a{
   text-decoration:none;
   background-image:linear-gradient(currentColor,currentColor),linear-gradient(var(--line-strong),var(--line-strong));
   background-repeat:no-repeat;background-position:0 100%,0 100%;background-size:0% 1px,100% 1px;
   transition:background-size 320ms var(--ease-out)}
 :is(.link,.lede a,.cv-id dd a,.cols a,.fine a,.row .what p a,.item .meta a,.item h3 a,.row .what strong a,table.problems td:first-child a):is(:hover,:focus-visible){background-size:100% 1px,100% 1px}
 .link{display:inline-flex;align-items:baseline;gap:.4em;padding-bottom:2px;font-size:15px}
-.arrow{display:inline-block;transition:transform 320ms var(--ease-out)}
-a:hover .arrow{transform:translateX(4px)}
 /* ── shared pieces ──────────────────────────────────────── */
-.kicker,.num{display:block;margin:0 0 20px;font-family:var(--mono);font-weight:400;font-size:11px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.kicker{display:block;margin:0 0 20px;font-family:var(--mono);font-weight:400;font-size:11px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 /* counts: a ruled strip, a serif numeral over its label */
-.facts{display:grid;grid-template-columns:repeat(4,1fr);margin:0;border-top:1px solid var(--line)}
-.facts div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:10px;padding:26px 28px 4px;border-left:1px solid var(--line);min-width:0}
-.facts div:first-child{border-left:0;padding-left:0}
-.facts dt{font-size:15px;line-height:1.4;color:var(--muted)}
-.facts dd{margin:0;font-family:var(--display);font-size:clamp(34px,4.6vw,64px);line-height:1;letter-spacing:-.02em;color:var(--fg)}
-.facts dd a{text-decoration:none;transition:color 160ms var(--ease)}
-.facts dd a:hover{color:var(--accent)}
 /* the line that dates the page */
-.jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
 .links a,.links button{
   display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border:1px solid var(--line);border-radius:999px;
   background:var(--surface);color:var(--fg);font:inherit;font-size:14px;font-weight:500;line-height:1;letter-spacing:-.005em;
   text-decoration:none;white-space:nowrap;cursor:pointer;
   transition:background-color 160ms var(--ease),color 160ms var(--ease),border-color 160ms var(--ease)}
-.stamp{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted)}
 /* ═══ homepage ════════════════════════════════════════════ */
 .hero{position:relative}
 .hero-in{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);
@@ -165,74 +154,48 @@ html.js-reveal:not(.filmed) .hero-fig{animation:fade-in 600ms 3s backwards}
   transition:color 160ms var(--ease)}
 .rows .s{grid-area:s;max-width:62ch;font-size:15px;line-height:1.6;color:var(--muted)}
 /* the homepage rows carry a small figure each, and a disc for the arrow */
-.rows.pics li a{grid-template-columns:44px minmax(0,264px) minmax(0,1fr) auto;grid-template-areas:"i f b a";column-gap:clamp(18px,2.8vw,40px);align-items:center;padding:26px 0}
-.rows.pics .i{align-self:start;padding-top:6px}
-.rows.pics .fig{grid-area:f;border-radius:16px}
-.rows.pics .t{margin:12px 0 10px;font-size:clamp(30px,3.7vw,54px)}
-.rows.pics li a::after{display:grid;place-items:center;width:56px;height:56px;padding:0;border:1px solid var(--line-strong);border-radius:999px;
-  font-family:var(--sans);font-size:18px;color:var(--fg);
-  transition:background-color 240ms var(--ease),color 240ms var(--ease),border-color 240ms var(--ease),transform 400ms var(--ease-out)}
 .rows.pics li a:is(:hover,:focus-visible)::after{background:var(--fg);border-color:var(--fg);color:var(--on-fg);transform:translateX(6px)}
-.rows.pics a:hover .fig{border-color:var(--line-strong)}
-.rows.pics a:hover .fig svg{transform:scale(1.035)}
 /* latest: a timeline under the rows; one dot a day, one row a result */
 /* the rail and its dots */
 /* yimo: the one dark room on the page */
 /* contact */
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:28px 0 0}
 .links a,.links button{min-height:42px;padding:0 20px;font-size:15px}
-.links .copy{background:var(--fg);border-color:var(--fg);color:var(--on-fg)}
-.links .copy:hover{background:color-mix(in srgb,var(--fg) 82%,var(--base))}
 /* ── homepage playground: three instruments ─────────────── */
 /* without js the three panels stack; with it they share one stage behind a column of tabs */
 /* on the stage each instrument has room for two columns */
 /* the third instrument spans the grid */
 /* ═══ inner pages: research, cv, 404 ═════════════════════ */
-.wrap{max-width:1080px;margin:0 auto;padding:clamp(56px,8vw,112px) var(--gutter) clamp(72px,10vw,144px);counter-reset:sec item}
+.wrap{max-width:1080px;margin:0 auto;padding:clamp(56px,8vw,112px) var(--gutter) clamp(72px,10vw,144px)}
 .page-title{margin:0 0 28px;font-family:var(--display);font-weight:400;font-size:clamp(60px,9vw,128px);line-height:.94;letter-spacing:-.02em}
 .lede{max-width:64ch;margin:0 0 20px;font-size:19px;line-height:1.55;color:var(--fg-2);text-wrap:pretty}
 .lede a{color:var(--fg)}
-/* section heads: a name on a hairline, its number before and a count at the far end */
+/* section heads: a name on a hairline, a count at the far end */
 .wrap h2{
   display:flex;align-items:baseline;gap:14px;
   margin:clamp(72px,9vw,112px) 0 0;padding:0 0 16px;border-bottom:1px solid var(--line);
   font-size:22px;font-weight:500;line-height:1.3;letter-spacing:-.015em;color:var(--fg);
-  counter-increment:sec;counter-reset:item;
 }
-.wrap h2::before{content:counter(sec,decimal-leading-zero);font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:.06em;color:var(--muted)}
 .wrap h2 .h-n{margin-left:auto;font-family:var(--mono);font-weight:400;font-size:12px;letter-spacing:0;color:var(--muted)}
 .wrap h2 + .lede{margin-top:24px;font-size:17px}
-/* on the research page a section opens like a chapter: a rule, its number, the
-   name set large in two tones, and the number of entries under it at the far end.
-   the small square repeats the colour that section has in the map at the top. */
-.wrap h2.chap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n c" "t c";align-items:end;gap:18px 28px;
+/* on the research page a section opens like a chapter: a rule, the name set large
+   in two tones, and the number of entries under it at the far end */
+.wrap h2.chap{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t c";align-items:end;gap:18px 28px;
   margin:clamp(96px,12vw,168px) 0 0;padding:24px 0 28px;border-top:1px solid var(--fg);border-bottom:1px solid var(--line);
   font-family:var(--display);font-weight:400;font-size:clamp(42px,6.4vw,92px);line-height:.96;letter-spacing:-.02em}
-.wrap h2.chap::before{grid-area:n;align-self:start;content:"Section " counter(sec,decimal-leading-zero);
-  font-family:var(--mono);font-size:11px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .chap .h-t{grid-area:t;display:block;min-width:0}
-.chap .h-t::before{content:"";display:block;width:16px;height:16px;margin:0 0 20px;border:1.5px solid var(--fg);border-radius:5px;background:var(--fg)}
-#in-review .h-t::before{background:none}
-#mathematics .h-t::before{background:var(--accent);border-color:var(--accent)}
 .chap em{display:block;font-style:normal;color:color-mix(in srgb,currentColor 52%,transparent)}
 .wrap h2.chap .h-n{grid-area:c;margin:0;font-family:var(--display);font-size:clamp(56px,9vw,132px);line-height:.8;letter-spacing:-.03em;color:var(--fg);text-align:right}
 .wrap h2.chap .h-n::after{content:"entries";display:block;margin-top:14px;font-family:var(--mono);font-size:11px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 main.filtering h2.chap{margin-top:72px}
-/* a part of a section: the same square, a serif name, its count */
+/* a part of a section: a serif name, its count */
 h3.sub{display:flex;align-items:center;gap:14px;margin:clamp(64px,7vw,96px) 0 0;padding:0 0 18px;border-bottom:1px solid var(--line-strong);
   font-family:var(--display);font-weight:400;font-size:clamp(32px,4vw,54px);line-height:1.02;letter-spacing:-.015em;color:var(--fg)}
-h3.sub::before{content:"";flex:none;width:14px;height:14px;border:1.5px solid var(--fg);border-radius:4px;background:var(--fg)}
-#solved::before{background:var(--accent);border-color:var(--accent)}
-#new-records::before{background:color-mix(in srgb,var(--accent) 24%,var(--base));border-color:var(--accent)}
-#new-discoveries::before{background:var(--warm);border-color:var(--warm)}
-#in-revision::before{background:none;border-style:dashed}
 h3.sub .h-n{margin-left:auto;font-family:var(--mono);font-size:12px;letter-spacing:0;color:var(--muted)}
 h3.sub .h-n::after{content:" entries"}
 main.filtering h3.sub{margin-top:48px}
-/* research entries: numbered ruled rows, serif titles */
-.item{position:relative;isolation:isolate;margin:0;padding:34px 0 36px 72px;border-bottom:1px solid var(--line);counter-increment:item}
-.item::before{content:counter(item,decimal-leading-zero);position:absolute;left:0;top:43px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
+/* research entries: ruled rows, serif titles */
+.item{position:relative;isolation:isolate;margin:0;padding:34px 0 36px;border-bottom:1px solid var(--line)}
 /* the entry a link points at sits on a soft card */
 .item::after{content:"";position:absolute;inset:8px -22px;z-index:-1;border-radius:20px;background:var(--surface-2);
   opacity:0;pointer-events:none;transition:opacity 300ms var(--ease)}
@@ -246,7 +209,6 @@ main.filtering h3.sub{margin-top:48px}
 /* an entry once the script has laid its record out: status over the title,
    authorship under it, links as buttons, and a figure where the paper has one */
 .item.rich{padding-top:30px}
-.item.rich::before{top:33px}
 .item.rich h3{margin-bottom:10px}
 .item .m-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;max-width:none;margin:0 0 14px;font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--muted)}
 .item .m-top .badge{margin:0}
@@ -261,8 +223,6 @@ main.filtering h3.sub{margin-top:48px}
 .act::after{content:"\2197";font-size:12px;color:var(--muted);transition:transform 320ms var(--ease-out),color 160ms var(--ease)}
 .act:hover{background:var(--fg);border-color:var(--fg);color:var(--on-fg)}
 .act:hover::after{color:var(--on-fg);transform:translate(2px,-2px)}
-.item .thumb{position:absolute;right:0;top:34px;width:216px;border-radius:14px}
-.item.has-fig{padding-right:250px;min-height:192px}
 .item:hover::after{opacity:.5}
 .item:target::after{opacity:1}
 /* result badges and the open-problems table */
@@ -303,9 +263,6 @@ table.problems tbody tr:not(.grp):hover td{background:var(--surface-2)}
 table.problems tbody tr:not(.grp):hover td:first-child{box-shadow:-12px 0 0 var(--surface-2)}
 table.problems tbody tr:not(.grp):hover td:last-child{box-shadow:12px 0 0 var(--surface-2)}
 /* highlights: four papers drawn as small figures on drafting paper */
-.feature{display:grid;grid-template-columns:1fr 1fr;gap:40px 24px;margin:56px 0 48px}
-.card{display:block;text-decoration:none;color:var(--fg)}
-.card span{display:block}
 .fig{aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);border-radius:20px;
   background-color:#0d0f12;
   background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,40%),rgba(255,234,200,calc(var(--glow,0)*.10)),transparent 72%),
@@ -314,54 +271,25 @@ table.problems tbody tr:not(.grp):hover td:last-child{box-shadow:12px 0 0 var(--
   transition:border-color 160ms var(--ease),--glow 300ms var(--ease)}
 /* a light follows the pointer across the paper */
 :is(.card,.rows.pics a):hover .fig{--glow:1}
-.card:hover .fig{border-color:var(--line-strong)}
 .fig svg{display:block;width:100%;height:100%;transition:transform 700ms var(--ease-out)}
-.card:hover .fig svg{transform:scale(1.035)}
-.fig .wds rect,.fig .pt circle{fill:var(--fg)}
+.fig .pt circle{fill:var(--fg)}
 .fig .pt.on circle{fill:var(--accent)}
 .fig .ac{fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round}
 .fig .dash{stroke-dasharray:3 5;stroke-width:1.6}
-.fig .wd{font-family:var(--display);font-size:44px;fill:var(--fg)}
-.fig .wd.dim{font-size:34px;fill:var(--muted)}
 .fig .ln{fill:none;stroke:var(--line-strong);stroke-width:1}
-.fig .ink{fill:none;stroke:var(--fg);stroke-width:1.2}
 .fig .tri{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
-.c-m{margin-top:18px;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--muted)}
-.c-t{margin:8px 0 6px;font-family:var(--display);font-size:clamp(28px,3vw,38px);line-height:1.06;letter-spacing:-.012em}
-.c-s{max-width:46ch;font-size:15px;line-height:1.6;color:var(--muted)}
-.feat-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:clamp(48px,6vw,80px) 0 0;padding:0 0 14px;border-bottom:1px solid var(--line)}
-.feat-head .num{margin:0}
-.feat-head + .feature{margin-top:28px}
-a:hover .arrow.down{transform:translateY(3px)}
-main.filtering .feat-head{display:none}
-.c-t::after{content:"\2192";display:inline-block;margin-left:.35em;font-family:var(--sans);font-size:.55em;vertical-align:.25em;color:var(--muted);
-  opacity:0;transform:translateX(-6px);transition:opacity 200ms var(--ease),transform 400ms var(--ease-out)}
-.card:hover .c-t::after{opacity:1;transform:none}
 /* each figure moves a little while its card is in hand; the drawn lines also
    draw themselves once as the cards arrive */
-.fig .dr{stroke-dasharray:100;stroke-dashoffset:0}
-.feature.in .dr{transition:stroke-dashoffset 1500ms var(--ease-out) 500ms}
 :is(.card,.rows.pics a):hover .dr{animation:fig-draw 900ms var(--ease-out)}
 @keyframes fig-draw{from{stroke-dashoffset:100}}
 :is(.card,.rows.pics a):hover .f-ear .dash{animation:fig-march 800ms linear infinite}
 @keyframes fig-march{to{stroke-dashoffset:-16}}
-.f-fno .acf rect{transform-box:fill-box;transform-origin:50% 100%}
 :is(.card,.rows.pics a):hover .f-fno .acf rect{animation:fig-bob 620ms var(--ease) infinite alternate}
-.f-fno .acf rect:nth-child(2){animation-delay:90ms}
-.f-fno .acf rect:nth-child(3){animation-delay:180ms}
-.f-fno .acf rect:nth-child(4){animation-delay:270ms}
-.f-fno .acf rect:nth-child(5){animation-delay:360ms}
 @keyframes fig-bob{to{transform:scaleY(1.32)}}
-.card:hover .f-wm .miss{animation:fig-blink 900ms steps(1,end) infinite}
 @keyframes fig-blink{50%{opacity:.15}}
-.card:hover .f-hr .lk{animation:fig-pulse 800ms ease-in-out infinite alternate}
 @keyframes fig-pulse{to{fill-opacity:.3}}
-.f-3d .pt.on circle,.f-ch .pt.on circle{transform-box:fill-box;transform-origin:center}
-.card:hover .f-3d .pt.on circle:first-child{animation:fig-left 700ms ease-in-out infinite alternate}
-.card:hover .f-3d .pt.on circle:last-child{animation:fig-right 700ms ease-in-out infinite alternate}
 @keyframes fig-left{to{transform:translateX(-5px)}}
 @keyframes fig-right{to{transform:translateX(5px)}}
-.card:hover .f-ch .pt.on circle{animation:fig-beat 700ms ease-in-out infinite alternate}
 @keyframes fig-beat{to{transform:scale(1.5)}}
 /* the marked triangle steps through three of the isosceles triangles in the set */
 :is(.card,.rows.pics a):hover .f-iso .tri{animation:fig-tri 4200ms var(--ease) infinite}
@@ -372,22 +300,13 @@ main.filtering .feat-head{display:none}
   100%{d:path("M160 32L200 155L120 155Z")}}
 /* under the first tier, two rows of four */
 .feature:has(+ .feature){margin-bottom:44px}
-.feature + .feature{margin-top:0}
 :is(.feature.mid,.feature.more){grid-template-columns:repeat(4,1fr);gap:36px 20px}
 /* the mathematics row shares row lines, so a status line that wraps does not push one title below the others */
-.feature.mid .card{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
 :is(.feature.mid,.feature.more) .fig{border-radius:16px}
 :is(.feature.mid,.feature.more) .c-m{margin-top:14px}
 :is(.feature.mid,.feature.more) .c-t{font-size:clamp(20px,1.7vw,23px);line-height:1.12}
-.fig .acf rect,.fig .lk{fill:var(--accent)}
-.fig .sq{fill:var(--fg)}
-.fig .sq.lo{fill-opacity:.28}
 .fig .miss{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:3 3}
 .fig .cr{fill:var(--surface);stroke:var(--line-strong);stroke-width:1}
-.fig .cr.te{fill:color-mix(in srgb,var(--accent) 24%,var(--surface));stroke:var(--accent)}
-.fig .lk{fill-opacity:.85}
-.fig .thin{stroke-width:1.6}
-main.filtering .feature{display:none}
 /* 404: the missing page drawn as a point missing from a configuration */
 .nf{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,80px);align-items:center;margin-top:8px}
 .nf .fig{aspect-ratio:4/3}
@@ -395,32 +314,14 @@ main.filtering .feature{display:none}
 .fig .gone{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:3 3}
 .fig .lbl{font-family:var(--mono);font-size:11px;fill:var(--accent)}
 /* research counts: a hairline grid that works for any number of cells */
-.facts.six{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:clamp(40px,5vw,64px) 0 24px;border:0}
-.facts.six div{position:relative;flex-direction:column;justify-content:space-between;gap:28px;min-height:176px;padding:22px 24px 20px;
-  border:0;border-radius:24px;background:var(--surface-2);transition:background-color 200ms var(--ease),transform 400ms var(--ease-out)}
-.facts.six div:first-child{padding-left:24px}
-.facts.six dt{max-width:26ch;font-size:15px;color:var(--fg-2)}
-.facts.six dd{font-size:clamp(60px,7.4vw,104px);line-height:.86}
-.facts.six dd a{color:inherit}
-.facts.six dd a::after{content:"";position:absolute;inset:0;border-radius:24px}
 /* the whole card is the link */
 .facts.six div:has(a):hover{background:color-mix(in srgb,var(--surface-2) 90%,var(--fg))}
-.facts.six dd a:hover{color:inherit}
-.facts.six .span2{grid-column:auto}
-.facts.six .total{grid-column:auto;background:color-mix(in srgb,var(--accent) 9%,var(--surface-2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 36%,transparent)}
-.facts.six .total dd{color:var(--accent)}
 .facts.six .total:has(a):hover{background:color-mix(in srgb,var(--accent) 15%,var(--surface-2))}
 @supports not (color:color-mix(in srgb,red,red)){
-  .facts.six .total{background:var(--surface-2)}
   .facts.six div:has(a):hover,.facts.six .total:has(a):hover{background:var(--surface-2)}
 }
 .r-intro .lede{margin:0}
 /* cv rows */
-.row{display:grid;grid-template-columns:148px 1fr;gap:28px;margin:0;padding:26px 0;border-bottom:1px solid var(--line)}
-.row .when{padding-top:9px;font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;transition:color 200ms var(--ease)}
-.row .what strong{display:block;font-family:var(--display);font-weight:400;font-size:clamp(26px,2.6vw,34px);line-height:1.12;letter-spacing:-.012em;color:var(--fg);text-wrap:balance}
-.row .what p{max-width:72ch;margin:8px 0 0;font-size:16px;line-height:1.65;color:var(--fg-2);text-wrap:pretty}
-.row .what p a{color:var(--fg)}
 /* cv: a section name held in the left margin while its rows scroll past */
 /* cv hero: who and where on the left, a contents card on the right that
    counts each section's entries and carries the print button */
@@ -459,15 +360,10 @@ main.filtering .feature{display:none}
 /* the other honors as smaller cards in a two-by-two grid */
 /* skills: tools as numbered tiles, a method in two voices, languages as a
    ledger with a five-step level meter that fills when the row comes in */
-.row .what strong em{font-style:normal;color:color-mix(in srgb,var(--fg) 52%,transparent)}
 /* code: the public repositories as cards, each naming the paper it backs and
    which of the listed tools it uses; pointing at a card lifts those tiles */
 /* selected papers as publication entries: page one of the PDF, the venue,
    the title, the authors with mine in bold, one finding, and the links */
-ul.plain{margin:0;padding-left:0;list-style:none;counter-reset:item}
-ul.plain li{position:relative;margin:0;padding:16px 0 16px 72px;border-bottom:1px solid var(--line);font-size:16.5px;color:var(--fg-2);counter-increment:item}
-ul.plain li::before{content:counter(item,decimal-leading-zero);position:absolute;left:0;top:21px;
-  font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
 /* ── research filter: one field and a count ─────────────── */
 .filter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:center;margin:24px 0 0}
 .f-field{display:flex;align-items:center;gap:10px;height:48px;padding:0 10px 0 16px;border:1px solid var(--line);border-radius:999px;background:var(--base);
@@ -552,44 +448,20 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
   .bar-in{height:48px;gap:14px}
   .scrolled .bar-in{padding:0 8px 0 14px}
   .bar-links{gap:20px}
-  .feature{grid-template-columns:1fr;gap:32px;margin:40px 0}
-  .feature.mid{grid-template-columns:1fr;gap:32px}
-  .feature.mid .c-t{font-size:24px;line-height:1.08}
   /* the second tier becomes a row to swipe through */
-  .feature.more{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gutter)*-1);padding:0 var(--gutter) 8px;scrollbar-width:none}
-  .feature.more::-webkit-scrollbar{display:none}
-  .feature.more .card{flex:0 0 78%;scroll-snap-align:center}
   .mark{font-size:19px}
   .poster-sub,.lede{font-size:17.5px}
   .rows li a{grid-template-columns:28px minmax(0,1fr);grid-template-areas:"i m" "i t" "i s";column-gap:12px}
-  .rows li a::after,.rows.pics li a::after{display:none}
-  .rows.pics li a{grid-template-columns:minmax(0,112px) minmax(0,1fr);grid-template-areas:"f b";column-gap:16px;align-items:start;padding:22px 0}
-  .rows.pics .i{display:none}
-  .rows.pics .fig{aspect-ratio:1/1;border-radius:14px}
-  .rows.pics .t{margin:8px 0;font-size:26px}
-  .facts{grid-template-columns:1fr 1fr}
-  .facts div{padding:22px 16px 18px}
-  .facts div:nth-child(odd){border-left:0;padding-left:0}
-  .facts div:nth-child(n+3){border-top:1px solid var(--line)}
-  .facts.six{grid-template-columns:1fr 1fr;gap:10px}
-  .facts.six div,.facts.six div:nth-child(odd),.facts.six div:nth-child(n+3){min-height:148px;padding:18px 18px 16px;border:0}
-  .facts.six dd{font-size:56px}
-  .facts.six dt{font-size:14px}
+  .rows li a::after{display:none}
   .points{grid-template-columns:1fr}
   .points li{border-left:0;border-top:1px solid var(--line)}
   .points li:first-child{border-top:0}
   .points a,.points li a{padding:22px 0 6px}
   .item{padding:48px 0 30px}
-  .item::before{top:22px}
   .item::after{inset:6px -12px}
   .item.rich{padding-top:48px}
-  .item.rich::before{top:22px}
-  .item.rich .m-date{position:absolute;left:34px;top:19px;margin:0}
-  .item .thumb{display:none}
-  .item.has-fig{padding-right:0;min-height:0}
-  ul.plain li{padding-left:40px}
+  .item.rich .m-date{position:absolute;left:0;top:19px;margin:0}
   .wrap h2.chap{gap:14px 16px;padding:20px 0 22px}
-  .chap .h-t::before{margin-bottom:14px}
   /* the ledger becomes a stack of cards, each cell under its own label */
   table.problems,table.problems tbody,table.problems tr,table.problems td,table.problems th{display:block}
   table.problems thead{display:none}
@@ -608,9 +480,6 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
   .nf{grid-template-columns:1fr}
   /* on a phone the figures stack as a short ledger: number, then what it counts */
   /* five tiles do not fit a phone; they become a numbered list like the languages */
-  .row{grid-template-columns:1fr;gap:4px}
-  .row .when{padding-top:0}
-  .stamp{margin-left:0;flex-basis:100%;margin-top:6px}
 }
 @media (max-width:380px){
   .bar-in{gap:8px}
@@ -620,12 +489,11 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
   html{scroll-behavior:auto}
   .fig *{animation:none!important}
   .now::before{animation:none}
-  .feature.in .dr{transition:none}
   .hero.near .field{cursor:auto}
   .bar::before{display:none}
   .bar-in{transition:none;animation:none}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
-  .pill-dot,.arrow,.facts.six div,.facts.six div::after,.act::after,.fig svg,.rows li a::after,.item::after,.link,.item h3 a{transition:none}
+  .pill-dot,.act::after,.fig svg,.rows li a::after,.item::after,.link,.item h3 a{transition:none}
 }
 @media (prefers-reduced-transparency:reduce){
   .bar-in,.scrolled .bar-in{background:var(--base);backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -639,7 +507,7 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
     --faint:#a3a3ab;--on-fg:#fff;--accent:#2747d4;--accent-soft:rgba(39,71,212,.10);--warm:#b4552a}   /* paper keeps the daylight palette */
   html{color-scheme:light}
   body{font-size:11pt}
-  .bar,.skip,.kicker,.jump,.filter,.feat-head,.hero-fig,.hero-cta,.feature{display:none!important}
+  .bar,.skip,.kicker,.filter,.hero-fig,.hero-cta{display:none!important}
   body::after{display:none}
   .badge.solved,.tag.on{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .wrap{max-width:none;padding:0}
@@ -647,46 +515,26 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
   .lede{font-size:11pt}
   .wrap h2{margin-top:22pt;font-size:13pt}
   .wrap h2.chap{display:block;margin-top:22pt;padding:8pt 0;font-size:22pt}
-  .wrap h2.chap::before,.chap .h-t::before,.wrap h2.chap .h-n{display:none}
+  .wrap h2.chap .h-n{display:none}
   .chap em{display:inline}
   h3.sub{margin-top:16pt;font-size:16pt}
-  .item,.row,ul.plain li{break-inside:avoid}
-  .item{padding:10pt 0 10pt 34pt}
-  .item::before{top:13pt}
+  .item{break-inside:avoid}
+  .item{padding:10pt 0}
   .item::after{display:none}
   .item h3{font-size:15pt}
-  .item p,.row .what p,ul.plain li{font-size:10pt;line-height:1.5}
-  .row{padding:8pt 0}
-  .row{grid-template-columns:84pt 1fr;gap:12pt;padding:6pt 0}
-  .row .when{padding-top:3pt;font-size:8.5pt}
-  .row .what p{margin-top:2pt;max-width:none}
-  .row .what strong{break-after:avoid}
-  .row .what p{orphans:3;widows:3}
-  .facts{grid-template-columns:repeat(4,1fr)}
-  .facts div:nth-child(n+2){border-left:1px solid var(--line);padding-left:12pt}
-  .facts div:nth-child(n+3){border-top:0}
+  .item p{font-size:10pt;line-height:1.5}
   .lede{margin-bottom:6pt}
   .now{display:none}
-  .facts{margin-top:14pt}
   /* a printed page is narrower than 760px, so the phone rules apply in print;
      these match their weight and come later */
-  .facts div{padding:8pt 12pt 2pt}
-  .facts dd{font-size:22pt}
-  .facts dt{font-size:9.5pt}
   .links a{min-height:0;padding:0 14pt 0 0;border:0;background:none;font-size:10pt}
   .links a[href^="http"]::after{content:": " attr(href);font-weight:400;color:#555}
-  .row .what strong em{color:inherit}
-  .row .what strong{font-size:13pt}
-  ul.plain li{padding:6pt 0 6pt 34pt}
-  ul.plain li::before{top:8pt}
-  .item .thumb{display:none}
-  .item.has-fig{padding-right:0;min-height:0}
   .act{min-height:0;padding:0 10pt 0 0;border:0;background:none;font-size:9.5pt}
   .act::after{display:none}
   .chip{background:none;color:#000;border:1px solid #000}
   .item .m-act a[href^="http"]::after{display:inline;content:" (" attr(href) ")";font-weight:400;font-size:.85em;color:#555;word-break:break-all}
   .item .m-act{display:block}
-  .item .meta a[href^="http"]::after,.row .what p a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;color:#555;word-break:break-all}
+  .item .meta a[href^="http"]::after{content:" (" attr(href) ")";font-size:.85em;color:#555;word-break:break-all}
   .hero-in{min-height:0;display:block}
   .hero-text{width:auto;padding:0}
   .poster{font-size:44pt}
