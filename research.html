@@ -7,7 +7,7 @@
 <meta name="description" content="Research by Hyunjun Yi: four NeurIPS 2026 acceptances on AI evaluation, five open problems and questions settled, most in discrete geometry, two new records, one new discovery.">
 <meta name="author" content="Hyunjun Yi">
 <link rel="canonical" href="https://hjyi2027.github.io/research.html">
-<meta name="theme-color" content="#090a0c">
+<meta name="theme-color" content="#05090c">
 <meta name="color-scheme" content="dark">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Research | Hyunjun Yi">
@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2026-12-24d">
+<link rel="stylesheet" href="style.css?v=2026-12-24e">
 <script>(function(d){var r=d.documentElement,c=r.classList,go=function(){c.add('go')};c.add('js-reveal');try{if(c.contains('home')){if(sessionStorage.getItem('hy:title'))c.add('seen');sessionStorage.setItem('hy:title','1')}}catch(e){}if(d.fonts&&d.fonts.load)Promise.all(['1em "Instrument Serif"','1em Geist','1em "Geist Mono"'].map(function(f){return d.fonts.load(f)})).then(go,go);setTimeout(go,400)})(document)</script>
 </head>
 <body>
@@ -37,204 +37,96 @@
 </header>
 <div class="wrap">
 <main id="main">
-<h1 class="page-title"><span class="w">Research</span><span class="w"><em>in AI and mathematics.</em></span></h1>
-<div class="r-intro">
-<p class="lede muted">Two threads. In AI, how evaluation goes wrong: what a benchmark, a metric, or a decoding setting actually measures, and where a model&rsquo;s ability and its behaviour come apart. In mathematics, exact answers to open problems, most of them in discrete geometry.</p>
-</div>
+<h1 class="page-title">Research</h1>
 
-
-<h2 class="chap" id="accepted"><span class="h-t">Peer-reviewed <em>and accepted.</em></span></h2>
-
-<div class="item" id="restored-lines">
-  <h3><a href="https://aiscend-research.github.io/papers/restored-lines.pdf">Restored lines: A model finds the poet's hardest line breaks and declines to write them</a></h3>
-  <p class="meta">2026 &middot; Sole author &middot; <a href="https://aiscend-research.github.io/papers.html">Accepted</a>, NeurIPS 2026 Creative AI Track, <a href="https://openreview.net/group?id=NeurIPS.cc/2026/Creative_AI_Track">95 of 290+ submissions</a> (under 33%), one of 3 by high-school authors &middot; <a href="https://aiscend-research.github.io/papers/restored-lines.pdf">PDF</a> &middot; <a href="https://openreview.net/forum?id=XRjFExVggk">OpenReview</a> &middot; <a href="https://github.com/hjyi2027/Restored-Lines">Code</a></p>
-</div>
-
-<div class="item" id="dead-ear">
-  <h3><a href="https://aiscend-research.github.io/papers/the-dead-ear.pdf">The dead ear: A language model's inherited accent is an archive, not an author</a></h3>
-  <p class="meta">2026 &middot; Sole author &middot; <a href="https://aiscend-research.github.io/papers.html">Accepted</a>, NeurIPS 2026 Creative AI Track, <a href="https://openreview.net/group?id=NeurIPS.cc/2026/Creative_AI_Track">95 of 290+ submissions</a> (under 33%), one of 3 by high-school authors &middot; <a href="https://aiscend-research.github.io/papers/the-dead-ear.pdf">PDF</a> &middot; <a href="https://openreview.net/forum?id=BLL8YXu9ar">OpenReview</a> &middot; <a href="https://github.com/hjyi2027/dead-ear-creative">Code</a></p>
-</div>
-
-<div class="item" id="fno-spectral">
-  <h3><a href="https://aiscend-research.github.io/papers/fno-spectral-diagnostics.pdf">When does a Fourier neural operator fail? Spectral diagnostics for low-rank surrogates of reaction-diffusion</a></h3>
-  <p class="meta">2026 &middot; First author, with David J. Zhang, Wenhao Lu, Jonathan Liu and Spursh Deshpande &middot; Accepted to two NeurIPS 2026 workshops: <a href="https://openreview.net/forum?id=ternx3BLwG">Representations for the Physical Sciences</a>, and Physical Understanding for Decision-Making (poster) &middot; <a href="https://aiscend-research.github.io/papers/fno-spectral-diagnostics.pdf">PDF</a></p>
-</div>
-
-<div class="item" id="p2-quantile">
-  <h3>How one outlier pins the P2 streaming quantile estimator: Guard capture, catapults, and slow relaxation</h3>
-  <p class="meta">2026 &middot; With Jeremy Barreto, Sofoklis Chatzizisis, Bryan Bu, Andrew Cai, Tanav Vura and Sai Anand &middot; Accepted as a full paper, ACM Symposium on Applied Computing (SAC 2027), Gwangju, April 2027</p>
-</div>
-
-<div class="item" id="retailaction-pose-tracks">
-  <h3>How much of RetailAction do its pose tracks solve? Metadata baselines and metric checks</h3>
-  <p class="meta">2026 &middot; First author, with Ryan David and Daniel Fu &middot; Accepted for oral presentation, Conference on Vision and Intelligent Systems (CVIS 2026), Waterloo, December 2026</p>
-</div>
-
-<div class="item" id="who-wrote-reference">
-  <h3>Who wrote the reference? Writer identity outscores musical content in MusicCaps captioning metrics</h3>
-  <p class="meta">2026 &middot; First author, with Daniel Fu and Bryan Bu &middot; Accepted, AAAI 2027 EAIM workshop</p>
-</div>
-
-<div class="item" id="scored-secure">
-  <h3>Scored secure, acted for the attacker: Rescoring the released AgentDojo runs</h3>
-  <p class="meta">2026 &middot; First author, with Daniel Fu, Bryan Bu and June Young Kim &middot; Accepted, AAAI 2027 SAFE workshop</p>
-</div>
-
-<div class="item" id="group-aware-consensus">
-  <h3>Group-aware consensus without the groups: Auditing how a publicly sourced AI constitution was selected</h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, Daniel Fu and Andrew Cai &middot; Accepted for a short talk, AAAI 2027 SC4AI workshop</p>
-</div>
-
-<div class="item" id="worst-case-noise-floor">
-  <h3>Worst-case continual-learning metrics have a noise floor</h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu and Daniel Fu &middot; Accepted for archival publication, AAAI 2027 NeuroAI workshop</p>
-</div>
-
-<div class="item" id="who-gets-treated">
-  <h3><a href="https://openreview.net/forum?id=SkmlWeuf63">Who gets treated at test time? A policy bug in the tumor-growth benchmark for counterfactual treatment-response forecasting</a></h3>
-  <p class="meta">2026 &middot; First author, with Daniel Fu, Bryan Bu, Stefan Pappas, Haoyu Zhang and Andrew Cai &middot; Accepted, AAAI 2027 MedWM workshop &middot; <a href="https://openreview.net/forum?id=SkmlWeuf63">OpenReview</a></p>
-</div>
-
-<div class="item" id="failed-conversation">
-  <h3>What a failed conversation leaves behind: Wrong and locked records in released &tau;&sup2;-bench runs</h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, Daniel Fu and Lucas Guo &middot; Accepted, AAAI 2027 Bench2Evidence bridge</p>
-</div>
-
-<div class="item" id="co-drift">
-  <h3>Accumulated evidence creates spurious causal edges when mechanisms co-drift</h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, Daniel Fu and Ryan David &middot; Accepted, AAAI 2027 Continual Causality bridge</p>
-</div>
-
-<div class="item" id="which-accusation">
-  <h3>Which accusation sticks? The referent of a moral charge predicts how consumers neutralize it</h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, Ryan David and Daniel Fu &middot; Accepted for a non-archival presentation, AAAI 2027 Cog2Soc bridge</p>
-</div>
-
-<div class="item" id="who-said-it">
-  <h3>Who said it? Speaker fields leak labels and tie verdicts to party in political fact-checking benchmarks</h3>
-  <p class="meta">2026 &middot; First author, with Ryan David and Daniel Fu &middot; Accepted for a poster, AAAI 2027 BRAID bridge</p>
-</div>
-
-<div class="item" id="same-email">
-  <h3>Same email, different verdict: Verbatim resubmission in an adaptive prompt-injection challenge</h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, Ryan David and Daniel Fu &middot; Accepted, AAAI 2027 LAUT workshop</p>
-</div>
-
-<div class="item" id="one-way-to-end-a-loss">
-  <h3>One way to end a loss: Post-training collapses how a language model ends poems of loss</h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu and Daniel Fu &middot; Accepted for a poster, AAAI 2027 HPAI bridge</p>
-</div>
-
-<div class="item" id="retries-repeat-mistakes">
-  <h3>When retries repeat mistakes: Verification and rollback for small-model agents</h3>
-  <p class="meta">2026 &middot; First author, with Daniel Fu &middot; Accepted, Context4Agents workshop at WSDM 2027</p>
-</div>
-
-<div class="item" id="lost-before-attack">
-  <h3>Lost before any attack: Auditing the invisible watermark shipped with SDXL and FLUX.1</h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu and Daniel Fu &middot; Accepted, AAAI 2027 DiMiGenAIS workshop</p>
-</div>
-
-<div class="item" id="sharper-not-closer">
-  <h3><a href="https://aiscend-research.github.io/papers/sharper-is-not-closer.pdf">Sharper is not closer: What no-reference metrics reward in anime restoration</a></h3>
-  <p class="meta">2026 &middot; With Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted for oral presentation and the workshop proceedings, WACV 2027 AINIME workshop &middot; <a href="https://aiscend-research.github.io/papers/sharper-is-not-closer.pdf">PDF</a> &middot; <a href="https://openreview.net/forum?id=WJRgT5iiKP">OpenReview</a></p>
-</div>
-
-<div class="item" id="one-in-how-many">
-  <h3><a href="https://aiscend-research.github.io/papers/one-in-how-many.pdf">One in how many? False alert rates of live facial recognition in London, from controlled test to routine use</a></h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted for oral and poster presentation and the workshop proceedings, WACV 2027 RWS workshop &middot; <a href="https://aiscend-research.github.io/papers/one-in-how-many.pdf">PDF</a> &middot; <a href="https://openreview.net/forum?id=HlBYOAY7sI">OpenReview</a></p>
-</div>
-
-<div class="item" id="counting-ink">
-  <h3><a href="https://openreview.net/forum?id=VqlOVYRpuT">Counting ink: Data-quality baselines for an autism eye-tracking screening benchmark</a></h3>
-  <p class="meta">2026 &middot; First author, with Daniel Fu &middot; Accepted for a poster, AAAI 2027 AIMedHealth bridge &middot; <a href="https://openreview.net/forum?id=VqlOVYRpuT">OpenReview</a></p>
-</div>
-
-<div class="item" id="synergy-noise-floors">
-  <h3><a href="https://aiscend-research.github.io/papers/synergy-noise-floors.pdf">Is the synergy above the noise? Noise floors for understanding-generation claims in unified multimodal models</a></h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted for the workshop proceedings, WACV 2027 UniMUG workshop &middot; <a href="https://aiscend-research.github.io/papers/synergy-noise-floors.pdf">PDF</a> &middot; <a href="https://openreview.net/forum?id=PVmYloBnLR">OpenReview</a></p>
-</div>
-
-
-<h2 class="chap" id="in-review"><span class="h-t">In open <em>review.</em></span></h2>
-
-<div class="item" id="litefno">
-  <h3><a href="https://doi.org/10.5281/zenodo.23195718">[Re] Reimplementing LiteFNO with a CNN control: An inconclusive test of Fourier inductive bias at low resolution</a></h3>
-  <p class="meta">2026 &middot; With Jacob Goldstein, Kristen Zhou, Wenhao Lu, David J. Zhang, Spursh Deshpande and Jayvant Rajesh &middot; Under open review at ReScience C &middot; <a href="https://github.com/ReScience/submissions/issues/111">Review thread</a> &middot; <a href="https://doi.org/10.5281/zenodo.23195718">DOI</a> &middot; <a href="https://github.com/hjyi2027/litefno-repro">Code</a></p>
-</div>
-
-
-<h2 class="chap" id="mathematics"><span class="h-t">Open problems <em>and new records.</em></span></h2>
-<p class="lede muted">5 open problems and questions settled, 2 records improved and 1 new discovery, in discrete geometry, graph theory, harmonic analysis and approximation theory. Each row links to its entry below.</p>
-
-<div class="problems-wrap" id="open-problems">
-  <table class="problems">
-    <thead><tr><th scope="col">Problem</th><th scope="col">Before</th><th scope="col">Result</th><th scope="col">Status</th></tr></thead>
-    <tbody>
-    <tr class="grp"><th colspan="4" scope="rowgroup"><div class="g"><span class="g-n">5</span><span class="g-t">open problems and questions</span><span class="badge solved">Solved</span></div></th></tr>
-    <tr><td><a href="#isosceles-sets">Erd&#337;s&rsquo;s isosceles-set problem, d = 9 to 22</a></td><td>Posed 1946; known only to d = 8<span class="age" style="--y:80">Open 80 years</span></td><td class="res">iso(d) = (d+1 choose 2) + 1 for d &le; 21; iso(22) = 276; extremal set unique</td><td>Sole author &middot; arXiv</td></tr>
-    <tr><td><a href="#erdos-1131">Erd&#337;s problem #1131 on Lagrange interpolation</a></td><td>Asked 1994: is min I = 2 &minus; (1+o(1))/n?<span class="age" style="--y:32">Open 32 years</span></td><td class="res">No. min I = 2 &minus; (c<sub>*</sub>+o(1))/n with c<sub>*</sub> = &Gamma;(1/4)<sup>4</sup>/(16&pi;<sup>2</sup>)</td><td>Team &middot; arXiv</td></tr>
-    <tr><td><a href="#two-distance-d21">Largest two-distance sets, 13 &le; d &le; 22</a></td><td>Open</td><td class="res">g(d) = d(d+1)/2 for d &le; 21; g(22) = 275; no exhaustive search</td><td>Team &middot; arXiv</td></tr>
-    <tr><td><a href="#orchard-15">Orchard-planting problem, 15 points</a></td><td>31 or 32, open since 1974<span class="age" style="--y:52">Open 52 years</span></td><td class="res">t<sub>3</sub>(15) = 31</td><td>Team &middot; Preprint &middot; JMM 2027</td></tr>
-    <tr><td><a href="#neumaier">Neumaier graphs with e = s &minus; 2</a></td><td>Question of Abiad, De Boeck and Zeijlemaker</td><td class="res">&mu; odd forces 4 | s</td><td>Team &middot; Preprint &middot; JMM 2027</td></tr>
-    <tr class="grp"><th colspan="4" scope="rowgroup"><div class="g"><span class="g-n">2</span><span class="g-t">improved bounds</span><span class="badge">New record</span></div></th></tr>
-    <tr><td><a href="#chowla-half-constant">Chowla&rsquo;s cosine problem, upper bound</a></td><td>Constant 1/&radic;2 since the classical construction</td><td class="res">Constant 1/2</td><td>Co-first author &middot; arXiv</td></tr>
-    <tr><td><a href="#almost-equidistant">Almost-equidistant sets</a></td><td>f(d) &ge; 2d + 4</td><td class="res">Beaten at d = 10 and every 20 &le; d &le; 57; f(22) &ge; 100</td><td>Team &middot; Preprint &middot; JMM 2027</td></tr>
-    </tbody>
-  </table>
-</div>
-
-<h3 class="sub" id="solved">Solved</h3>
-
-<div class="item" id="isosceles-sets">
-  <h3><a href="https://arxiv.org/abs/2611.05421">Isosceles sets and two-distance sets in Euclidean space</a></h3>
-  <p class="meta"><span class="badge solved">Solved &middot; Erd&#337;s, 1946</span> November 2026 &middot; Sole author &middot; <a href="https://arxiv.org/abs/2611.05421">arXiv:2611.05421</a> &middot; <a href="https://doi.org/10.5281/zenodo.22928431">Earlier version, DOI</a></p>
-</div>
-
-<div class="item" id="erdos-1131">
-  <h3><a href="https://arxiv.org/abs/2612.04889">Sharp asymptotics for an extremal problem of Erd&#337;s on Lagrange interpolation</a></h3>
-  <p class="meta"><span class="badge solved">Solved &middot; Erd&#337;s problem #1131</span> December 2026 &middot; First author, with Karam Gill and Bryan Bu &middot; <a href="https://arxiv.org/abs/2612.04889">arXiv:2612.04889</a></p>
-</div>
-
-<div class="item" id="two-distance-d21">
-  <h3><a href="https://arxiv.org/abs/2610.40367">Johnson optimality and uniqueness for distance ratio 1:&radic;2</a></h3>
-  <p class="meta"><span class="badge solved">Solved</span> October 2026 &middot; With Bryan Bu, Chin-Yen Lee, Yu-Hang Sheng, Meng-Tsung Tsai and Wei-Hsuan Yu &middot; <a href="https://arxiv.org/abs/2610.40367">arXiv:2610.40367</a> &middot; Submitted to Discrete Mathematics</p>
-</div>
-
-<div class="item" id="orchard-15">
-  <h3><a href="https://doi.org/10.5281/zenodo.23343123">The orchard-planting problem for fifteen points</a></h3>
-  <p class="meta"><span class="badge solved">Solved &middot; Open since 1974</span> September 2026 &middot; With Bryan Zachary Bu and Karam Gill &middot; Accepted, JMM 2027 (AMS Contributed Paper Session on Combinatorics) &middot; <a href="https://doi.org/10.5281/zenodo.23343123">DOI</a></p>
-</div>
-
-<div class="item" id="neumaier">
-  <h3><a href="https://doi.org/10.5281/zenodo.23343392">A parity obstruction for Neumaier graphs with e = s &minus; 2</a></h3>
-  <p class="meta"><span class="badge solved">Answers an open question</span> September 2026 &middot; With Bryan Zachary Bu and Karam Gill &middot; Accepted, JMM 2027 (AMS Contributed Paper Session on Graph Theory) &middot; <a href="https://doi.org/10.5281/zenodo.23343392">DOI</a></p>
-</div>
-
-
-<h3 class="sub" id="new-records">New records</h3>
-
-<div class="item" id="chowla-half-constant">
-  <h3><a href="https://arxiv.org/abs/2610.17160">A half-constant upper bound for Chowla&rsquo;s cosine problem</a></h3>
-  <p class="meta"><span class="badge">New record</span> October 2026 &middot; Co-first author, with Bryan Bu, Fayzan Khan, Jeremy Barreto, Atharv Jha, Ishaan Chandupatla and Madhav Nagpal &middot; <a href="https://arxiv.org/abs/2610.17160">arXiv:2610.17160</a></p>
-</div>
-
-<div class="item" id="almost-equidistant">
-  <h3><a href="https://doi.org/10.5281/zenodo.23661262">Almost-equidistant sets and triangle-free graphs</a></h3>
-  <p class="meta"><span class="badge">New record</span> September 2026 &middot; With Bryan Zachary Bu and Karam Gill &middot; Accepted, JMM 2027, presented by me (AMS Contributed Paper Session on Graph Theory) &middot; <a href="https://doi.org/10.5281/zenodo.23661262">DOI</a></p>
-</div>
-
-
-<h3 class="sub" id="new-discoveries">New discoveries</h3>
-
-<div class="item" id="four-runners">
-  <h3><a href="https://arxiv.org/abs/2610.40694">Barely lonely runners: four to seven speeds and short odd relations</a></h3>
-  <p class="meta">October 2026 &middot; First author, with Karam Gill, Rayoon Kim and Bryan Bu &middot; <a href="https://arxiv.org/abs/2610.40694">arXiv:2610.40694</a> &middot; <a href="https://doi.org/10.5281/zenodo.23763103">Zenodo</a></p>
-</div>
-
-
+<section class="grp">
+  <h2>NeurIPS 2026 <span>Creative AI Track</span></h2>
+  <ul>
+    <li id="restored-lines"><a href="https://aiscend-research.github.io/papers/restored-lines.pdf" title="Restored lines: A model finds the poet&#x27;s hardest line breaks and declines to write them">Restored lines</a></li>
+    <li id="dead-ear"><a href="https://aiscend-research.github.io/papers/the-dead-ear.pdf" title="The dead ear: A language model&#x27;s inherited accent is an archive, not an author">The dead ear</a></li>
+  </ul>
+</section>
+<section class="grp">
+  <h2>NeurIPS 2026 <span>Workshops</span></h2>
+  <ul>
+    <li id="fno-spectral"><a href="https://aiscend-research.github.io/papers/fno-spectral-diagnostics.pdf" title="When does a Fourier neural operator fail? Spectral diagnostics for low-rank surrogates of reaction-diffusion">When does a Fourier neural operator fail?</a></li>
+  </ul>
+</section>
+<section class="grp">
+  <h2>SAC 2027</h2>
+  <ul>
+    <li id="p2-quantile" title="How one outlier pins the P2 streaming quantile estimator: Guard capture, catapults, and slow relaxation">How one outlier pins the P2 streaming quantile estimator</li>
+  </ul>
+</section>
+<section class="grp">
+  <h2>CVIS 2026</h2>
+  <ul>
+    <li id="retailaction-pose-tracks" title="How much of RetailAction do its pose tracks solve? Metadata baselines and metric checks">How much of RetailAction do its pose tracks solve?</li>
+  </ul>
+</section>
+<section class="grp">
+  <h2>AAAI 2027 <span>Workshops and bridges</span></h2>
+  <ul>
+    <li id="who-wrote-reference" title="Who wrote the reference? Writer identity outscores musical content in MusicCaps captioning metrics">Who wrote the reference?</li>
+    <li id="scored-secure" title="Scored secure, acted for the attacker: Rescoring the released AgentDojo runs">Scored secure, acted for the attacker</li>
+    <li id="group-aware-consensus" title="Group-aware consensus without the groups: Auditing how a publicly sourced AI constitution was selected">Group-aware consensus without the groups</li>
+    <li id="worst-case-noise-floor">Worst-case continual-learning metrics have a noise floor</li>
+    <li id="who-gets-treated"><a href="https://openreview.net/forum?id=SkmlWeuf63" title="Who gets treated at test time? A policy bug in the tumor-growth benchmark for counterfactual treatment-response forecasting">Who gets treated at test time?</a></li>
+    <li id="failed-conversation" title="What a failed conversation leaves behind: Wrong and locked records in released τ²-bench runs">What a failed conversation leaves behind</li>
+    <li id="co-drift">Accumulated evidence creates spurious causal edges when mechanisms co-drift</li>
+    <li id="which-accusation" title="Which accusation sticks? The referent of a moral charge predicts how consumers neutralize it">Which accusation sticks?</li>
+    <li id="who-said-it" title="Who said it? Speaker fields leak labels and tie verdicts to party in political fact-checking benchmarks">Who said it?</li>
+    <li id="same-email" title="Same email, different verdict: Verbatim resubmission in an adaptive prompt-injection challenge">Same email, different verdict</li>
+    <li id="one-way-to-end-a-loss" title="One way to end a loss: Post-training collapses how a language model ends poems of loss">One way to end a loss</li>
+    <li id="lost-before-attack" title="Lost before any attack: Auditing the invisible watermark shipped with SDXL and FLUX.1">Lost before any attack</li>
+    <li id="counting-ink"><a href="https://openreview.net/forum?id=VqlOVYRpuT" title="Counting ink: Data-quality baselines for an autism eye-tracking screening benchmark">Counting ink</a></li>
+  </ul>
+</section>
+<section class="grp">
+  <h2>WSDM 2027 <span>Workshop</span></h2>
+  <ul>
+    <li id="retries-repeat-mistakes" title="When retries repeat mistakes: Verification and rollback for small-model agents">When retries repeat mistakes</li>
+  </ul>
+</section>
+<section class="grp">
+  <h2>WACV 2027 <span>Workshops</span></h2>
+  <ul>
+    <li id="sharper-not-closer"><a href="https://aiscend-research.github.io/papers/sharper-is-not-closer.pdf" title="Sharper is not closer: What no-reference metrics reward in anime restoration">Sharper is not closer</a></li>
+    <li id="one-in-how-many"><a href="https://aiscend-research.github.io/papers/one-in-how-many.pdf" title="One in how many? False alert rates of live facial recognition in London, from controlled test to routine use">One in how many?</a></li>
+    <li id="synergy-noise-floors"><a href="https://aiscend-research.github.io/papers/synergy-noise-floors.pdf" title="Is the synergy above the noise? Noise floors for understanding-generation claims in unified multimodal models">Is the synergy above the noise?</a></li>
+  </ul>
+</section>
+<section class="grp">
+  <h2>ReScience C <span>In review</span></h2>
+  <ul>
+    <li id="litefno"><a href="https://doi.org/10.5281/zenodo.23195718" title="[Re] Reimplementing LiteFNO with a CNN control: An inconclusive test of Fourier inductive bias at low resolution">[Re] Reimplementing LiteFNO with a CNN control</a></li>
+  </ul>
+</section>
+<section class="grp">
+  <h2>Mathematics <span>Solved</span></h2>
+  <ul>
+    <li id="isosceles-sets"><a href="https://arxiv.org/abs/2611.05421">Isosceles sets and two-distance sets in Euclidean space</a></li>
+    <li id="erdos-1131"><a href="https://arxiv.org/abs/2612.04889">Sharp asymptotics for an extremal problem of Erd&#337;s on Lagrange interpolation</a></li>
+    <li id="two-distance-d21"><a href="https://arxiv.org/abs/2610.40367">Johnson optimality and uniqueness for distance ratio 1:&radic;2</a></li>
+    <li id="orchard-15"><a href="https://doi.org/10.5281/zenodo.23343123">The orchard-planting problem for fifteen points</a></li>
+    <li id="neumaier"><a href="https://doi.org/10.5281/zenodo.23343392">A parity obstruction for Neumaier graphs with e = s &minus; 2</a></li>
+  </ul>
+</section>
+<section class="grp">
+  <h2>Mathematics <span>New records</span></h2>
+  <ul>
+    <li id="chowla-half-constant"><a href="https://arxiv.org/abs/2610.17160">A half-constant upper bound for Chowla&rsquo;s cosine problem</a></li>
+    <li id="almost-equidistant"><a href="https://doi.org/10.5281/zenodo.23661262">Almost-equidistant sets and triangle-free graphs</a></li>
+  </ul>
+</section>
+<section class="grp">
+  <h2>Mathematics <span>New discovery</span></h2>
+  <ul>
+    <li id="four-runners"><a href="https://arxiv.org/abs/2610.40694" title="Barely lonely runners: four to seven speeds and short odd relations">Barely lonely runners</a></li>
+  </ul>
+</section>
 </main>
 </div>
-<script src="site.js?v=2026-12-24d" defer></script>
+<script src="site.js?v=2026-12-24e" defer></script>
 </body>
 </html>
