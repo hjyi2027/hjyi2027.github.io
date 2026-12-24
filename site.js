@@ -276,9 +276,9 @@
     var e = K.eye, er = e[2] * len * s0;
     if (er > 0.8) {
       var ex = at(PX, e[0], n), ey = at(PY, e[0], n) - at(HT, e[0], n) * e[1];
-      if (er > 1.8) { g.fillStyle = ink(K.lit, f, m * 0.62); g.beginPath(); g.arc(ex, ey, er, 0, 6.2832); g.fill(); }
+      if (er > 1.8) { g.fillStyle = ink(mix(K.flank, K.lit, 0.3), f, m); g.beginPath(); g.arc(ex, ey, er, 0, 6.2832); g.fill(); }
       g.fillStyle = ink([5, 9, 12], f * 0.7, 1);
-      g.beginPath(); g.arc(ex, ey, er > 1.8 ? er * 0.62 : er, 0, 6.2832); g.fill();
+      g.beginPath(); g.arc(ex, ey, er > 1.8 ? er * 0.58 : er, 0, 6.2832); g.fill();
     }
   }
 
@@ -344,6 +344,8 @@
   function swim(s, dt) {
     var dx = s.tx - s.x, dz = s.tz - s.z, d = Math.atan2(-dz, dx) - s.yaw;
     d = Math.atan2(Math.sin(d), Math.cos(d));
+    // to turn back the way it came it goes round the far side, not through the eye
+    if (Math.abs(d) > 2.2) d = (Math.cos(s.yaw) > 0 ? -1 : 1) * Math.abs(d);
     s.yawv += (clamp(d * 1.3, -s.turn, s.turn) - s.yawv) * Math.min(1, dt * 2.2);
     s.yaw += s.yawv * dt;
     s.pitch += (clamp((s.ty - s.y) * 0.6, -0.2, 0.2) - s.pitch) * Math.min(1, dt * 1.1);
@@ -403,7 +405,7 @@
     pass.kids.length = 0;
     for (i = 0; i < n; i++) {
       pass.kids.push({ K: K, len: K.len * rnd(0.9, 1.1), x: -dir * (half(z) + K.len * 1.3 + i * rnd(0.04, 0.1)), y: rnd(-0.26, 0.2) + (n > 1 ? rnd(-0.06, 0.06) : 0),
-        z: z + rnd(-0.05, 0.08) * (n > 1 ? 1 : 0), yaw: (dir > 0 ? 0 : Math.PI) + rnd(-0.2, 0.2), pitch: rnd(-0.05, 0.05), phase: rnd(0, 6), seed: rnd(0, 6), tone: 0.34 });
+        z: z + rnd(-0.05, 0.08) * (n > 1 ? 1 : 0), yaw: (dir > 0 ? 0 : Math.PI) + rnd(-0.2, 0.2), pitch: rnd(-0.05, 0.05), phase: rnd(0, 6), seed: rnd(0, 6), tone: 0.2 });
     }
     pass.v = (K === KIND.shiner ? 0.3 : K === KIND.cuda ? 0.26 : 0.17) * rnd(0.85, 1.2); pass.dir = dir; pass.live = true;
   }
@@ -432,7 +434,7 @@
       [KIND.cuda, [2.0, 3.0, -0.2, 0.65], { v: 0.19, turn: 0.35, out: 0.9, bold: 0.2 }],
       [KIND.bat, [3.3, 4.4, -0.7, 0.6], { v: 0.08, turn: 0.4, out: 0.5 }],
       [KIND.cuda, [3.3, 4.6, -0.3, 0.7], { v: 0.2, turn: 0.3, out: 1.0 }],
-      [KIND.shark, [2.4, 4.2, -0.5, 0.6], { v: 0.3, turn: 0.2, out: 2.2 }],
+      [KIND.shark, [2.8, 4.4, -0.5, 0.6], { v: 0.3, turn: 0.2, out: 2.2 }],
       [KIND.ray, [3.2, 4.6, 0.4, 0.9], { v: 0.2, turn: 0.2, out: 1.6 }]
     ];
     solo.forEach(function (a, i) { if (phone && (i === 1 || i === 4 || i === 5)) return; bodies.push(swimmer(a[0], a[1], a[2])); });
