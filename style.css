@@ -1,41 +1,28 @@
 /* hyunjun yi — one stylesheet for every page.
-   order: tokens, base, the bar, the tank, homepage, inner pages, the opening, small screens, preferences, print. */
+   order: tokens, base, the tank, the name, inner pages, the opening, small screens, preferences, print. */
 /* ── tokens ─────────────────────────────────────────────── */
 :root{
-  /* the grade: deep tank water, ivory type, one tungsten accent */
-  --base:#05090c;--surface:#0b1318;
-  --fg:#ece6d9;--fg-2:#c2bcb0;--muted:#9a978e;
-  --line-strong:#2c3e45;--on-fg:#0b0c0e;--accent:#e8a95b;
-  --display:"Instrument Serif",ui-serif,Georgia,"Times New Roman",serif;
-  --sans:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
-  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --maxw:1280px;--gutter:clamp(20px,4vw,48px);--bar-h:72px;
-  --ease:cubic-bezier(.22,.61,.36,1);
+  /* deep tank water and ivory type, in one face */
+  --base:#05090c;--fg:#ece6d9;--fg-2:#b9b6ab;--muted:#8d8f89;--accent:#e8a95b;
+  --font:"Tenor Sans",Optima,Candara,"Gill Sans","Segoe UI",system-ui,sans-serif;
+  --maxw:1080px;--gutter:clamp(22px,4vw,48px);
   --ease-out:cubic-bezier(.16,1,.3,1);
   --ease-film:cubic-bezier(.4,0,.2,1);
 }
 /* ── base ───────────────────────────────────────────────── */
 *{box-sizing:border-box}
-[hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(236,230,217,.12);scroll-behavior:smooth;color-scheme:dark;
-  scroll-padding-top:calc(var(--bar-h) + 28px);scrollbar-color:var(--line-strong) transparent}
-html{background:var(--base)}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(236,230,217,.12);color-scheme:dark;background:var(--base);
+  scrollbar-color:#2c3e45 transparent}
 /* the water's own colours, for the moment before the tank is drawn and for a page without script */
 body{
-  margin:0;min-height:100svh;background:linear-gradient(#113a44,#081f27 34%,#051015 66%,#03090c) fixed;color:var(--fg);
-  font-family:var(--sans);font-size:17px;line-height:1.6;font-variant-numeric:tabular-nums;
+  margin:0;min-height:100svh;background:linear-gradient(#0d2f38,#071b22 34%,#040e13 66%,#03090c) fixed;color:var(--fg);
+  font-family:var(--font);font-size:17px;line-height:1.5;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;
 }
-a{color:inherit}
+a{color:inherit;text-decoration:none}
 ::selection{background:var(--fg);color:var(--base)}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
-/* the second half of a headline sits back, in the same face */
-.poster em{font-style:normal;color:color-mix(in srgb,currentColor 52%,transparent)}
-/* cross-page transitions: a dissolve through black. the page fades out, the screen holds
-   dark for a beat, and the next page fades up, the bar with it. the bar has no
-   view-transition-name of its own: that would make it a backdrop root, and the
-   floating capsule's blur would see nothing behind it.
-   (no js; browsers without support ignore) */
+:focus-visible{outline:1px solid var(--accent);outline-offset:6px}
+/* cross-page transitions: a dissolve through black (no js; browsers without support ignore) */
 @view-transition{navigation:auto}
 ::view-transition{background:var(--base)}
 ::view-transition-old(root){animation:240ms var(--ease-film) both vt-out}
@@ -43,82 +30,55 @@ a{color:inherit}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0}}
 /* skip link: visible only when focused */
-.skip{position:absolute;left:12px;top:-48px;padding:9px 16px;border-radius:999px;
-  background:var(--fg);color:var(--on-fg);text-decoration:none;font-size:14px;z-index:30;
-  transition:top 160ms var(--ease)}
+.skip{position:absolute;left:12px;top:-48px;padding:9px 16px;background:var(--fg);color:var(--base);font-size:13px;z-index:30;transition:top 160ms var(--ease-out)}
 .skip:focus{top:12px}
-/* ── the bar ────────────────────────────────────────────── */
-/* at the top of a page the bar is only its contents. once the page moves it
-   draws in to a floating capsule. */
-.bar{position:sticky;top:0;z-index:20;padding:8px var(--gutter);pointer-events:none}
-.bar-in{pointer-events:auto;max-width:calc(var(--maxw) - 2*var(--gutter));height:56px;margin:0 auto;padding:0;display:flex;align-items:center;gap:32px;
-  border:1px solid transparent;border-radius:999px;background:transparent;
-  transition:max-width 700ms var(--ease-out),padding 700ms var(--ease-out),border-color 300ms var(--ease),box-shadow 300ms var(--ease),background-color 300ms var(--ease)}
-.scrolled .bar-in{max-width:920px;padding:0 20px;border-color:color-mix(in srgb,var(--fg) 10%,transparent);
-  background:color-mix(in srgb,var(--surface) 58%,transparent);
-  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
-  box-shadow:0 1px 2px rgba(0,0,0,.4),0 18px 44px -20px rgba(0,0,0,.85)}
-.mark{display:inline-flex;align-items:center;font-weight:500;font-size:19px;line-height:1;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
-.bar-links{margin-left:auto;display:flex;align-items:center;gap:30px;font-size:15px}
-.bar-links a{position:relative;display:inline-flex;align-items:center;color:var(--fg-2);text-decoration:none;transition:color 160ms var(--ease)}
-.bar-links a:hover,.bar-links a[aria-current]{color:var(--fg)}
-/* a rule that draws itself under the link in hand, and stays under the page you are on */
-.bar-links a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:currentColor;
-  transform:scaleX(0);transform-origin:left;transition:transform 320ms var(--ease-out)}
-.bar-links a:hover::after,.bar-links a[aria-current]::after{transform:scaleX(1)}
-/* ── the tank: the water behind every page (site.js, part 2) ───────────── */
-/* four sheets, back to front: the water and its light, the far fish, the fish
-   in focus, and whatever passes against the lens. the far fish are drawn small and
-   stretched, which is all the softness they need. the water is blurred but repainted
-   only on every fourth frame, and the sheet against the lens is blurred but redrawn
-   only while something crosses it.
-   without script the page keeps the water's colours as a still gradient (on body). */
-.tank{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1600ms var(--ease-film)}
+/* small capitals, set wide: the one voice of the site. the left padding is one
+   letter-space, so a centred line is centred on its letters and not on its last gap. */
+.name,.tag,.back,.page-title,.grp h2{font-weight:400;text-transform:uppercase;text-shadow:0 0 22px rgba(3,9,12,.75),0 1px 2px rgba(3,9,12,.55)}
+/* a rule that draws itself under the link in hand */
+.tag,.back,.grp a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size 420ms var(--ease-out),color 200ms var(--ease-film)}
+:is(.tag,.back,.grp a):is(:hover,:focus-visible){background-size:100% 1px}
+/* ── the tank: the water behind every page (site.js) ───────────── */
+/* one sheet the size of the window, drawn by the script. until it is ready, and
+   on a page without script or webgl, the body keeps the water's colours. */
+.tank{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1800ms var(--ease-film)}
 .tanked .tank{opacity:1}
 .tank canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.t-water{inset:-20px;width:calc(100% + 40px);height:calc(100% + 40px);filter:blur(5px)}
-.t-near{filter:blur(7px)}
-main,.wrap{position:relative;z-index:1}
-/* ── homepage: the name, in the water ───────────────────── */
-.hero-in{max-width:var(--maxw);margin:0 auto;padding:0 var(--gutter);
-  min-height:calc(100svh - var(--bar-h));display:flex;align-items:center}
-.hero-text{padding:0 0 calc(var(--bar-h) + 4svh) clamp(0px,3vw,44px)}
-.poster{margin:0;width:fit-content;font-family:var(--display);font-weight:400;font-size:clamp(52px,6.6vw,104px);line-height:.98;letter-spacing:-.02em;
-  text-shadow:0 2px 34px rgba(3,9,12,.55)}
-.poster .w{display:block;white-space:nowrap}
+.top,main,.wrap{position:relative;z-index:1}
+/* ── the name, in the water ─────────────────────────────── */
+.card{min-height:100svh;padding:0 var(--gutter) 4svh;display:grid;place-content:center;justify-items:center;row-gap:30px;text-align:center}
+.name{margin:0;padding-left:.46em;font-size:clamp(19px,2.05vw,29px);line-height:1.2;letter-spacing:.46em;white-space:nowrap}
+.tag{padding:0 0 7px .36em;font-size:11.5px;line-height:1;letter-spacing:.36em;text-transform:uppercase;color:var(--fg-2)}
+.tag:is(:hover,:focus-visible){color:var(--fg)}
 /* ── inner pages: research, 404 ─────────────────────────── */
-.wrap{max-width:1080px;margin:0 auto;padding:clamp(56px,8vw,112px) var(--gutter) clamp(72px,10vw,144px)}
-.page-title{margin:0;font-family:var(--display);font-weight:400;font-size:clamp(60px,9vw,128px);line-height:.94;letter-spacing:-.02em;
-  text-shadow:0 2px 34px rgba(3,9,12,.55)}
+.top{max-width:var(--maxw);margin:0 auto;padding:34px var(--gutter) 0}
+.back{display:inline-block;padding-bottom:7px;font-size:11.5px;line-height:1;letter-spacing:.36em}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:clamp(64px,10vw,128px) var(--gutter) clamp(88px,12vw,160px)}
+.page-title{margin:0;font-size:clamp(19px,2.05vw,29px);line-height:1.2;letter-spacing:.46em}
 /* the research index: where a paper appeared on the left, what it is called on the right */
-.grp{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,11fr);column-gap:clamp(24px,5vw,72px);
-  padding:26px 0 30px;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent)}
-.page-title + .grp{margin-top:clamp(40px,6vw,88px)}
-.grp h2{margin:8px 0 0;font-family:var(--mono);font-weight:400;font-size:12px;line-height:1.6;letter-spacing:.07em;text-transform:uppercase;color:var(--fg-2)}
+.grp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,11fr);column-gap:clamp(24px,5vw,72px);
+  padding:30px 0 34px;border-top:1px solid color-mix(in srgb,var(--fg) 13%,transparent)}
+.page-title + .grp{margin-top:clamp(48px,7vw,96px)}
+.grp h2{margin:6px 0 0;font-size:10.5px;line-height:1.9;letter-spacing:.26em;color:var(--fg-2)}
 .grp h2 span{display:block;color:var(--muted)}
 .grp ul{list-style:none;margin:0;padding:0}
-.grp li{font-family:var(--display);font-size:clamp(23px,2.3vw,30px);line-height:1.16;text-wrap:balance;text-shadow:0 1px 18px rgba(3,9,12,.6)}
-.grp li + li{margin-top:.5em}
-.grp a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size 320ms var(--ease-out)}
-.grp a:is(:hover,:focus-visible){background-size:100% 1px}
+.grp li{font-size:clamp(17px,1.45vw,20px);line-height:1.38;letter-spacing:.012em;text-wrap:balance;text-shadow:0 0 16px rgba(3,9,12,.8),0 1px 2px rgba(3,9,12,.6)}
+.grp li + li{margin-top:.62em}
 /* ── the opening, and the grain ─────────────────────────── */
-/* the opening is a title card. the page holds on the water until the faces are in
+/* the opening is a title card. the page holds on the water until the face is in
    (the inline script in <head> sets .go, 400 ms at the latest), then the name
-   dissolves in out of soft focus. dissolves only: nothing slides.
-   the hidden state is gated on .js-reveal, so nothing is hidden without js. */
-@keyframes title-in{from{opacity:0;filter:blur(7px)}}
+   comes up out of soft focus as its letters settle. the hidden state is gated on
+   .js-reveal, so nothing is hidden without js. */
+@keyframes title-in{from{opacity:0;filter:blur(6px);letter-spacing:.62em}}
 @keyframes fade-in{from{opacity:0}}
 @media (prefers-reduced-motion:no-preference){
-  html.js-reveal.home:not(.go) .poster,html.js-reveal.inner:not(.go) :is(.page-title,.grp){opacity:0}
-  /* first visit in a session: the full title sequence */
-  html.go.home:not(.seen) .poster .w{animation:title-in 900ms var(--ease-film) 60ms backwards}
-  html.go.home:not(.seen) .poster .w:nth-child(2){animation-delay:420ms}
-  html.go.home:not(.seen) .poster .w:nth-child(3){animation-delay:580ms}
-  /* coming back to the homepage later in the same session: one short dissolve */
-  html.go.home.seen .poster{animation:fade-in 520ms var(--ease-film) backwards}
-  /* inner pages: the same card, shorter */
-  html.go.inner .page-title{animation:title-in 800ms var(--ease-film) 100ms backwards}
-  html.go.inner .grp{animation:fade-in 800ms var(--ease-film) 420ms backwards}
+  html.js-reveal.home:not(.go) :is(.name,.tag),html.js-reveal.inner:not(.go) :is(.page-title,.grp){opacity:0}
+  /* first visit in a session: the full title; later, one short dissolve */
+  html.go.home:not(.seen) .name{animation:title-in 1500ms var(--ease-out) 500ms backwards}
+  html.go.home:not(.seen) .tag{animation:fade-in 900ms var(--ease-film) 1700ms backwards}
+  html.go.home.seen :is(.name,.tag){animation:fade-in 600ms var(--ease-film) backwards}
+  html.go.inner .page-title{animation:fade-in 700ms var(--ease-film) 80ms backwards}
+  html.go.inner .grp{animation:fade-in 800ms var(--ease-film) 260ms backwards}
 }
 /* grain: one fixed sheet of fine noise over everything, quiet enough to miss.
    it keeps the soft light of the water from banding. */
@@ -126,42 +86,30 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.7 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/240px 240px}
 /* ── small screens ──────────────────────────────────────── */
 @media (max-width:760px){
-  :root{--bar-h:60px}
-  .bar{padding:6px var(--gutter)}
-  .bar-in{height:48px;gap:14px}
-  .scrolled .bar-in{padding:0 16px}
-  /* on a phone the name sits low in the water */
-  .hero-in{align-items:flex-end}
-  .hero-text{padding:0 0 16svh}
-  .poster{font-size:clamp(38px,12.2vw,52px)}
-  .grp{grid-template-columns:1fr;row-gap:14px;padding:22px 0 26px}
+  .name{letter-spacing:.38em;padding-left:.38em}
+  .top{padding-top:26px}
+  .grp{grid-template-columns:1fr;row-gap:14px;padding:24px 0 28px}
   .grp h2{margin:0}
   .grp h2 span{display:inline}
   .grp h2 span::before{content:"\00b7\00a0"}
 }
-/* ── motion and transparency preferences ────────────────── */
+/* ── motion preferences ─────────────────────────────────── */
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .bar-in,.tank{transition:none}
+  .tank{transition:none}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
-}
-@media (prefers-reduced-transparency:reduce){
-  .scrolled .bar-in{background:var(--base);backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 @media (forced-colors:active){
   body::after{display:none}
 }
 /* ── print: ink on paper ────────────────────────────────── */
 @media print{
-  :root{--base:#fff;--surface:#fff;--fg:#000;--fg-2:#1a1a1a;--muted:#555;--line-strong:#999;--on-fg:#fff}
+  :root{--fg:#000;--fg-2:#222;--muted:#555}
   html{color-scheme:light;background:#fff}
   body{background:#fff;font-size:11pt}
-  .bar,.skip,.tank,body::after{display:none!important}
+  .skip,.tank,body::after{display:none!important}
+  .name,.tag,.back,.page-title,.grp h2,.grp li{text-shadow:none}
+  .card{min-height:0;display:block;text-align:left}
   .wrap{max-width:none;padding:0}
-  .hero-in{min-height:0;display:block}
-  .hero-text{padding:0}
-  .poster{font-size:44pt;text-shadow:none}
-  .page-title{font-size:36pt;text-shadow:none}
   .grp{padding:10pt 0;border-top-color:#ccc}
-  .grp li{font-size:13pt;text-shadow:none}
+  .grp li{font-size:12pt}
 }

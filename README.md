@@ -1,10 +1,10 @@
 # hjyi2027.github.io
 
-personal site of hyunjun yi. hand-written html, one stylesheet, one script. no build step, no dependencies, no analytics, no cookies.
+personal site of hyunjun yi. hand-written html, one stylesheet, one script. no build step, no dependencies, no images, no analytics, no cookies.
 
 ## pages
 
-every page is seen from inside a dark fish tank: a lamp over the water, its shafts of light, motes, a thread of bubbles, and fish crossing at every depth.
+every page is seen from inside a dark fish tank: a lamp over the water, its shafts of light, the net of light the ripples throw on the sand, motes, a thread of bubbles, and fish crossing at every depth.
 
 - `index.html`: home. the name and one link
 - `research.html`: an index of every listed paper: where it appeared on the left, its short title on the right, linked where there is a public copy
@@ -12,8 +12,8 @@ every page is seen from inside a dark fish tank: a lamp over the water, its shaf
 
 ## files
 
-- `style.css`: tokens, base, the bar, the tank, homepage, inner pages, the opening, small screens, preferences, print. one dark theme (print stays black on white): instrument serif headlines, geist text, geist mono labels, a little film grain. copy is in sentence case, paper titles too
-- `site.js`: the bar, and the tank (plain canvas, no library, no images). the fish are drawn, not pictured: a spine that bends in a swimming wave, wrapped in a profile and seen through one perspective lens with fog. sardines school behind a leader, trevally, batfish, barracuda, a shark and a manta keep to their own depths, and now and then something passes against the lens out of focus. it stops while the tab is hidden, draws one still frame under reduced motion, and without javascript the page keeps the water's colours
+- `style.css`: tokens, base, the tank, the name, inner pages, the opening, small screens, preferences, print. one dark theme (print stays black on white) and one typeface, tenor sans: names and labels in small capitals set wide, paper titles in sentence case
+- `site.js`: the tank. webgl 2, no library. it is a small lit world: a fish is a solid body built from its outline (heights and widths from nose to tail, fins on top), bent by a wave that runs from head to tail as it swims, with a dark back, a pale belly and a flank that mirrors the water round it; the water takes colour away with distance. sardines school behind a leader, trevally, batfish, barracuda, a shark and a manta keep to their own depths, and now and then something passes against the lens out of focus. it stops while the tab is hidden, draws a coarser sheet on a machine that cannot keep up, draws one still frame under reduced motion, and without webgl 2 or javascript the page keeps the water's colours
 - `og.png`: 1200x630 link-preview image
 - `sitemap.xml`, `robots.txt`, `.nojekyll`
 
