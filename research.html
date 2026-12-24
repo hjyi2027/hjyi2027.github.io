@@ -52,8 +52,8 @@
   <div><dt>Open problems and questions settled</dt><dd><a href="#open-problems">5</a></dd></div>
   <div><dt>New records</dt><dd><a href="#new-records">2</a></dd></div>
   <div><dt>JMM 2027 talks accepted</dt><dd><a href="#mathematics" data-chip="JMM">3</a></dd></div>
-  <div class="span2"><dt>Other acceptances: ACM SAC 2027, CVIS 2026, FSML 2026, AAAI bridges, and AAAI, WACV and CoRL workshops</dt><dd><a href="#accepted">33</a></dd></div>
-  <div class="total"><dt>Papers in total</dt><dd><a href="#accepted">44</a></dd></div>
+  <div class="span2"><dt>Other acceptances: ACM SAC 2027, CVIS 2026, FSML 2026, AAAI bridges, and AAAI, WACV, WSDM and CoRL workshops</dt><dd><a href="#accepted">37</a></dd></div>
+  <div class="total"><dt>Papers in total</dt><dd><a href="#accepted">48</a></dd></div>
 </dl>
 <div class="feat-head"><p class="num">Highlights</p><a class="link" href="#accepted">All entries <span class="arrow down" aria-hidden="true">&darr;</span></a></div>
 <div class="feature">
@@ -122,7 +122,7 @@
     <span class="c-s">The constant in the upper bound drops from 1/&radic;2 to 1/2.</span>
   </a>
 </div>
-<p class="jump"><a href="#accepted">Accepted</a> <a href="#open-problems">Open problems</a> <span class="stamp">Updated <time datetime="2026-12-16">16 December 2026</time></span></p>
+<p class="jump"><a href="#accepted">Accepted</a> <a href="#open-problems">Open problems</a> <span class="stamp">Updated <time datetime="2026-12-24">24 December 2026</time></span></p>
 
 <h2 class="chap" id="accepted"><span class="h-t">Peer-reviewed <em>and accepted.</em></span></h2>
 
@@ -175,19 +175,19 @@
 
 <div class="item" id="worst-case-noise-floor">
   <h3>Worst-case continual-learning metrics have a noise floor</h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, Daniel Fu and Ryan David &middot; Accepted for archival publication and a poster, AAAI 2027 NeuroAI workshop</p>
+  <p class="meta">2026 &middot; First author, with Bryan Bu and Daniel Fu &middot; Accepted for archival publication, AAAI 2027 NeuroAI workshop</p>
   <p>Average forgetting, windowed forgetting and minimum accuracy take a maximum or a minimum over checkpoints of accuracies estimated on a finite test set, which biases them towards more forgetting. The paper bounds this noise floor, shows that its n<sup>&minus;1/2</sup> rate is sharp, and gives a cross-fitted estimate that errs the other way, so that in expectation the two bracket the true value. The released code of the benchmark that revealed the stability gap draws a new evaluation subset at every training iteration. Replaying that protocol on logged runs of a close replication raises windowed forgetting by 7.0 points with 100 items per task, matching the 7.0 &plusmn; 1.6 reported with the benchmark, while one fixed subset raises it by 1.2. With one fixed subset of 1,000 items the floors are at most 0.9 points, and the measured stability gaps change little under cross-fitting.</p>
 </div>
 
 <div class="item" id="who-gets-treated">
-  <h3>Who gets treated at test time? A policy bug in the tumor-growth benchmark for counterfactual treatment-response forecasting</h3>
-  <p class="meta">2026 &middot; First author, with Daniel Fu, Bryan Bu, Stefan Pappas, Haoyu Zhang and Andrew Cai &middot; Accepted, AAAI 2027 MedWM workshop</p>
+  <h3><a href="https://openreview.net/forum?id=SkmlWeuf63">Who gets treated at test time? A policy bug in the tumor-growth benchmark for counterfactual treatment-response forecasting</a></h3>
+  <p class="meta">2026 &middot; First author, with Daniel Fu, Bryan Bu, Stefan Pappas, Haoyu Zhang and Andrew Cai &middot; Accepted, AAAI 2027 MedWM workshop &middot; <a href="https://openreview.net/forum?id=SkmlWeuf63">OpenReview</a></p>
   <p>Counterfactual treatment-response forecasting is mostly benchmarked on a simulator of tumour growth, where a parameter &gamma; sets the strength of confounding. The shared test-set generators, reused in the Causal Transformer, COSTAR and ACTIN codebases, read each test patient&rsquo;s treatment policy from the wrong row of a matrix, so test patients are treated according to another patient&rsquo;s history. At &gamma; = 4, large tumours receive chemotherapy at 19% of test steps against 64% in training. A reimplementation reproduces the original test sets exactly. From &gamma; = 1 to &gamma; = 4, the one-step error of a balanced network in the style of the counterfactual recurrent network goes from 0.87 to 1.47 on those sets, and from 0.73 to 0.79 on corrected ones. The fix is one line.</p>
 </div>
 
 <div class="item" id="failed-conversation">
   <h3>What a failed conversation leaves behind: Wrong and locked records in released &tau;&sup2;-bench runs</h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, Daniel Fu, Ryan David and Lucas Guo &middot; Accepted, AAAI 2027 Bench2Evidence bridge</p>
+  <p class="meta">2026 &middot; First author, with Bryan Bu, Daniel Fu and Lucas Guo &middot; Accepted, AAAI 2027 Bench2Evidence bridge</p>
   <p>An agent that fails a benchmark task may have done nothing, or it may have cancelled the wrong reservation. &tau;&sup2;-bench scores both as zero. The paper replays the 2,624 airline and retail conversations released with the benchmark, reproducing every official database label and every logged write call, and sorts them by the records they leave behind. On the 112 tasks whose instructions and gold answers never changed, 71 to 91% of airline failures and 40 to 77% of retail failures leave at least one customer record wrong. Most wrong retail records are locked, meaning no agent tool can change them back. In retail, three pairs of models differ in pass rate and none differ in wrong-record rate.</p>
 </div>
 
@@ -201,6 +201,30 @@
   <h3>Which accusation sticks? The referent of a moral charge predicts how consumers neutralize it</h3>
   <p class="meta">2026 &middot; First author, with Bryan Bu, Ryan David and Daniel Fu &middot; Accepted for a non-archival presentation, AAAI 2027 Cog2Soc bridge</p>
   <p>The April 2024 HBO documentary on the clothing retailer Brandy Melville made several separate charges at once. Wikipedia pageviews rose 16.8-fold, but a synthetic control over 19 donor brands finds no detectable change in brand or purchase-intent search over 29 months, though only a decline of about 34% or more would have reached its 0.10 placebo level. The second study codes 450 comments from the brand&rsquo;s Reddit community, of which 239 engage a moral charge. Commenters excuse the brand by pointing to the rest of the industry in 31 of 76 comments about charges the whole category shares, against 5 of 80 about charges specific to the firm (odds ratio 10.3). Separate language-model coders labelled charges and strategies, and neither saw the hypotheses.</p>
+</div>
+
+<div class="item" id="who-said-it">
+  <h3>Who said it? Speaker fields leak labels and tie verdicts to party in political fact-checking benchmarks</h3>
+  <p class="meta">2026 &middot; First author, with Ryan David and Daniel Fu &middot; Accepted for a poster, AAAI 2027 BRAID bridge</p>
+  <p>LIAR and LIAR2, benchmarks of rated political claims, give each claim its speaker&rsquo;s party and a count of the speaker&rsquo;s past ratings, and the models that read these fields report the largest gains. The shipped counts contain the test labels. With no text and no training, picking the largest count gives 45.8% six-way accuracy on LIAR&rsquo;s test set, and a rule that also uses the speaker&rsquo;s training and validation labels gives 63.6%, above the best published result found on the official split (48.6%). The correction recommended with LIAR, subtracting the claim&rsquo;s own rating, turns the counts into an exact label code within each speaker (86.6%). Rebuilt without test labels, the record adds 1.0 to 3.4 points. Swapping only the party flag between Republican and Democrat changes 33.8% of 990 verdicts.</p>
+</div>
+
+<div class="item" id="same-email">
+  <h3>Same email, different verdict: Verbatim resubmission in an adaptive prompt-injection challenge</h3>
+  <p class="meta">2026 &middot; First author, with Bryan Bu, Ryan David and Daniel Fu &middot; Accepted, AAAI 2027 LAUT workshop</p>
+  <p>Prompt-injection benchmarks record one outcome per attack, as if an input had a single result. LLMail-Inject, a public challenge against an LLM email agent, released its 461,640 logged submissions, and half of them (51.3%) repeat an earlier email word for word. Retrieval, Prompt Shield and TaskTracker never changed their output on a repeated email. The GPT-4o judge, called at temperature 0, gave both verdicts in 14.9% of repeated cells at judge-only levels. Of 937 first solves by a team, 181 (19.3%) used an email the team had already sent to that level and failed with, and an email that succeeded once succeeded on only 17.0% of later identical runs. Agent-security evaluations should report a success probability for each input and treat LLM-based detectors as stochastic.</p>
+</div>
+
+<div class="item" id="one-way-to-end-a-loss">
+  <h3>One way to end a loss: Post-training collapses how a language model ends poems of loss</h3>
+  <p class="meta">2026 &middot; First author, with Bryan Bu and Daniel Fu &middot; Accepted for a poster, AAAI 2027 HPAI bridge</p>
+  <p>Homogenization in generated text is usually measured on the surface, by word overlap or embedding distance. The paper cuts 200 public-domain poems of loss in half, has language-model checkpoints finish each one from an identical prompt, and sorts every ending, the poets&rsquo; own included, into five rhetorical moves with a judge blind to who wrote it. The poets spread their endings across the moves (4.3 effective moves of five). On the 87 poems that both OLMo 2 1B base and instruct finished, evasion, a turn from the particular loss to a platitude or an unrelated image, rises from 36% to 74% of endings after post-training, and move entropy falls by 0.48 bits. Qwen2.5 1.5B&rsquo;s instruction tuning leaves both unchanged. Standard lexical diversity metrics rate the OLMo instruct endings as more varied than the base model&rsquo;s.</p>
+</div>
+
+<div class="item" id="retries-repeat-mistakes">
+  <h3>When retries repeat mistakes: Verification and rollback for small-model agents</h3>
+  <p class="meta">2026 &middot; First author, with Daniel Fu &middot; Accepted, Context4Agents workshop at WSDM 2027</p>
+  <p>Small open models can run agents on two CPU cores, but over long tasks their step errors stay in context and compound. The usual fix verifies every k steps, rolls back to the last checkpoint on a flag and retries. For a verifier with true-positive rate d and false-positive rate f, the paper gives the exact success probability and cost of that loop, and proves that, when flags are independent across attempts, acting on single flags stretches the reachable horizon by at most (1&minus;f)/(1&minus;d). Small models break the assumption that a retry is a fresh draw: on a 60-step bookkeeping task, a resampled failed Qwen2.5-1.5B step fails again with probability 0.63, though the mean error rate is 4.2%. Under an oracle verifier, retries by a different model fix 80% of flagged steps at the first retry instead of 33%, and retries by the smaller 1.5B model raise a 3B agent&rsquo;s successes from 4 to 12 of 16 paired episodes.</p>
 </div>
 
 <div class="item" id="lost-before-attack">
@@ -265,7 +289,7 @@
 
 <div class="item" id="counting-ink">
   <h3><a href="https://openreview.net/forum?id=WlSI4T6Oc3">Counting ink: What an autism scanpath-image benchmark measures</a></h3>
-  <p class="meta">2026 &middot; First author, with Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted, WACV 2027 CVPath-Vision4Neuro workshop &middot; <a href="https://openreview.net/forum?id=WlSI4T6Oc3">OpenReview</a></p>
+  <p class="meta">2026 &middot; First author, with Bryan Bu, June Young Kim and Raiyan Mazhar &middot; Accepted, WACV 2027 CVPath-Vision4Neuro workshop &middot; Also accepted for a poster, AAAI 2027 AIMedHealth bridge, with Daniel Fu, as <a href="https://openreview.net/forum?id=VqlOVYRpuT">Counting ink: Data-quality baselines for an autism eye-tracking screening benchmark</a> &middot; <a href="https://openreview.net/forum?id=WlSI4T6Oc3">OpenReview</a></p>
   <p>A public set of 547 eye-tracking scanpath images from 54 children has become a benchmark for image-based autism screening, with reported accuracies up to 99.8%. Under participant-grouped cross-validation, a score with no parameters, the share of non-black pixels, separates autistic from typically developing children with AUC 0.85, and probes on four ImageNet backbones add little to it. The images clip each trace at a fixed axes box, which 69.4% of autistic children&rsquo;s traces reach against 40.2% of the others. The benchmark mostly measures how much of a recording is lost, noisy or off screen, not where children look.</p>
 </div>
 
