@@ -77,31 +77,6 @@ a{color:inherit}
 .bar-links a::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:currentColor;
   transform:scaleX(0);transform-origin:left;transition:transform 320ms var(--ease-out)}
 .bar-links a:hover::after,.bar-links a[aria-current]::after{transform:scaleX(1)}
-/* research is the primary button; its text link shows only where the button is hidden */
-.bar-links .dup{display:none}
-/* search reads as a field */
-.bar-links button{gap:8px;height:36px;padding:0 7px 0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
-.bar-links button:hover{border-color:var(--line-strong)}
-.bar-links button svg{width:15px;height:15px}
-.bar-links kbd{margin-left:4px;padding:3px 7px;border-radius:999px;background:var(--surface-2);
-  font-family:var(--mono);font-size:11px;line-height:1.3;color:var(--muted)}
-/* phones: the links fold into a full-screen menu (added by the script) */
-.menu-btn{display:none}
-.menu{position:fixed;inset:0;z-index:19;display:flex;flex-direction:column;justify-content:space-between;gap:32px;
-  padding:calc(var(--bar-h) + 20px) var(--gutter) 32px;background:var(--base);overflow-y:auto;animation:menu-in 240ms var(--ease) both}
-@keyframes menu-in{from{opacity:0}}
-.menu ul{list-style:none;margin:0;padding:0}
-.menu-big{border-top:1px solid var(--line)}
-.menu-big li{animation:menu-rise 600ms var(--ease-out) both;animation-delay:calc(var(--k)*70ms + 60ms)}
-@keyframes menu-rise{from{opacity:0;transform:translateY(18px)}}
-.menu-big a{display:flex;align-items:baseline;gap:14px;padding:18px 0 20px;border-bottom:1px solid var(--line);
-  font-family:var(--display);font-size:48px;line-height:1;letter-spacing:-.015em;text-decoration:none;color:var(--fg)}
-.menu-big a[aria-current]{color:color-mix(in srgb,var(--fg) 52%,transparent)}
-.menu-big span{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
-.menu-small{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px!important;font-size:16px}
-.menu-small a{color:var(--muted);text-decoration:none}
-.menu .pill{width:100%;justify-content:space-between}
-html.menu-open{overflow:hidden}
 /* the one button shape: a dark pill with its arrow in a disc */
 .pill{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:8px 8px 8px 22px;border-radius:999px;
   background:var(--fg);color:var(--on-fg);font-size:15px;font-weight:500;line-height:1;letter-spacing:-.005em;
@@ -110,8 +85,6 @@ html.menu-open{overflow:hidden}
 .pill-dot{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:999px;font-size:14px;
   background:color-mix(in srgb,var(--on-fg) 12%,transparent);transition:transform 320ms var(--ease-out)}
 .pill:hover .pill-dot{transform:translateX(2px)}
-.pill.sm{min-height:40px;padding:6px 6px 6px 18px;font-size:14px}
-.pill.sm .pill-dot{width:26px;height:26px;font-size:13px}
 /* a text link whose underline draws itself on hover */
 .link,.lede a,.row .what p a,.item .meta a,.item h3 a,.row .what strong a,table.problems td:first-child a{
   text-decoration:none;
@@ -122,26 +95,15 @@ html.menu-open{overflow:hidden}
 .link{display:inline-flex;align-items:baseline;gap:.4em;padding-bottom:2px;font-size:15px}
 .arrow{display:inline-block;transition:transform 320ms var(--ease-out)}
 a:hover .arrow{transform:translateX(4px)}
-/* the footer: the end card. the page fades to full black, with the name set as large as the screen allows
-   (#090a0c is the page's own black, which .foot redefines) */
+/* the footer: one quiet line under a hairline */
 .foot{--base:#050506;
   margin-top:clamp(72px,10vw,144px);overflow:hidden;background:linear-gradient(#090a0c,var(--base) 180px);color:var(--fg)}
-.foot-in{max-width:var(--maxw);margin:0 auto;padding:clamp(48px,7vw,96px) var(--gutter) 0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:start}
-.foot-id p{max-width:34ch;margin:18px 0 26px;font-size:15px;line-height:1.6;color:var(--fg-2)}
-.foot-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.foot-h{margin:0 0 14px;font-family:var(--mono);font-size:11px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.foot-cols a{display:block;width:fit-content;padding:5px 0;font-size:15px;color:var(--fg-2);text-decoration:none;transition:color 160ms var(--ease)}
-.foot-cols a:hover{color:var(--fg)}
-.foot-big{margin:clamp(40px,6vw,88px) 0 0;padding:0 var(--gutter);text-align:center;white-space:nowrap;
-  font-family:var(--display);font-size:clamp(64px,19.5vw,340px);line-height:.9;letter-spacing:-.03em;
-  background:linear-gradient(rgba(236,230,217,.3),rgba(236,230,217,.03) 88%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  -webkit-user-select:none;user-select:none}
 .foot-base{max-width:var(--maxw);margin:0 auto;padding:22px var(--gutter) 30px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;
   border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
 .foot-base p{margin:0}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 24px}
 .foot-base a{color:var(--fg-2);text-decoration:none;transition:color 160ms var(--ease)}
 .foot-base a:hover{color:var(--fg)}
-.clock{font-variant-numeric:tabular-nums}
 /* ── shared pieces ──────────────────────────────────────── */
 .kicker,.num,.eyebrow{display:block;margin:0 0 20px;font-family:var(--mono);font-weight:400;font-size:11px;line-height:1.5;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 /* counts: a ruled strip, a serif numeral over its label */
@@ -152,15 +114,13 @@ a:hover .arrow{transform:translateX(4px)}
 .facts dd{margin:0;font-family:var(--display);font-size:clamp(34px,4.6vw,64px);line-height:1;letter-spacing:-.02em;color:var(--fg)}
 .facts dd a{text-decoration:none;transition:color 160ms var(--ease)}
 .facts dd a:hover{color:var(--accent)}
-/* small light pills: section jumps, filter chips, instrument controls */
+/* the line that dates the page */
 .jump{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px}
-.jump a,.f-chips button,.f-view button,.links a,.links button{
+.links a,.links button{
   display:inline-flex;align-items:center;min-height:36px;padding:0 16px;border:1px solid var(--line);border-radius:999px;
   background:var(--surface);color:var(--fg);font:inherit;font-size:14px;font-weight:500;line-height:1;letter-spacing:-.005em;
   text-decoration:none;white-space:nowrap;cursor:pointer;
   transition:background-color 160ms var(--ease),color 160ms var(--ease),border-color 160ms var(--ease)}
-:is(.jump a,.f-chips button,.f-view button,.panel button,.links a,.links button):hover{border-color:var(--line-strong)}
-:is(.f-chips,.f-view,.panel) button[aria-pressed="true"]{background:var(--fg);color:var(--on-fg);border-color:var(--fg)}
 .stamp{margin-left:auto;font-family:var(--mono);font-size:12px;color:var(--muted)}
 /* ═══ homepage ════════════════════════════════════════════ */
 .hero{position:relative}
@@ -309,7 +269,6 @@ main.filtering h3.sub{margin-top:48px}
    authorship under it, links as buttons, and a figure where the paper has one */
 .item.rich{padding-top:30px}
 .item.rich::before{top:33px}
-.item.rich .pl{top:56px}
 .item.rich h3{margin-bottom:10px}
 .item .m-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;max-width:none;margin:0 0 14px;font-family:var(--mono);font-size:12px;line-height:1.7;color:var(--muted)}
 .item .m-top .badge{margin:0}
@@ -328,14 +287,6 @@ main.filtering h3.sub{margin-top:48px}
 .item.has-fig{padding-right:250px;min-height:192px}
 .item:hover::after{opacity:.5}
 .item:target::after{opacity:1}
-/* a copyable link to each entry, under its number */
-.pl{position:absolute;left:0;top:66px;z-index:1;font-family:var(--mono);font-size:11px;
-  color:var(--muted);text-decoration:none;opacity:0;transition:opacity 180ms var(--ease),color 180ms var(--ease)}
-.item:hover .pl,.item:target .pl,.pl:focus-visible,.pl.done{opacity:1}
-.pl:hover,.pl.done{color:var(--accent)}
-@media (hover:none){
-  .pl{opacity:1}
-}
 /* result badges and the open-problems table */
 .badge{display:inline-block;margin-right:6px;padding:2px 10px;border:1px solid var(--line-strong);border-radius:999px;color:var(--fg-2);
   font-family:var(--mono);font-size:11px;line-height:1.6;vertical-align:1px;white-space:nowrap}
@@ -463,8 +414,6 @@ main.filtering .feature{display:none}
 .nf{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(32px,6vw,80px);align-items:center;margin-top:8px}
 .nf .fig{aspect-ratio:4/3}
 .nf-path{margin:0 0 4px;font-family:var(--mono);font-size:12px;line-height:1.6;color:var(--muted);overflow-wrap:anywhere}
-.nf-hint{font-size:14px;color:var(--muted)}
-.nf-hint kbd{padding:2px 7px;border:1px solid var(--line-strong);border-radius:6px;font-family:var(--mono);font-size:12px;color:var(--fg)}
 .fig .gone{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:3 3}
 .fig .lbl{font-family:var(--mono);font-size:11px;fill:var(--accent)}
 /* research counts: a hairline grid that works for any number of cells */
@@ -472,48 +421,22 @@ main.filtering .feature{display:none}
 .facts.six div{position:relative;flex-direction:column;justify-content:space-between;gap:28px;min-height:176px;padding:22px 24px 20px;
   border:0;border-radius:24px;background:var(--surface-2);transition:background-color 200ms var(--ease),transform 400ms var(--ease-out)}
 .facts.six div:first-child{padding-left:24px}
-.facts.six dt{max-width:26ch;padding-right:40px;font-size:15px;color:var(--fg-2)}
+.facts.six dt{max-width:26ch;font-size:15px;color:var(--fg-2)}
 .facts.six dd{font-size:clamp(60px,7.4vw,104px);line-height:.86}
 .facts.six dd a{color:inherit}
 .facts.six dd a::after{content:"";position:absolute;inset:0;border-radius:24px}
 /* the whole card is the link */
-.facts.six div:has(a)::after{content:"\2193";position:absolute;right:20px;top:18px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;
-  border:1px solid var(--line-strong);font-size:14px;color:var(--fg-2);transition:background-color 200ms var(--ease),color 200ms var(--ease),border-color 200ms var(--ease),transform 400ms var(--ease-out)}
 .facts.six div:has(a):hover{background:color-mix(in srgb,var(--surface-2) 90%,var(--fg))}
-.facts.six div:has(a):hover::after{background:var(--fg);border-color:var(--fg);color:var(--on-fg);transform:translateY(3px)}
 .facts.six dd a:hover{color:inherit}
 .facts.six .span2{grid-column:auto}
 .facts.six .total{grid-column:auto;background:color-mix(in srgb,var(--accent) 9%,var(--surface-2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 36%,transparent)}
 .facts.six .total dd{color:var(--accent)}
 .facts.six .total:has(a):hover{background:color-mix(in srgb,var(--accent) 15%,var(--surface-2))}
-.facts.six .total:has(a)::after{border-color:color-mix(in srgb,var(--accent) 50%,transparent);color:var(--accent)}
-.facts.six .total:has(a):hover::after{background:var(--accent);border-color:var(--accent);color:var(--on-fg)}
 @supports not (color:color-mix(in srgb,red,red)){
   .facts.six .total{background:var(--surface-2)}
   .facts.six div:has(a):hover,.facts.six .total:has(a):hover{background:var(--surface-2)}
 }
-/* the lede beside a map of the page: one square a paper, grouped by status */
-.r-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
 .r-intro .lede{margin:0}
-.r-map{padding:4px 0 0 clamp(20px,3vw,40px);border-left:1px solid var(--line)}
-.map-h{display:flex;justify-content:space-between;gap:12px;margin:0 0 18px;font-family:var(--mono);font-size:12px;line-height:1.5;color:var(--fg-2)}
-.map-h span{color:var(--muted)}
-.map-gs{display:flex;flex-wrap:wrap;gap:16px 26px}
-.map-g{min-width:0}
-.map-l{display:block;margin:0 0 8px;font-family:var(--mono);font-size:11px;line-height:1.4;color:var(--muted)}
-.map-l b{font-weight:400;color:var(--fg);margin-left:4px}
-.map-c{display:flex;flex-wrap:wrap;gap:5px;max-width:346px}
-.map-c a{display:block;width:22px;height:22px;border-radius:6px;background:var(--fg-2);border:1.5px solid var(--fg-2);
-  transition:transform 260ms var(--ease-out),box-shadow 200ms var(--ease)}
-.map-c a:is(:hover,:focus-visible,.on){transform:scale(1.28);box-shadow:0 0 0 3px var(--base),0 0 0 4.5px currentColor;outline:0}
-.map-g.review .map-c a,.map-g.revision .map-c a{background:none}
-.map-g.revision .map-c a{border-style:dashed}
-.map-g.solved .map-c a{background:var(--accent);border-color:var(--accent);color:var(--accent)}
-.map-g.records .map-c a{background:color-mix(in srgb,var(--accent) 24%,var(--base));border-color:var(--accent);color:var(--accent)}
-.map-g.discoveries .map-c a{background:var(--warm);border-color:var(--warm);color:var(--warm)}
-.map-cap{min-height:3.2em;margin:20px 0 0;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5;color:var(--muted)}
-.map-cap b{display:block;font-family:var(--display);font-weight:400;font-size:21px;line-height:1.2;letter-spacing:-.008em;color:var(--fg);
-  overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* cv rows */
 .row{display:grid;grid-template-columns:148px 1fr;gap:28px;margin:0;padding:26px 0;border-bottom:1px solid var(--line)}
 .row .when{padding-top:9px;font-family:var(--mono);font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;transition:color 200ms var(--ease)}
@@ -567,119 +490,26 @@ ul.plain{margin:0;padding-left:0;list-style:none;counter-reset:item}
 ul.plain li{position:relative;margin:0;padding:16px 0 16px 72px;border-bottom:1px solid var(--line);font-size:16.5px;color:var(--fg-2);counter-increment:item}
 ul.plain li::before{content:counter(item,decimal-leading-zero);position:absolute;left:0;top:21px;
   font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--muted)}
-/* ── research tools: filter, view switch, section rail ──── */
-/* the filter is a toolbar: a field, a count, a view switch, a row of chips,
-   and a hairline along its foot that shows how much of the list is left */
-.filter{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px 16px;align-items:center;
-  margin:24px 0 0;padding:12px 12px 14px;overflow:hidden;border:1px solid var(--line);border-radius:26px;
-  background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(16px) saturate(160%);-webkit-backdrop-filter:blur(16px) saturate(160%);
-  transition:box-shadow 300ms var(--ease),border-color 300ms var(--ease)}
+/* ── research filter: one field and a count ─────────────── */
+.filter{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;align-items:center;margin:24px 0 0}
 .f-field{display:flex;align-items:center;gap:10px;height:48px;padding:0 10px 0 16px;border:1px solid var(--line);border-radius:999px;background:var(--base);
   transition:border-color 160ms var(--ease),box-shadow 160ms var(--ease)}
 .f-field:focus-within{border-color:var(--fg);box-shadow:0 0 0 4px rgba(236,230,217,.09)}
-.f-field svg,.pal-in svg,.bar-links button svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round}
-.filter input,.pal input{flex:1;width:100%;min-width:0;padding:0;border:0;border-radius:0;background:transparent;
+.f-field svg{flex:none;width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round}
+.filter input{flex:1;width:100%;min-width:0;padding:0;border:0;border-radius:0;background:transparent;
   font:inherit;font-family:var(--sans);font-size:16px;letter-spacing:0;text-transform:none;color:var(--fg);-webkit-appearance:none;appearance:none}
-:is(.filter,.pal) input::placeholder{color:var(--faint);opacity:1}
-:is(.filter,.pal) input:focus{outline:0}
-:is(.filter,.pal) input::-webkit-search-cancel-button{-webkit-appearance:none}
-.f-key,.pal kbd{flex:none;padding:3px 8px;border-radius:7px;background:var(--surface-2);font-family:var(--mono);font-size:11px;line-height:1.4;color:var(--muted)}
 .f-clear{flex:none;display:grid;place-items:center;width:28px;height:28px;padding:0 0 2px;border:0;border-radius:50%;background:var(--surface-2);
   font:inherit;font-size:18px;line-height:1;color:var(--fg-2);cursor:pointer;transition:background-color 160ms var(--ease),color 160ms var(--ease)}
 .f-clear:hover{background:var(--fg);color:var(--on-fg)}
-/* while the toolbar follows, it also says which section is under it */
-.f-where{display:none;flex:none;max-width:22ch;padding:3px 10px;border-radius:999px;background:var(--surface-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:var(--mono);font-size:12px;color:var(--fg-2)}
-.filter.stuck .f-where:not(:empty){display:block}
 .f-n{margin:0 4px;font-family:var(--mono);font-size:12px;color:var(--muted);white-space:nowrap}
 .f-n b{font-family:var(--display);font-weight:400;font-size:26px;line-height:1;letter-spacing:-.01em;color:var(--fg);margin-right:6px;vertical-align:-3px}
-.f-n button{font:inherit;margin-left:12px;padding:0;background:none;border:0;border-bottom:1px solid var(--fg);color:var(--fg);cursor:pointer}
-/* full or titles: a two-way switch */
-.f-view{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:999px;background:var(--base)}
-.f-view button{min-height:34px;padding:0 15px;border:0;background:none;font-size:13px}
-.f-view button[aria-pressed="true"]{background:var(--fg);color:var(--on-fg)}
-.f-chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;padding:0 2px}
-.f-chips button{min-height:32px;padding:0 13px;font-size:13px;background:var(--base)}
-.f-chips button i{font-style:normal;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--muted);margin-left:7px;font-variant-numeric:tabular-nums}
-.f-chips button[aria-pressed="true"] i{color:var(--on-fg);opacity:.6}
-.f-chips button.none{opacity:.6}
-.f-chips button.none i{color:inherit}
-.f-meter{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line)}
-.f-meter i{display:block;height:100%;background:var(--line-strong);transform-origin:left;transform:scaleX(var(--f,1));transition:transform 500ms var(--ease-out)}
-.filter.on .f-meter i{background:var(--accent)}
 ::highlight(find){background-color:rgba(232,169,91,.28);color:inherit}
-@media (min-width:961px){
-  /* the toolbar follows the reader down the list, under the bar */
-  .filter{position:sticky;top:calc(var(--bar-h) + 2px);z-index:6}
-  .filter.stuck{border-color:var(--line-strong);box-shadow:0 1px 2px rgba(0,0,0,.4),0 18px 44px -20px rgba(0,0,0,.85)}
-  .filter.stuck .f-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
-  .filter.stuck .f-chips::-webkit-scrollbar{display:none}
-  .filter.stuck .f-chips button{flex:none}
-  html:has(.filter){scroll-padding-top:calc(var(--bar-h) + 150px)}
-}
 main.filtering .problems-wrap,main.filtering h2 + .lede{display:none}
 main.filtering h2{margin-top:56px}
-/* titles only: the index as a list; each entry opens on demand */
-.ex{display:none;margin:10px 0 0;padding:0 0 1px;background:none;border:0;border-bottom:1px solid var(--line-strong);
-  font:inherit;font-family:var(--mono);font-size:12px;color:var(--muted);cursor:pointer;transition:color 160ms var(--ease),border-color 160ms var(--ease)}
-.ex:hover{color:var(--fg);border-color:var(--fg)}
-main.compact .ex{display:inline-block}
-main.compact .item{padding-top:20px;padding-bottom:22px}
-main.compact .item::before{top:27px}
-main.compact .item h3{font-size:clamp(21px,2vw,25px);margin-bottom:8px}
-main.compact .item .meta{margin-bottom:0}
-main.compact .item:not(.open) > p:not(.meta):not(.m-top){display:none}
-main.compact .item.open > p:not(.meta):not(.m-top):not(.m-by):not(.m-act){margin-top:12px}
-main.compact .item.rich::before{top:23px}
-main.compact .item.rich .pl{top:44px}
-main.compact .item .m-top{margin-bottom:8px}
-main.compact .item .thumb{display:none}
-main.compact .item.has-fig{padding-right:0;min-height:0}
-main.compact .pl{top:48px}
-/* where you are in a long page: fixed in the left margin on wide screens */
-.rail{position:fixed;left:24px;top:50%;transform:translateY(-50%);z-index:5;display:none;width:164px;
-  font-family:var(--mono);font-size:11px;line-height:1.4}
-@media (min-width:1480px){
-  .rail{display:block}
-}
-.rail a{display:flex;align-items:center;gap:10px;padding:6px 0;color:var(--muted);text-decoration:none;transition:color 180ms var(--ease)}
-.rail a::before{content:"";flex:none;width:12px;height:1px;background:currentColor;transition:width 260ms var(--ease-out)}
-.rail a.sub{padding-left:12px}
-.rail a:hover,.rail a.on{color:var(--fg)}
-.rail a.on::before{width:28px}
-/* ── search: one box that reaches every page, section and paper ── */
-.pal{position:fixed;inset:0;z-index:60;display:grid;justify-items:center;align-items:start;padding:12vh 16px 0;
-  background:color-mix(in srgb,var(--base) 62%,transparent);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);animation:pal-in 160ms var(--ease) both}
-.pal-box{width:min(720px,100%);overflow:hidden;border:1px solid var(--line);border-radius:26px;background:var(--surface);
-  box-shadow:0 1px 2px rgba(0,0,0,.4),0 40px 100px -30px rgba(0,0,0,.9);animation:pal-up 280ms var(--ease-out) both}
-@keyframes pal-in{from{opacity:0}}
-@keyframes pal-up{from{opacity:0;transform:translateY(14px) scale(.985)}}
-.pal-in{display:flex;align-items:center;gap:14px;padding:0 18px 0 22px;border-bottom:1px solid var(--line)}
-.pal-in svg{width:20px;height:20px}
-.pal input{height:66px;font-size:19px}
-.pal ol{list-style:none;margin:0;padding:8px;max-height:min(56vh,480px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
-.pal-h{padding:14px 14px 6px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
-.pal li[role="option"]{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:14px;align-items:center;padding:9px 14px 9px 10px;border-radius:14px;cursor:pointer}
-.pal li[aria-selected="true"]{background:var(--surface-2)}
-.pal-g{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--line);border-radius:9px;background:var(--base);
-  font-family:var(--mono);font-size:13px;color:var(--muted);transition:background-color 120ms var(--ease),color 120ms var(--ease),border-color 120ms var(--ease)}
-.pal li[aria-selected="true"] .pal-g{background:var(--fg);border-color:var(--fg);color:var(--on-fg)}
-.pal-b{display:block;min-width:0}
-.pal li b{display:block;font-weight:400;font-size:16px;line-height:1.35;color:var(--fg);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pal li small{display:block;margin-top:1px;font-size:13px;line-height:1.4;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pal mark{background:none;color:inherit;font-weight:600;box-shadow:inset 0 -.5em 0 rgba(232,169,91,.3)}
-.pal li i{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
-.pal-none,.pal-foot{margin:0;padding:14px 22px;font-family:var(--mono);font-size:11px;color:var(--muted)}
-.pal-none{padding:26px 22px}
-.pal-foot{border-top:1px solid var(--line);display:flex;align-items:center;gap:20px;flex-wrap:wrap}
-.pal-foot kbd{margin-right:5px;padding:2px 7px}
-.pal-n{margin-left:auto}
-html.pal-open{overflow:hidden}
 /* ── scroll reveal ──────────────────────────────────────── */
 /* hidden state is gated on .js-reveal, set by an inline script in <head>,
    so nothing flashes and nothing is hidden without js. each block comes
    into focus as it arrives: up a little, out of a soft blur. */
-:is(.kicker,.num,.eyebrow,.lede,h2,h3.sub,.item,.row,ul.plain,.links,.latest,.cols,.rows,.facts,.play,.poster-sub,.hero-cta,.sec-head,.ticker,.feature,.hero-at,.fig-note,.nf-fig,.night,.sponsors,.about-fig,.points,.tl-day,.foot-in,.foot-big,.r-map,.cv-id,.cv-toc,.edu-fig,.hon-top).in{
-  transition:opacity 900ms var(--ease-out),transform 1000ms var(--ease-out),filter 900ms var(--ease-out);transition-delay:var(--d,0ms)}
 /* ── film: the opening, the grain, the dissolves ────────── */
 /* the opening is a title card. the page holds on black, with only the bar, until the
    faces are in (the inline script in <head> sets .go, 400 ms at the latest), then the name
@@ -715,7 +545,6 @@ html.pal-open{overflow:hidden}
 @supports (animation-timeline:view()){
   @media screen and (prefers-reduced-motion:no-preference){
     .wrap h2.chap{animation:fade-in linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
-    .foot-big{animation:fade-in linear both;animation-timeline:view();animation-range:entry 0% cover 20%}
   }
 }
 /* grain: one fixed sheet of fine noise over everything, quiet enough to miss.
@@ -747,17 +576,7 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
   .bar-in{height:48px;gap:14px}
   .scrolled .bar-in{padding:0 8px 0 14px}
   .bar-links{gap:20px}
-  .bar-links .ext,.bar .pill,.bar-links kbd{display:none}
-  .bar-links .dup{display:inline-flex}
-  .bar-links button{height:34px;padding:0 14px;font-size:14px}
-  .has-menu .bar-links a{display:none}
-  .menu-btn{display:inline-flex;align-items:center;gap:10px;height:36px;padding:0 4px;border:0;background:none;font:inherit;font-size:15px;color:var(--fg);cursor:pointer}
-  .menu-i{position:relative;display:block;width:16px;height:9px}
-  .menu-i i{position:absolute;left:0;right:0;height:1.5px;background:currentColor;transition:transform 320ms var(--ease-out)}
-  .menu-i i:first-child{top:0}
-  .menu-i i:last-child{bottom:0}
-  .menu-btn[aria-expanded="true"] .menu-i i:first-child{transform:translateY(3.75px) rotate(45deg)}
-  .menu-btn[aria-expanded="true"] .menu-i i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+  .bar-links .ext{display:none}
   .feature{grid-template-columns:1fr;gap:32px;margin:40px 0}
   .feature.mid{grid-template-columns:1fr;gap:32px}
   .feature.mid .c-t{font-size:24px;line-height:1.08}
@@ -779,12 +598,8 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
   .facts div:nth-child(n+3){border-top:1px solid var(--line)}
   .facts.six{grid-template-columns:1fr 1fr;gap:10px}
   .facts.six div,.facts.six div:nth-child(odd),.facts.six div:nth-child(n+3){min-height:148px;padding:18px 18px 16px;border:0}
-  .facts.six div:has(a)::after{right:14px;top:14px;width:28px;height:28px}
   .facts.six dd{font-size:56px}
-  .r-intro{grid-template-columns:minmax(0,1fr)}
-  .r-map{padding:0;border-left:0}
-  .map-c{max-width:none}
-  .facts.six dt{padding-right:34px;font-size:14px}
+  .facts.six dt{font-size:14px}
   .points{grid-template-columns:1fr}
   .points li{border-left:0;border-top:1px solid var(--line)}
   .points li:first-child{border-top:0}
@@ -792,18 +607,14 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
   .item{padding:48px 0 30px}
   .item::before{top:22px}
   .item::after{inset:6px -12px}
-  main.compact .item{padding-top:44px}
-  main.compact .item::before{top:20px}
-  .pl,main.compact .pl,.item.rich .pl,main.compact .item.rich .pl{left:auto;right:0;top:20px}
-  .item.rich,main.compact .item.rich{padding-top:48px}
-  .item.rich::before,main.compact .item.rich::before{top:22px}
+  .item.rich{padding-top:48px}
+  .item.rich::before{top:22px}
   .item.rich .m-date{position:absolute;left:34px;top:19px;margin:0}
   .item .thumb{display:none}
   .item.has-fig{padding-right:0;min-height:0}
   ul.plain li{padding-left:40px}
   .wrap h2.chap{gap:14px 16px;padding:20px 0 22px}
   .chap .h-t::before{margin-bottom:14px}
-  .f-where{display:none!important}
   /* the ledger becomes a stack of cards, each cell under its own label */
   table.problems,table.problems tbody,table.problems tr,table.problems td,table.problems th{display:block}
   table.problems thead{display:none}
@@ -824,24 +635,11 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
   /* five tiles do not fit a phone; they become a numbered list like the languages */
   .row{grid-template-columns:1fr;gap:4px}
   .row .when{padding-top:0}
-  .filter{grid-template-columns:minmax(0,1fr) auto;border-radius:22px}
-  .f-field{grid-column:1/-1}
-  .f-key{display:none}
   .stamp{margin-left:0;flex-basis:100%;margin-top:6px}
-  .pal{padding-top:76px}
-  .pal li small{display:none}
-  .pal-foot span:not(.pal-n){display:none}
-  .foot-in{grid-template-columns:1fr;gap:44px}
-  .foot-cols{gap:16px}
   .foot-base{flex-direction:column}
 }
 @media (max-width:380px){
   .bar-in{gap:8px}
-  .bar-links button{padding:0 10px}
-  .menu-btn{gap:6px}
-}
-@media (max-width:340px){
-  .bar-links button{gap:0;width:36px;padding:0;justify-content:center;font-size:0}
 }
 /* ── motion and transparency preferences ────────────────── */
 @media (prefers-reduced-motion:reduce){
@@ -849,17 +647,15 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
   .fig *{animation:none!important}
   .now::before{animation:none}
   .feature.in .dr{transition:none}
-  .pal,.pal-box{animation:none}
   .fig-l,.hero.up .fig-l,.hero.lit .fig-l,.hero.away .fig-l{transition:none}
   .hero.near .field{cursor:auto}
   .bar::before{display:none}
-  .bar-in,.menu,.menu-big li{transition:none;animation:none}
+  .bar-in{transition:none;animation:none}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
-  .pill-dot,.arrow,.map-c a,.facts.six div,.facts.six div::after,.act::after,.fig svg,.rows li a::after,.item::after,.rail a::before,.link,.item h3 a{transition:none}
+  .pill-dot,.arrow,.facts.six div,.facts.six div::after,.act::after,.fig svg,.rows li a::after,.item::after,.link,.item h3 a{transition:none}
 }
 @media (prefers-reduced-transparency:reduce){
-  .bar-in,.scrolled .bar-in,.pal{background:var(--base);backdrop-filter:none;-webkit-backdrop-filter:none}
-  .filter{background:var(--surface);backdrop-filter:none;-webkit-backdrop-filter:none}
+  .bar-in,.scrolled .bar-in{background:var(--base);backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 @media (forced-colors:active){
   body::after{display:none}
@@ -870,7 +666,7 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
     --faint:#a3a3ab;--on-fg:#fff;--accent:#2747d4;--accent-soft:rgba(39,71,212,.10);--warm:#b4552a}   /* paper keeps the daylight palette */
   html{color-scheme:light}
   body{font-size:11pt}
-  .bar,.menu,.skip,.foot,.kicker,.jump,.filter,.rail,.r-map,.feat-head,.pl,.ex,.pal,.hero-fig,.hero-cta,.feature{display:none!important}
+  .bar,.skip,.foot,.kicker,.jump,.filter,.feat-head,.hero-fig,.hero-cta,.feature{display:none!important}
   body::after{display:none}
   .badge.solved,.tag.on{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .wrap{max-width:none;padding:0}

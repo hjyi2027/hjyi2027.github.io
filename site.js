@@ -1,9 +1,8 @@
 // hyunjun yi — one script for every page. every part is optional:
 // the pages read the same with it switched off.
-//   1. shared: reveals, clock, copy button, counts
-//   2. search: one box that reaches every page, section and paper
-//   3. research page: filter, titles-only view, section rail, copyable links
-//   4. homepage: the hero figure, filmed
+//   1. shared: reveals, counts
+//   2. research page: entry layout, filter
+//   3. homepage: the hero figure, filmed
 
 // ── 1. shared ────────────────────────────────────────────────────────────
 (function () {
@@ -12,7 +11,7 @@
 
   // reveal each block once as it arrives. siblings that enter on the same
   // frame stagger, so a section lands as a sequence rather than a slab.
-  var sel = '.kicker, .num, .eyebrow, .lede, h2, h3.sub, .item, .links, .page-title, .poster, .rows, .facts, .feature, .poster-sub, .hero-cta, .hero-at, .nf-fig, .foot-in, .foot-big, .r-map';
+  var sel = '.kicker, .num, .eyebrow, .lede, h2, h3.sub, .item, .links, .page-title, .poster, .rows, .facts, .feature, .poster-sub, .hero-cta, .hero-at, .nf-fig';
   document.querySelectorAll('.poster, .page-title').forEach(function (h) {
     h.querySelectorAll('.w').forEach(function (w, k) { w.style.setProperty('--k', k); });
   });
@@ -57,25 +56,6 @@
   function onScroll() { var y = window.scrollY > 24; if (y !== moved) { moved = y; root.classList.toggle('scrolled', y); } }
   window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  // the footer shows the local time in seoul; without js it just says "seoul".
-  var clocks = document.querySelectorAll('.clock');
-  if (clocks.length && window.Intl && Intl.DateTimeFormat) {
-    var fmt = new Intl.DateTimeFormat('en-GB', { timeZone: clocks[0].getAttribute('data-tz'), hour: '2-digit', minute: '2-digit' });
-    var tick = function () { var now = 'Seoul ' + fmt.format(new Date()); Array.prototype.forEach.call(clocks, function (c) { c.textContent = now; }); };
-    tick(); setInterval(tick, 30000);
-  }
-
-  // contact: a button that puts the address on the clipboard, where that is possible.
-  var cp = document.querySelector('.copy');
-  if (cp && navigator.clipboard && navigator.clipboard.writeText) {
-    cp.hidden = false;
-    cp.addEventListener('click', function () {
-      navigator.clipboard.writeText(cp.getAttribute('data-copy')).then(function () {
-        cp.textContent = 'Copied'; setTimeout(function () { cp.textContent = 'Copy address'; }, 1600);
-      }, function () {});
-    });
-  }
-
   // 404: name the address that was asked for.
   var nf = document.querySelector('.nf-path');
   if (nf) { nf.textContent = 'No page at ' + location.pathname.slice(0, 80); nf.hidden = false; }
@@ -107,207 +87,12 @@
   }
 })();
 
-// ── 2. search ────────────────────────────────────────────────────────────
-// opens from the bar, with cmd/ctrl + k, or with / on pages that have no filter
-// of their own. the paper list is read from the research page itself, so there
-// is no second index to keep in step.
-(function () {
-  var links = document.querySelector('.bar-links');
-  if (!links || !window.URL || !window.DOMParser) return;
-  var me = document.querySelector('script[src*="site.js"]');
-  var base = me ? me.src : location.href;
-  function at(p) { return new URL(p, base).href; }
-
-  var fixed = [
-    ['Home', 'Page', at('./')],
-    ['Research: every paper and its status', 'Page', at('research.html')],
-    ['Peer-reviewed and accepted', 'Research', at('research.html#accepted')],
-    ['Open problems table', 'Research', at('research.html#open-problems')],
-    ['GitHub', 'Elsewhere', 'https://github.com/hjyi2027'],
-    ['ORCID', 'Elsewhere', 'https://orcid.org/0009-0006-1197-0063'],
-    ['LinkedIn', 'Elsewhere', 'https://www.linkedin.com/in/hyunjun-yi-3424573a0/'],
-    ['Email', 'Elsewhere', 'mailto:hjyi2027@gmail.com']
-  ].map(function (e) { return { t: e[0], k: e[1], u: e[2], x: (e[0] + ' ' + e[1]).toLowerCase() }; });
-  var papers = null, loading = false;
-  var names = { accepted: 'Accepted', 'in-review': 'In review', mathematics: 'Mathematics' };
-
-  // the venue and authorship of a paper, without its date or its links
-  var SKIP = /^(((january|february|march|april|may|june|july|august|september|october|november|december) )?\d{4}|pdf|openreview|code|doi|zenodo|review thread|arxiv:\S+|earlier version, doi)$/i;
-  function brief(m) {
-    if (!m) return '';
-    var c = m.cloneNode(true), b = c.querySelector('.badge'); if (b) b.parentNode.removeChild(b);
-    return c.textContent.split('\u00b7').map(function (p) { return p.replace(/\s+/g, ' ').trim(); })
-      .filter(function (p) { return p && !SKIP.test(p); }).join(' \u00b7 ');
-  }
-  function read(doc) {
-    var out = [], sec = '', main = doc.getElementById('main');
-    if (!main) return out;
-    Array.prototype.forEach.call(main.children, function (k) {
-      if (k.tagName === 'H2') sec = names[k.id] || '';
-      else if (k.classList.contains('item') && k.id) {
-        var h = k.querySelector('h3'), m = k.querySelector('.meta');
-        if (!h) return;
-        var t = h.textContent.trim();
-        out.push({ t: t, k: sec, s: brief(m), u: at('research.html#' + k.id), x: (t + ' ' + (m ? m.textContent : '') + ' ' + sec).toLowerCase() });
-      }
-    });
-    return out;
-  }
-  function load() {
-    if (papers || loading) return;
-    if (document.getElementById('accepted') && document.querySelector('.item[id]')) { papers = read(document); return; }
-    loading = true;
-    fetch(at('research.html')).then(function (r) { return r.ok ? r.text() : ''; }).then(function (html) {
-      papers = read(new DOMParser().parseFromString(html, 'text/html')); loading = false; if (!pal.hidden) draw();
-    }, function () { papers = []; loading = false; });
-  }
-
-  var pal = document.createElement('div'); pal.className = 'pal'; pal.hidden = true;
-  pal.setAttribute('role', 'dialog'); pal.setAttribute('aria-modal', 'true'); pal.setAttribute('aria-label', 'Search this site');
-  var LENS = '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>';
-  pal.innerHTML = '<div class="pal-box"><div class="pal-in">' + LENS + '<input type="search" placeholder="Search papers, venues and pages" autocomplete="off" spellcheck="false" ' +
-    'role="combobox" aria-expanded="true" aria-controls="pal-list" aria-label="Search this site"><kbd>esc</kbd></div>' +
-    '<ol id="pal-list" role="listbox"></ol><p class="pal-foot"><span><kbd>&uarr;</kbd><kbd>&darr;</kbd> to move</span><span><kbd>&crarr;</kbd> to open</span><span class="pal-n"></span></p></div>';
-  document.body.appendChild(pal);
-  var input = pal.querySelector('input'), list = pal.querySelector('ol'), count = pal.querySelector('.pal-n'), shown = [], cur = 0, back = null;
-
-  var GLYPH = { Page: '\u2192', Home: '#', Research: '#', Elsewhere: '\u2197' };
-  var HEAD = { Page: 'Pages', Home: 'On the homepage', Research: 'On the research page', Elsewhere: 'Elsewhere' };
-  var rows = [];
-  // the title, with each matched word marked
-  function marked(el, text, words) {
-    var low = text.toLowerCase(), i = 0;
-    while (words.length && i < text.length) {
-      var at0 = -1, len = 0;
-      words.forEach(function (w) { var p = low.indexOf(w, i); if (p > -1 && (at0 < 0 || p < at0)) { at0 = p; len = w.length; } });
-      if (at0 < 0) break;
-      if (at0 > i) el.appendChild(document.createTextNode(text.slice(i, at0)));
-      var m = document.createElement('mark'); m.textContent = text.slice(at0, at0 + len); el.appendChild(m);
-      i = at0 + len;
-    }
-    if (i < text.length) el.appendChild(document.createTextNode(text.slice(i)));
-  }
-  function draw() {
-    var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), pool = fixed.concat(papers || []);
-    if (words.length) {
-      shown = pool.filter(function (e) { return words.every(function (w) { return e.x.indexOf(w) > -1; }); });
-      // a hit in the title outranks a hit in the venue line
-      var inTitle = function (e) { return words.every(function (w) { return e.t.toLowerCase().indexOf(w) > -1; }) ? 0 : 1; };
-      shown = shown.map(function (e, i) { return [inTitle(e), i, e]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (a) { return a[2]; });
-    } else shown = fixed.slice();
-    var total = shown.length; shown = shown.slice(0, 40); cur = Math.min(cur, Math.max(shown.length - 1, 0));
-    list.textContent = ''; rows = [];
-    var lastKind = null;
-    shown.forEach(function (e, i) {
-      if (!words.length && e.k !== lastKind) {                 // with nothing typed, the list is a map of the site
-        lastKind = e.k;
-        var hd = document.createElement('li'); hd.className = 'pal-h'; hd.setAttribute('role', 'presentation'); hd.textContent = HEAD[e.k] || e.k; list.appendChild(hd);
-      }
-      var li = document.createElement('li'), g = document.createElement('span'), body = document.createElement('span'), b = document.createElement('b');
-      li.id = 'pal-' + i; li.setAttribute('role', 'option'); li.setAttribute('aria-selected', i === cur ? 'true' : 'false');
-      g.className = 'pal-g'; g.setAttribute('aria-hidden', 'true'); g.textContent = GLYPH[e.k] || '\u00b6';
-      body.className = 'pal-b'; marked(b, e.t, words); body.appendChild(b);
-      if (e.s) { var sm = document.createElement('small'); sm.textContent = e.s; body.appendChild(sm); }
-      li.appendChild(g); li.appendChild(body);
-      if (words.length || !HEAD[e.k]) { var k = document.createElement('i'); k.textContent = e.k; li.appendChild(k); }
-      li.addEventListener('click', function () { go(e); });
-      li.addEventListener('pointermove', function () { if (cur !== i) { cur = i; mark(); } });
-      list.appendChild(li); rows.push(li);
-    });
-    if (!shown.length) { var n = document.createElement('li'); n.className = 'pal-none'; n.textContent = loading ? 'Reading the research page' : 'Nothing matches'; list.appendChild(n); }
-    input.setAttribute('aria-activedescendant', shown.length ? 'pal-' + cur : '');
-    count.textContent = words.length ? total + (total === 1 ? ' match' : ' matches') : (papers ? papers.length + ' papers indexed' : '');
-  }
-  function mark() {
-    rows.forEach(function (li, i) { li.setAttribute('aria-selected', i === cur ? 'true' : 'false'); });
-    input.setAttribute('aria-activedescendant', 'pal-' + cur);
-    var el = rows[cur]; if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest' });
-  }
-  function open() {
-    if (!pal.hidden) return;
-    back = document.activeElement; load(); pal.hidden = false; document.documentElement.classList.add('pal-open');
-    input.value = ''; cur = 0; draw(); input.focus();
-  }
-  function close() {
-    if (pal.hidden) return;
-    pal.hidden = true; document.documentElement.classList.remove('pal-open');
-    if (back && back.focus) back.focus({ preventScroll: true });
-  }
-  function go(e) {
-    var to = new URL(e.u, location.href), same = to.origin === location.origin && to.pathname === location.pathname && to.hash;
-    close();
-    if (!same) { location.href = e.u; return; }
-    var el = document.getElementById(to.hash.slice(1));
-    if (el && el.hidden && window.__showAll) window.__showAll();
-    if (location.hash === to.hash && el) el.scrollIntoView(); else location.hash = to.hash;
-  }
-  input.addEventListener('input', function () { cur = 0; draw(); });
-  pal.addEventListener('click', function (e) { if (e.target === pal) close(); });
-  pal.addEventListener('keydown', function (e) {
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (shown.length) { cur = (cur + (e.key === 'ArrowDown' ? 1 : shown.length - 1)) % shown.length; mark(); } }
-    else if (e.key === 'Enter') { e.preventDefault(); if (shown[cur]) go(shown[cur]); }
-    else if (e.key === 'Escape') { e.preventDefault(); close(); }
-    else if (e.key === 'Tab') e.preventDefault();          // one control in the dialog; focus stays on it
-  });
-  document.addEventListener('keydown', function (e) {
-    var t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
-    if ((e.metaKey || e.ctrlKey) && !e.altKey && !e.shiftKey && (e.key === 'k' || e.key === 'K')) { e.preventDefault(); if (pal.hidden) open(); else close(); }
-    else if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey && !document.querySelector('.filter')) { e.preventDefault(); open(); }
-  });
-
-  var btn = document.createElement('button'); btn.type = 'button'; btn.setAttribute('aria-haspopup', 'dialog'); btn.setAttribute('aria-label', 'Search this site');
-  btn.innerHTML = LENS + 'Search<kbd>' + (/Mac|iPhone|iPad/.test(navigator.platform || '') ? '&#8984;K' : 'Ctrl K') + '</kbd>';
-  btn.addEventListener('click', open);
-  btn.addEventListener('pointerenter', load);                // warm the index before the click
-  links.appendChild(btn);
-
-  // phones: the links fold into a full-screen menu behind one button.
-  var barIn = document.querySelector('.bar-in'), root = document.documentElement;
-  if (barIn) {
-    var mb = document.createElement('button'); mb.type = 'button'; mb.className = 'menu-btn';
-    mb.setAttribute('aria-expanded', 'false'); mb.setAttribute('aria-controls', 'menu');
-    mb.innerHTML = '<span class="menu-w">Menu</span><span class="menu-i" aria-hidden="true"><i></i><i></i></span>';
-    var menu = document.createElement('div'); menu.id = 'menu'; menu.className = 'menu'; menu.hidden = true;
-    var here = location.pathname.replace(/index\.html$/, '');
-    var big = [['Home', at('./')], ['Research', at('research.html')]];
-    var small = [['GitHub', 'https://github.com/hjyi2027'], ['ORCID', 'https://orcid.org/0009-0006-1197-0063'], ['LinkedIn', 'https://www.linkedin.com/in/hyunjun-yi-3424573a0/']];
-    menu.innerHTML = '<nav aria-label="Menu"><ul class="menu-big">' + big.map(function (e, i) {
-      var cur = new URL(e[1]).pathname.replace(/index\.html$/, '') === here ? ' aria-current="page"' : '';
-      return '<li style="--k:' + i + '"><a href="' + e[1] + '"' + cur + '><span>0' + (i + 1) + '</span>' + e[0] + '</a></li>';
-    }).join('') + '</ul><ul class="menu-small">' + small.map(function (e) { return '<li><a href="' + e[1] + '">' + e[0] + '</a></li>'; }).join('') +
-      '</ul></nav><a class="pill" href="mailto:hjyi2027@gmail.com">hjyi2027@gmail.com<span class="pill-dot" aria-hidden="true">&rarr;</span></a>';
-    var setMenu = function (open, refocus) {
-      menu.hidden = !open; mb.setAttribute('aria-expanded', open ? 'true' : 'false');
-      mb.firstChild.textContent = open ? 'Close' : 'Menu';
-      root.classList.toggle('menu-open', open);
-      if (open) { var first = menu.querySelector('a'); if (first) first.focus(); } else if (refocus) mb.focus({ preventScroll: true });
-    };
-    mb.addEventListener('click', function () { setMenu(menu.hidden); });
-    menu.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a');
-      if (!a) return;
-      var away = /^https?:$/.test(a.protocol) && !a.target && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey &&
-        !(a.hash && a.pathname === location.pathname && a.search === location.search);
-      if (!away) setMenu(false);
-    });
-    window.addEventListener('pageshow', function (e) { if (e.persisted && !menu.hidden) setMenu(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) setMenu(false, true); });
-    if (window.matchMedia) {
-      var wide = window.matchMedia('(min-width: 761px)'), shut = function () { if (wide.matches && !menu.hidden) setMenu(false); };
-      if (wide.addEventListener) wide.addEventListener('change', shut); else if (wide.addListener) wide.addListener(shut);
-    }
-    barIn.appendChild(mb); document.body.appendChild(menu); root.classList.add('has-menu');
-  }
-})();
-
-// ── 3. research page ─────────────────────────────────────────────────────
+// ── 2. research page ─────────────────────────────────────────────────────
 (function () {
   var main = document.getElementById('main');
   if (!main) return;
   var items = Array.prototype.slice.call(main.querySelectorAll('.item[id]'));
   if (items.length < 8) return;
-  var store = { get: function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-                set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
 
   // each entry remembers its section and its own lower-cased text
   var sec = '', heads = [];
@@ -324,49 +109,6 @@
     h._count = document.createElement('span'); h._count.className = 'h-n'; h.appendChild(h._count);
   });
 
-  // a map of the page beside the lede: one square a paper, grouped by status.
-  // hovering a square names the paper; choosing one goes to it.
-  var mapBox = main.querySelector('.r-map');
-  if (mapBox) {
-    var CLS = { accepted: 'accepted', 'in-review': 'review', solved: 'solved', 'new-records': 'records', 'new-discoveries': 'discoveries', 'in-revision': 'revision' };
-    var NAME = { accepted: 'Accepted', 'in-review': 'In review' };
-    var groups = [], g = null;
-    Array.prototype.forEach.call(main.children, function (k) {
-      var head = k.tagName === 'H2' || (k.tagName === 'H3' && k.classList.contains('sub'));
-      if (head && CLS[k.id]) { g = { id: k.id, name: NAME[k.id] || k.textContent.trim(), list: [] }; groups.push(g); }
-      else if (head) g = null;
-      else if (g && k.classList.contains('item') && k.id) g.list.push(k);
-    });
-    var capIdle = '<b>' + items.length + ' papers</b>Choose a square to see which paper it is.';
-    var gs = document.createElement('div'); gs.className = 'map-gs';
-    var cap = document.createElement('p'); cap.className = 'map-cap'; cap.setAttribute('aria-live', 'polite'); cap.innerHTML = capIdle;
-    var n = 0;
-    groups.forEach(function (gr) {
-      if (!gr.list.length) return;
-      var wrap = document.createElement('div'); wrap.className = 'map-g ' + CLS[gr.id];
-      var lab = document.createElement('span'); lab.className = 'map-l'; lab.textContent = gr.name;
-      var num = document.createElement('b'); num.textContent = gr.list.length; lab.appendChild(num);
-      var cells = document.createElement('div'); cells.className = 'map-c';
-      gr.list.forEach(function (it) {
-        n++;
-        var a = document.createElement('a'), h = it.querySelector('h3'), title = h ? h.textContent.trim() : it.id, no = (n < 10 ? '0' : '') + n;
-        a.href = '#' + it.id; a.setAttribute('aria-label', title);
-        var say = function () {
-          cap.textContent = '';
-          var b = document.createElement('b'); b.textContent = title; cap.appendChild(b);
-          cap.appendChild(document.createTextNode(no + ' \u00b7 ' + gr.name));
-        };
-        a.addEventListener('pointerenter', say); a.addEventListener('focus', say);
-        a.addEventListener('click', function () { if (it.hidden && window.__showAll) window.__showAll(); });
-        cells.appendChild(a);
-      });
-      wrap.appendChild(lab); wrap.appendChild(cells); gs.appendChild(wrap);
-    });
-    gs.addEventListener('pointerleave', function () { cap.innerHTML = capIdle; });
-    var mh = document.createElement('p'); mh.className = 'map-h'; mh.innerHTML = 'Every paper on this page<span>one square each</span>';
-    mapBox.appendChild(mh); mapBox.appendChild(gs); mapBox.appendChild(cap); mapBox.hidden = false;
-  }
-
   // the table's status cells become small tags.
   Array.prototype.forEach.call(document.querySelectorAll('table.problems tbody td:last-child'), function (td) {
     var parts = td.textContent.split('\u00b7').map(function (p) { return p.trim(); }).filter(Boolean);
@@ -377,8 +119,8 @@
   // each entry is written as a title, one record line and an abstract. here the
   // record line is laid out in parts: status above the title, authorship under
   // it, and the links as buttons after the abstract. the written line stays in
-  // the page, hidden, so the filter, the search box and a script-free reader
-  // all still use it. an entry that has a highlight card borrows its figure.
+  // the page, hidden, so the filter and a script-free reader
+  // both still use it. an entry that has a highlight card borrows its figure.
   var WHEN = /^((january|february|march|april|may|june|july|august|september|october|november|december) )?\d{4}$/;
   var LINK = /^(pdf|openreview|code|doi|zenodo|review thread|arxiv:\S+|earlier version, doi)$/;
   var WHO = /^(sole author|first author|co-first author|with )/;
@@ -433,61 +175,16 @@
     if (figs[it.id]) { var t = figs[it.id].cloneNode(true); t.classList.add('thumb'); it.insertBefore(t, top); it.classList.add('has-fig'); }
   });
 
-  items.forEach(function (it) {
-    // a copyable link under the entry number
-    var a = document.createElement('a'); a.className = 'pl'; a.href = '#' + it.id; a.textContent = 'Link';
-    a.setAttribute('aria-label', 'Copy a link to this entry');
-    a.addEventListener('click', function (e) {
-      if (!navigator.clipboard || !navigator.clipboard.writeText) return;   // falls back to a plain anchor jump
-      e.preventDefault();
-      navigator.clipboard.writeText(location.origin + location.pathname + '#' + it.id).then(function () {
-        a.textContent = 'Copied'; a.classList.add('done');
-        setTimeout(function () { a.textContent = 'Link'; a.classList.remove('done'); }, 1400);
-      }, function () { location.hash = it.id; });
-    });
-    it.appendChild(a);
-    // in the titles-only view, each entry opens its own abstract (if it has one yet)
-    if (!it.querySelector(':scope > p:not([class])')) return;
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'ex'; b.textContent = 'Abstract'; b.setAttribute('aria-expanded', 'false');
-    b.addEventListener('click', function () { unfold(it, !it.classList.contains('open')); });
-    it._ex = b; it.appendChild(b);
-  });
-  function unfold(it, yes) { it.classList.toggle('open', yes); it._ex.setAttribute('aria-expanded', yes ? 'true' : 'false'); it._ex.textContent = yes ? 'Close' : 'Abstract'; }
-
-  // filter: one free-text box, one row of venue chips, one view switch
-  var chips = [
-    ['All', function () { return true; }],
-    ['NeurIPS', function (i) { return /neurips/.test(i._meta); }],
-    ['WACV', function (i) { return /wacv/.test(i._meta); }],
-    ['CoRL', function (i) { return /corl/.test(i._meta); }],
-    ['AAAI', function (i) { return /aaai/.test(i._meta); }],
-    ['JMM', function (i) { return /jmm/.test(i._meta); }],
-    ['Mathematics', function (i) { return i._sec === 'mathematics'; }],
-    ['Sole author', function (i) { return /sole author/.test(i._meta); }],
-    ['First author', function (i) { return /first author/.test(i._meta); }]
-  ];
+  // filter: one free-text box and a count
   var box = document.createElement('div'); box.className = 'filter'; box.setAttribute('role', 'search');
   box.innerHTML = '<div class="f-field"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="9" cy="9" r="5.5"/><path d="M13.2 13.2 17 17"/></svg>' +
-    '<input type="search" placeholder="Filter by title, venue or any word" autocomplete="off" spellcheck="false" aria-label="Filter the entries">' +
-    '<span class="f-where" aria-hidden="true"></span><kbd class="f-key">/</kbd><button type="button" class="f-clear" aria-label="Clear the filter" hidden>&times;</button></div>' +
-    '<p class="f-n" aria-live="polite"></p>' +
-    '<div class="f-view" role="group" aria-label="How much of each entry to show"><button type="button" aria-pressed="true">Full</button><button type="button" aria-pressed="false">Titles</button></div>' +
-    '<div class="f-chips" role="group" aria-label="Filter by venue or authorship"></div>' +
-    '<span class="f-meter" aria-hidden="true"><i></i></span>';
-  var input = box.querySelector('input'), row = box.querySelector('.f-chips'), note = box.querySelector('.f-n'), cur = 0;
-  var views = box.querySelectorAll('.f-view button'), wipe = box.querySelector('.f-clear'), meter = box.querySelector('.f-meter i');
-  chips.forEach(function (c, k) {
-    var n = items.filter(c[1]).length; if (!n) return;
-    var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', k ? 'false' : 'true');
-    b.innerHTML = c[0] + '<i>' + n + '</i>';
-    b.addEventListener('click', function () { cur = k; apply(); });
-    c[2] = b; row.appendChild(b);
-  });
-  // a count that names a venue sets that venue's chip on the way to the list
+    '<input type="search" placeholder="Filter papers" autocomplete="off" spellcheck="false" aria-label="Filter the entries">' +
+    '<button type="button" class="f-clear" aria-label="Clear the filter" hidden>&times;</button></div>' +
+    '<p class="f-n" aria-live="polite"></p>';
+  var input = box.querySelector('input'), note = box.querySelector('.f-n'), wipe = box.querySelector('.f-clear');
+  // a count that names a venue types that venue into the box on the way to the list
   Array.prototype.forEach.call(main.querySelectorAll('[data-chip]'), function (a) {
-    a.addEventListener('click', function () {
-      for (var k = 0; k < chips.length; k++) if (chips[k][0] === a.getAttribute('data-chip') && chips[k][2]) { cur = k; input.value = ''; apply(); }
-    });
+    a.addEventListener('click', function () { input.value = a.getAttribute('data-chip'); apply(); });
   });
   var anchor = main.querySelector('.jump') || main.querySelector('.facts');
   if (anchor) anchor.parentNode.insertBefore(box, anchor.nextSibling);
@@ -515,19 +212,11 @@
     });
     if (ranges.length) CSS.highlights.set('find', new (Function.prototype.bind.apply(Highlight, [null].concat(ranges)))());
   }
-  var keys = window.matchMedia('(hover: hover)').matches;
   function apply() {
-    var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), active = !!words.length || cur !== 0, n = 0;
-    var hit = function (it) { return words.every(function (w) { return it._text.indexOf(w) > -1; }); };
-    chips.forEach(function (c, k) {
-      if (!c[2]) return;
-      c[2].setAttribute('aria-pressed', k === cur ? 'true' : 'false');
-      var m = items.filter(function (it) { return c[1](it) && hit(it); }).length;        // each chip counts what it would show now
-      c[2].lastChild.textContent = m; c[2].classList.toggle('none', !m);
-    });
+    var words = input.value.toLowerCase().split(/\s+/).filter(Boolean), active = !!words.length, n = 0;
     main.classList.toggle('filtering', active);
     items.forEach(function (it) {
-      var ok = chips[cur][1](it) && hit(it);
+      var ok = words.every(function (w) { return it._text.indexOf(w) > -1; });
       it.hidden = !ok; if (ok) { n++; if (active) it.classList.add('in'); }
     });
     // a heading stays only while something under it does, and carries the count
@@ -539,76 +228,19 @@
     });
     heads.forEach(function (h) { h.hidden = active && !h._n; if (active) h.classList.add('in'); if (h._count) h._count.textContent = h._n; });
     note.innerHTML = active
-      ? '<b>' + n + '</b> of ' + items.length + (n ? '' : ', nothing matches') + '<button type="button">Clear</button>'
+      ? '<b>' + n + '</b> of ' + items.length + (n ? '' : ', nothing matches')
       : '<b>' + items.length + '</b> entries';
-    var clr = note.querySelector('button');
-    if (clr) clr.addEventListener('click', function () { showAll(); focusBox(); });
-    wipe.hidden = !input.value; box.querySelector('.f-key').hidden = !keys || !!input.value;
-    meter.style.setProperty('--f', n / items.length); box.classList.toggle('on', active);
+    wipe.hidden = !input.value;
     tint(words);
   }
-  // focus the field; scroll to it only if it is off screen (it sits inside the scroll padding)
-  function focusBox() { var q = input.getBoundingClientRect(); input.focus({ preventScroll: q.top >= 0 && q.bottom <= window.innerHeight }); }
-  wipe.addEventListener('click', function () { input.value = ''; apply(); focusBox(); });
-  function showAll() { input.value = ''; cur = 0; apply(); }
-  window.__showAll = showAll;                                 // the search box calls this before jumping to a hidden entry
+  wipe.addEventListener('click', function () { input.value = ''; apply(); input.focus({ preventScroll: true }); });
   input.addEventListener('input', apply);
-  document.addEventListener('keydown', function (e) {
-    var t = e.target, typing = t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
-    if (e.key === '/' && !typing && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); focusBox(); input.select(); }
-    else if (e.key === 'Escape' && t === input) { showAll(); input.blur(); }
-  });
+  input.addEventListener('keydown', function (e) { if (e.key === 'Escape') { input.value = ''; apply(); input.blur(); } });
   apply();
 
-  // titles only: remembered between visits; an entry linked by its #id arrives open
-  function compact(yes) {
-    main.classList.toggle('compact', yes);
-    views[0].setAttribute('aria-pressed', yes ? 'false' : 'true'); views[1].setAttribute('aria-pressed', yes ? 'true' : 'false');
-    if (!yes) items.forEach(function (it) { if (it.classList.contains('open')) unfold(it, false); });
-    else aim();
-  }
-  function aim() {
-    var el = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-    if (el && el._ex && main.classList.contains('compact')) unfold(el, true);
-  }
-  Array.prototype.forEach.call(views, function (b, k) {
-    b.addEventListener('click', function () { compact(k === 1); store.set('hy:view', k === 1 ? 'compact' : 'full'); });
-  });
-  // on wide screens the toolbar follows the reader down the list
-  var pinned = false, pinQ = false;
-  function pin() {
-    pinQ = false;
-    var y = getComputedStyle(box).position === 'sticky' && box.getBoundingClientRect().top <= parseFloat(getComputedStyle(box).top) + 1 && window.scrollY > 40;
-    if (y !== pinned) { pinned = y; box.classList.toggle('stuck', y); }
-  }
-  window.addEventListener('scroll', function () { if (!pinQ) { pinQ = true; requestAnimationFrame(pin); } }, { passive: true });
-  pin();
-  window.addEventListener('hashchange', aim);
-  if (store.get('hy:view') === 'compact') compact(true);
-
-  // section rail: marks the section in view
-  var marks = heads.filter(function (h) { return h.id; });
-  if (marks.length < 3) return;
-  var rail = document.createElement('div'); rail.className = 'rail'; rail.setAttribute('role', 'navigation'); rail.setAttribute('aria-label', 'Sections of this page');
-  var short = { accepted: 'Accepted', mathematics: 'Mathematics' }, where = box.querySelector('.f-where');
-  var links = marks.map(function (h) {
-    var a = document.createElement('a'); a.href = '#' + h.id; a.textContent = short[h.id] || h._label;
-    if (h.tagName === 'H3') a.className = 'sub';
-    rail.appendChild(a); return a;
-  });
-  document.body.appendChild(rail);
-  var queued = false;
-  function spy() {
-    queued = false; var on = -1;
-    for (var k = 0; k < marks.length; k++) { if (!marks[k].hidden && marks[k].getBoundingClientRect().top < 260) on = k; }
-    where.textContent = on > -1 ? links[on].textContent : '';
-    links.forEach(function (a, k) { a.classList.toggle('on', k === on); if (k === on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-  }
-  window.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
-  spy();
 })();
 
-// ── 4. homepage ──────────────────────────────────────────────────────────
+// ── 3. homepage ──────────────────────────────────────────────────────────
 // the hero figure, filmed. the object is the largest isosceles set in nine
 // dimensions: the 45 edge midpoints of a regular simplex with ten vertices, and
 // its centroid, 46 points. any three of them form an isosceles triangle, and one
@@ -987,7 +619,7 @@
     if ((out > 0.5) !== away) { away = out > 0.5; hero.classList.toggle('away', away); }
   }
 
-  var raf = 0, last = 0, seen = true, shown = !document.hidden, menuUp = false;
+  var raf = 0, last = 0, seen = true, shown = !document.hidden;
   function frame(now) {
     raf = 0;
     if (!ready) return;
@@ -1003,7 +635,7 @@
     draw();
     kick();
   }
-  function kick() { if (!raf && ready && seen && shown && !still && !menuUp) raf = requestAnimationFrame(frame); }
+  function kick() { if (!raf && ready && seen && shown && !still) raf = requestAnimationFrame(frame); }
   // the still frame: the settled picture, a triangle lit, in or out of attention
   function once() {
     if (!ready) return;
@@ -1099,6 +731,5 @@
   document.addEventListener('visibilitychange', function () { shown = !document.hidden; last = 0; kick(); });
   // off screen, the loop stops. the strip behind the bar counts as off screen
   if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { seen = en[en.length - 1].isIntersecting; last = 0; kick(); }, { rootMargin: '-96px 0px 0px 0px' }).observe(cv);
-  if (window.MutationObserver) new MutationObserver(function () { var m = root.classList.contains('menu-open'); if (m !== menuUp) { menuUp = m; last = 0; kick(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
   begin();
 })();

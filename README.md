@@ -5,13 +5,13 @@ personal site of hyunjun yi. hand-written html, one stylesheet, one script. no b
 ## pages
 
 - `index.html`: home. name, a short intro, the venues, one line of honors, and the largest isosceles set in nine dimensions, filmed: its 46 points drawn as lights through a lens, one isosceles triangle lit at a time. the page opens like a title card. the set turns, comes into focus under the pointer, can be pressed and dragged, and the camera moves in as the page scrolls away
-- `research.html`: every paper with its status and links, under a counts strip, a map of the page and ten highlight cards. the source of truth for the counts
+- `research.html`: every paper with its status and links, under a counts strip and ten highlight cards. the source of truth for the counts
 - `404.html`: not-found page (absolute paths, since it is served from any url)
 
 ## files
 
-- `style.css`: tokens, base, frame, homepage, inner pages, research tools, search, motion, print. one dark theme (print stays black on white): instrument serif headlines, geist text, geist mono labels, one amber accent, a little film grain. copy is in sentence case, paper titles too
-- `site.js`: reveals, the search box, the research filter and rail, the homepage scene (webgl, no library). every part is optional and the pages read the same with it off. without webgl or javascript the homepage shows an svg still of the same set, and with reduced motion one still frame
+- `style.css`: tokens, base, frame, homepage, inner pages, research filter, motion, print. one dark theme (print stays black on white): instrument serif headlines, geist text, geist mono labels, one amber accent, a little film grain. copy is in sentence case, paper titles too
+- `site.js`: reveals, the research filter, the homepage scene (webgl, no library). every part is optional and the pages read the same with it off. without webgl or javascript the homepage shows an svg still of the same set, and with reduced motion one still frame
 - `og.png`: 1200x630 link-preview image
 - `sitemap.xml`, `robots.txt`, `.nojekyll`
 
@@ -24,7 +24,7 @@ personal site of hyunjun yi. hand-written html, one stylesheet, one script. no b
 
 a mathematics paper is listed only once it is on arxiv or has been accepted somewhere (the three jmm 2027 talks). zenodo-only preprints stay off the page until then.
 
-the search box, the map and the filter chips read `research.html` directly, so they need no edits.
+the filter reads `research.html` directly, so it needs no edits.
 
 when `style.css` or `site.js` changes, bump the `?v=` tag on their links in all three pages, so returning visitors don't mix new pages with an old cached file.
 
