@@ -1,84 +1,104 @@
 /* hyunjun yi — one stylesheet for every page.
-   order: tokens, base, the tank, the name, inner pages, the opening, small screens, preferences, print. */
+   order: tokens, base, the tank, home, inner pages, the opening, small screens, preferences, print. */
 /* ── tokens ─────────────────────────────────────────────── */
 :root{
-  /* deep tank water and ivory type, in one face */
-  --base:#05090c;--fg:#ece6d9;--fg-2:#b9b6ab;--muted:#8d8f89;--accent:#e8a95b;
-  --font:"Tenor Sans",Optima,Candara,"Gill Sans","Segoe UI",system-ui,sans-serif;
+  /* deep tank water and cool white type, in one face */
+  --base:#05090c;--fg:#f3f6f5;--fg-2:rgba(243,246,245,.7);--muted:rgba(243,246,245,.46);--line:rgba(243,246,245,.11);
+  --font:"Mona Sans","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
   --maxw:1080px;--gutter:clamp(22px,4vw,48px);
   --ease-out:cubic-bezier(.16,1,.3,1);
   --ease-film:cubic-bezier(.4,0,.2,1);
+  /* two arrows, drawn once: onward (a mask, so it takes the colour of its link) and
+     out to another site (a plain background in the type's white, which every browser draws) */
+  --arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 8h11M9 3.5 13.5 8 9 12.5'/%3E%3C/svg%3E");
+  --arrow-out:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23f3f6f5' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 11.5l7-7M5.5 4.5h6v6'/%3E%3C/svg%3E");
 }
 /* ── base ───────────────────────────────────────────────── */
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(236,230,217,.12);color-scheme:dark;background:var(--base);
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(243,246,245,.1);color-scheme:dark;background:var(--base);
   scrollbar-color:#2c3e45 transparent}
 /* the water's own colours, for the moment before the tank is drawn and for a page without script */
 body{
   margin:0;min-height:100svh;background:linear-gradient(#0d2f38,#071b22 34%,#040e13 66%,#03090c) fixed;color:var(--fg);
-  font-family:var(--font);font-size:17px;line-height:1.5;
+  font-family:var(--font);font-size:17px;line-height:1.5;font-optical-sizing:auto;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;
 }
+h1,h2{font-weight:500}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--fg);color:var(--base)}
-:focus-visible{outline:1px solid var(--accent);outline-offset:6px}
+:focus-visible{outline:2px solid var(--fg-2);outline-offset:5px;border-radius:6px}
 /* cross-page transitions: a dissolve through black (no js; browsers without support ignore) */
 @view-transition{navigation:auto}
 ::view-transition{background:var(--base)}
-::view-transition-old(root){animation:240ms var(--ease-film) both vt-out}
-::view-transition-new(root){animation:480ms var(--ease-film) 200ms both vt-in}
+::view-transition-old(root){animation:200ms var(--ease-film) both vt-out}
+::view-transition-new(root){animation:420ms var(--ease-film) 160ms both vt-in}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0}}
 /* skip link: visible only when focused */
-.skip{position:absolute;left:12px;top:-48px;padding:9px 16px;background:var(--fg);color:var(--base);font-size:13px;z-index:30;transition:top 160ms var(--ease-out)}
+.skip{position:absolute;left:12px;top:-56px;padding:10px 16px;border-radius:999px;background:var(--fg);color:var(--base);font-size:14px;font-weight:500;z-index:30;transition:top 160ms var(--ease-out)}
 .skip:focus{top:12px}
-/* small capitals, set wide: the one voice of the site. the left padding is one
-   letter-space, so a centred line is centred on its letters and not on its last gap. */
-.name,.tag,.back,.page-title,.grp h2{font-weight:400;text-transform:uppercase;text-shadow:0 0 22px rgba(3,9,12,.75),0 1px 2px rgba(3,9,12,.55)}
-/* a rule that draws itself under the link in hand */
-.tag,.back,.grp a{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size 420ms var(--ease-out),color 200ms var(--ease-film)}
-:is(.tag,.back,.grp a):is(:hover,:focus-visible){background-size:100% 1px}
 /* ── the tank: the water behind every page (site.js) ───────────── */
 /* one sheet the size of the window, drawn by the script. until it is ready, and
    on a page without script or webgl, the body keeps the water's colours. */
 .tank{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1800ms var(--ease-film)}
 .tanked .tank{opacity:1}
 .tank canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* behind a page of reading the water steps back, so the list stays easy to read */
+.inner .tank::after{content:"";position:absolute;inset:0;background:rgba(3,10,13,.36)}
 .top,main,.wrap{position:relative;z-index:1}
-/* ── the name, in the water ─────────────────────────────── */
-.card{min-height:100svh;padding:0 var(--gutter) 4svh;display:grid;place-content:center;justify-items:center;row-gap:30px;text-align:center}
-.name{margin:0;padding-left:.46em;font-size:clamp(19px,2.05vw,29px);line-height:1.2;letter-spacing:.46em;white-space:nowrap}
-.tag{padding:0 0 7px .36em;font-size:11.5px;line-height:1;letter-spacing:.36em;text-transform:uppercase;color:var(--fg-2)}
+/* ── home: the name, large, and one way on ──────────────── */
+.card{min-height:100svh;padding:0 var(--gutter) 5svh;display:grid;place-content:center;justify-items:center;row-gap:clamp(18px,2.2vw,28px);text-align:center}
+.name{margin:0;font-size:clamp(46px,4vw + 36px,112px);line-height:1;letter-spacing:-.045em;white-space:nowrap;text-shadow:0 2px 48px rgba(3,9,12,.4)}
+/* the link carries an arrow that leans the way it goes */
+.tag{display:inline-flex;align-items:center;column-gap:.45em;padding:10px 6px;font-size:17px;line-height:1;font-weight:500;letter-spacing:-.012em;color:var(--fg-2);
+  text-shadow:0 1px 24px rgba(3,9,12,.5);transition:color 200ms var(--ease-film)}
+.tag::after{content:"";flex:none;width:.86em;height:.86em;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;
+  transition:transform 360ms var(--ease-out)}
 .tag:is(:hover,:focus-visible){color:var(--fg)}
-/* ── inner pages: research, 404 ─────────────────────────── */
-.top{max-width:var(--maxw);margin:0 auto;padding:34px var(--gutter) 0}
-.back{display:inline-block;padding-bottom:7px;font-size:11.5px;line-height:1;letter-spacing:.36em}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:clamp(64px,10vw,128px) var(--gutter) clamp(88px,12vw,160px)}
-.page-title{margin:0;font-size:clamp(19px,2.05vw,29px);line-height:1.2;letter-spacing:.46em}
-/* the research index: where a paper appeared on the left, what it is called on the right */
+.tag:is(:hover,:focus-visible)::after{transform:translateX(4px)}
+/* the way back (404): the same arrow, turned round and put first */
+.tag.is-back{flex-direction:row-reverse}
+.tag.is-back::after{transform:scaleX(-1)}
+.tag.is-back:is(:hover,:focus-visible)::after{transform:scaleX(-1) translateX(4px)}
+/* ── inner pages: research ──────────────────────────────── */
+.top{max-width:var(--maxw);margin:0 auto;padding:26px var(--gutter) 0}
+.back{display:inline-block;padding:8px 0;font-size:17px;line-height:1;font-weight:600;letter-spacing:-.025em;transition:opacity 200ms var(--ease-film)}
+.back:is(:hover,:focus-visible){opacity:.7}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:clamp(56px,9vw,116px) var(--gutter) clamp(88px,12vw,160px)}
+.page-title{margin:0;font-size:clamp(44px,3.4vw + 30px,88px);line-height:1;letter-spacing:-.045em}
+/* the research index: where a paper appeared on the left, what it is called on the right.
+   the venue stays in view beside a long group while its titles scroll past. */
 .grp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,11fr);column-gap:clamp(24px,5vw,72px);
-  padding:30px 0 34px;border-top:1px solid color-mix(in srgb,var(--fg) 13%,transparent)}
-.page-title + .grp{margin-top:clamp(48px,7vw,96px)}
-.grp h2{margin:6px 0 0;font-size:10.5px;line-height:1.9;letter-spacing:.26em;color:var(--fg-2)}
-.grp h2 span{display:block;color:var(--muted)}
+  padding:24px 0 30px;border-top:1px solid var(--line)}
+.page-title + .grp{margin-top:clamp(40px,6vw,84px)}
+.grp h2{position:sticky;top:26px;align-self:start;margin:.22em 0 0;font-size:14.5px;line-height:1.45;letter-spacing:-.006em;color:var(--fg-2)}
+.grp h2 span{display:block;font-weight:400;color:var(--muted)}
 .grp ul{list-style:none;margin:0;padding:0}
-.grp li{font-size:clamp(17px,1.45vw,20px);line-height:1.38;letter-spacing:.012em;text-wrap:balance;text-shadow:0 0 16px rgba(3,9,12,.8),0 1px 2px rgba(3,9,12,.6)}
-.grp li + li{margin-top:.62em}
+.grp li{font-size:clamp(17px,1.35vw,19px);line-height:1.4;letter-spacing:-.012em;text-wrap:balance}
+.grp li + li{margin-top:.5em}
+/* a title with a public copy is a link. its arrow is tied to the last word by a
+   no-break space, so it can never fall onto a line of its own. */
+.grp a{padding:.25em 0}
+.grp a::after{content:"\00a0";padding-left:.86em;opacity:.5;background:var(--arrow-out) calc(100% - 2px) 58%/.72em .72em no-repeat;
+  transition:opacity 200ms var(--ease-film),background-position 360ms var(--ease-out)}
+.grp a:is(:hover,:focus-visible)::after{opacity:1;background-position:100% calc(58% - 2px)}
 /* ── the opening, and the grain ─────────────────────────── */
-/* the opening is a title card. the page holds on the water until the face is in
-   (the inline script in <head> sets .go, 400 ms at the latest), then the name
-   comes up out of soft focus as its letters settle. the hidden state is gated on
-   .js-reveal, so nothing is hidden without js. */
-@keyframes title-in{from{opacity:0;filter:blur(6px);letter-spacing:.62em}}
+/* the page holds on the water until the face is in (the inline script in <head>
+   sets .go, 400 ms at the latest), then the type comes up out of soft focus.
+   the hidden state is gated on .js-reveal, so nothing is hidden without js. */
+@keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(8px)}}
 @keyframes fade-in{from{opacity:0}}
 @media (prefers-reduced-motion:no-preference){
   html.js-reveal.home:not(.go) :is(.name,.tag),html.js-reveal.inner:not(.go) :is(.page-title,.grp){opacity:0}
-  /* first visit in a session: the full title; later, one short dissolve */
-  html.go.home:not(.seen) .name{animation:title-in 1500ms var(--ease-out) 500ms backwards}
-  html.go.home:not(.seen) .tag{animation:fade-in 900ms var(--ease-film) 1700ms backwards}
-  html.go.home.seen :is(.name,.tag){animation:fade-in 600ms var(--ease-film) backwards}
-  html.go.inner .page-title{animation:fade-in 700ms var(--ease-film) 80ms backwards}
-  html.go.inner .grp{animation:fade-in 800ms var(--ease-film) 260ms backwards}
+  /* first visit in a session: the name rises, then the link; later, one short dissolve */
+  html.go.home:not(.seen) .name{animation:rise 1200ms var(--ease-out) 350ms backwards}
+  html.go.home:not(.seen) .tag{animation:rise 1000ms var(--ease-out) 800ms backwards}
+  html.go.home.seen :is(.name,.tag){animation:fade-in 500ms var(--ease-film) backwards}
+  html.go.inner .page-title{animation:rise 800ms var(--ease-out) 60ms backwards}
+  html.go.inner .grp{animation:rise 800ms var(--ease-out) 340ms backwards}
+  html.go.inner .grp:nth-of-type(1){animation-delay:160ms}
+  html.go.inner .grp:nth-of-type(2){animation-delay:220ms}
+  html.go.inner .grp:nth-of-type(3){animation-delay:280ms}
 }
 /* grain: one fixed sheet of fine noise over everything, quiet enough to miss.
    it keeps the soft light of the water from banding. */
@@ -86,30 +106,31 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.7 -.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E") 0 0/240px 240px}
 /* ── small screens ──────────────────────────────────────── */
 @media (max-width:760px){
-  .name{letter-spacing:.38em;padding-left:.38em}
-  .top{padding-top:26px}
-  .grp{grid-template-columns:1fr;row-gap:14px;padding:24px 0 28px}
-  .grp h2{margin:0}
+  .top{padding-top:20px}
+  .grp{grid-template-columns:1fr;row-gap:12px;padding:22px 0 26px}
+  .grp h2{position:static;margin:0}
   .grp h2 span{display:inline}
   .grp h2 span::before{content:"\00b7\00a0"}
 }
-/* ── motion preferences ─────────────────────────────────── */
+/* ── preferences ────────────────────────────────────────── */
 @media (prefers-reduced-motion:reduce){
-  .tank{transition:none}
+  .tank,.tag,.tag::after,.back,.grp a::after{transition:none}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
 @media (forced-colors:active){
   body::after{display:none}
+  .tag::after{forced-color-adjust:none;background:LinkText}
 }
 /* ── print: ink on paper ────────────────────────────────── */
 @media print{
-  :root{--fg:#000;--fg-2:#222;--muted:#555}
+  :root{--fg:#000;--fg-2:#222;--muted:#555;--line:#ccc}
   html{color-scheme:light;background:#fff}
   body{background:#fff;font-size:11pt}
-  .skip,.tank,body::after{display:none!important}
-  .name,.tag,.back,.page-title,.grp h2,.grp li{text-shadow:none}
+  .skip,.tank,body::after,.tag::after,.grp a::after{display:none!important}
+  .name,.tag{text-shadow:none}
   .card{min-height:0;display:block;text-align:left}
+  .name,.page-title{font-size:26pt}
   .wrap{max-width:none;padding:0}
-  .grp{padding:10pt 0;border-top-color:#ccc}
+  .grp{padding:10pt 0}
   .grp li{font-size:12pt}
 }
