@@ -22,7 +22,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2026-12-26b">
+<link rel="stylesheet" href="style.css?v=2026-12-27">
 <script>(function(d){var r=d.documentElement,c=r.classList,go=function(){c.add('go')};c.add('js-reveal');try{if(c.contains('home')){if(sessionStorage.getItem('hy:title'))c.add('seen');sessionStorage.setItem('hy:title','1')}}catch(e){}if(d.fonts&&d.fonts.load)Promise.all(['500 1em "Mona Sans"'].map(function(f){return d.fonts.load(f)})).then(go,go);setTimeout(go,400)})(document)</script>
 </head>
 <body>
@@ -31,95 +31,262 @@
 <div class="wrap">
 <main id="main">
 <h1 class="page-title">Research</h1>
+<p class="lede">Two threads. In AI, how evaluation goes wrong: what a benchmark, a metric, or a decoding setting actually measures, and where a model&rsquo;s ability and its behaviour come apart. In mathematics, exact answers to open problems, most of them in discrete geometry.</p>
+<div class="filter" role="search" hidden>
+  <input type="search" placeholder="Filter papers" spellcheck="false" autocorrect="off" autocapitalize="none" aria-label="Filter papers">
+  <button type="button" class="f-x" aria-label="Clear the filter" hidden>&times;</button>
+  <p class="f-n" aria-live="polite"></p>
+</div>
 
-<section class="grp">
+<section class="probs" id="open-problems">
+  <p class="lede">5 open problems and questions settled, 2 records improved and 1 new discovery, in discrete geometry, graph theory, harmonic analysis and approximation theory. Each row links to its entry below.</p>
+  <!-- the rows are set as grids, so each part of the table says what it is -->
+  <table class="problems" role="table" aria-label="Open problems and new records">
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Problem</th><th scope="col" role="columnheader">Before</th><th scope="col" role="columnheader">Result</th><th scope="col" role="columnheader">Status</th></tr></thead>
+    <tbody role="rowgroup">
+    <tr class="tg" role="row"><th colspan="4" scope="rowgroup" role="rowheader"><span>5 open problems and questions</span> <b>Solved</b></th></tr>
+    <tr role="row"><th scope="row" role="rowheader"><a href="#isosceles-sets">Erd&#337;s&rsquo;s isosceles-set problem, d&nbsp;=&nbsp;9&nbsp;to&nbsp;22</a></th><td role="cell">Posed 1946; known only to d&nbsp;=&nbsp;8 <span class="age">Open 80 years</span></td><td role="cell">iso(d)&nbsp;=&nbsp;(d+1&nbsp;choose&nbsp;2)&nbsp;+&nbsp;1 for d&nbsp;&le;&nbsp;21; iso(22)&nbsp;=&nbsp;276; extremal&nbsp;set&nbsp;unique</td><td role="cell">Sole author &middot; arXiv</td></tr>
+    <tr role="row"><th scope="row" role="rowheader"><a href="#erdos-1131">Erd&#337;s problem #1131 on Lagrange&nbsp;interpolation</a></th><td role="cell">Asked 1994: is min&nbsp;I&nbsp;=&nbsp;2&nbsp;&minus;&nbsp;(1+o(1))/n? <span class="age">Open 32 years</span></td><td role="cell">No. min&nbsp;I&nbsp;=&nbsp;2&nbsp;&minus;&nbsp;(c<sub class="star">*</sub>+o(1))/n with c<sub class="star">*</sub>&nbsp;=&nbsp;&Gamma;(1/4)<sup>4</sup>/(16&pi;<sup>2</sup>)</td><td role="cell">First author &middot; arXiv</td></tr>
+    <tr role="row"><th scope="row" role="rowheader"><a href="#two-distance-d21">Largest two-distance sets, 13&nbsp;&le;&nbsp;d&nbsp;&le;&nbsp;22</a></th><td role="cell">Open</td><td role="cell">g(d)&nbsp;=&nbsp;d(d+1)/2 for d&nbsp;&le;&nbsp;21; g(22)&nbsp;=&nbsp;275; no&nbsp;exhaustive&nbsp;search</td><td role="cell">Team &middot; arXiv</td></tr>
+    <tr role="row"><th scope="row" role="rowheader"><a href="#orchard-15">Orchard-planting problem, 15&nbsp;points</a></th><td role="cell">31 or 32, open since 1974 <span class="age">Open 52 years</span></td><td role="cell">t<sub>3</sub>(15)&nbsp;=&nbsp;31</td><td role="cell">Team &middot; Preprint &middot; JMM 2027</td></tr>
+    <tr role="row"><th scope="row" role="rowheader"><a href="#neumaier">Neumaier graphs with e&nbsp;=&nbsp;s&nbsp;&minus;&nbsp;2</a></th><td role="cell">Question of Abiad, De&nbsp;Boeck and&nbsp;Zeijlemaker</td><td role="cell">&mu; odd forces 4&nbsp;|&nbsp;s</td><td role="cell">Team &middot; Preprint &middot; JMM 2027</td></tr>
+    </tbody>
+    <tbody role="rowgroup">
+    <tr class="tg" role="row"><th colspan="4" scope="rowgroup" role="rowheader"><span>2 improved bounds</span> <b>New record</b></th></tr>
+    <tr role="row"><th scope="row" role="rowheader"><a href="#chowla-half-constant">Chowla&rsquo;s cosine problem, upper&nbsp;bound</a></th><td role="cell">Constant&nbsp;1/<span class="rt">&radic;2</span> since the classical&nbsp;construction</td><td role="cell">Constant&nbsp;1/2</td><td role="cell">Co-first author &middot; arXiv</td></tr>
+    <tr role="row"><th scope="row" role="rowheader"><a href="#almost-equidistant">Almost-equidistant sets</a></th><td role="cell">f(d)&nbsp;&ge;&nbsp;2d&nbsp;+&nbsp;4</td><td role="cell">Beaten at d&nbsp;=&nbsp;10 and every 20&nbsp;&le;&nbsp;d&nbsp;&le;&nbsp;57; f(22)&nbsp;&ge;&nbsp;100</td><td role="cell">Team &middot; Preprint &middot; JMM 2027</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="grp" id="solved">
   <h2>Mathematics <span>Solved</span></h2>
-  <ul>
-    <li id="isosceles-sets"><a href="https://arxiv.org/abs/2611.05421">Isosceles sets and two-distance sets in Euclidean space</a></li>
-    <li id="erdos-1131"><a href="https://arxiv.org/abs/2612.04889">Sharp asymptotics for an extremal problem of Erd&#337;s on Lagrange interpolation</a></li>
-    <li id="two-distance-d21"><a href="https://arxiv.org/abs/2610.40367">Johnson optimality and uniqueness for distance ratio 1:&radic;2</a></li>
-    <li id="orchard-15"><a href="https://doi.org/10.5281/zenodo.23343123">The orchard-planting problem for fifteen points</a></li>
-    <li id="neumaier"><a href="https://doi.org/10.5281/zenodo.23343392">A parity obstruction for Neumaier graphs with e = s &minus; 2</a></li>
+  <ul role="list">
+    <li class="e" id="isosceles-sets">
+      <h3><a href="https://arxiv.org/abs/2611.05421">Isosceles sets and two-distance sets in Euclidean space</a></h3>
+      <p class="st"><b>Solved &middot; Erd&#337;s, 1946</b></p>
+      <p class="by">Sole author&nbsp;&middot;&nbsp;<time datetime="2026-11">November 2026</time></p>
+      <p class="ln"><a href="https://arxiv.org/abs/2611.05421">arXiv:2611.05421</a> <a href="https://doi.org/10.5281/zenodo.22928431">Earlier version, DOI</a></p>
+    </li>
+    <li class="e" id="erdos-1131">
+      <h3><a href="https://arxiv.org/abs/2612.04889">Sharp asymptotics for an extremal problem of Erd&#337;s on Lagrange interpolation</a></h3>
+      <p class="st"><b>Solved &middot; Erd&#337;s problem #1131</b></p>
+      <p class="by">First author, with Karam&nbsp;Gill and Bryan&nbsp;Bu&nbsp;&middot;&nbsp;<time datetime="2026-12">December 2026</time></p>
+      <p class="ln"><a href="https://arxiv.org/abs/2612.04889">arXiv:2612.04889</a></p>
+    </li>
+    <li class="e" id="two-distance-d21">
+      <h3><a href="https://arxiv.org/abs/2610.40367">Johnson optimality and uniqueness for distance ratio 1:<span class="rt">&radic;2</span></a></h3>
+      <p class="st"><b>Solved</b> &middot; Submitted to Discrete Mathematics</p>
+      <p class="by">With Bryan&nbsp;Bu, <span class="nb">Chin-Yen&nbsp;Lee</span>, <span class="nb">Yu-Hang&nbsp;Sheng</span>, <span class="nb">Meng-Tsung&nbsp;Tsai</span> and <span class="nb">Wei-Hsuan&nbsp;Yu</span>&nbsp;&middot;&nbsp;<time datetime="2026-10">October 2026</time></p>
+      <p class="ln"><a href="https://arxiv.org/abs/2610.40367">arXiv:2610.40367</a></p>
+    </li>
+    <li class="e" id="orchard-15">
+      <h3><a href="https://doi.org/10.5281/zenodo.23343122">The orchard-planting problem for fifteen points</a></h3>
+      <p class="st"><b>Solved &middot; Open since 1974</b> &middot; Accepted, JMM&nbsp;2027 (AMS Contributed Paper Session on Combinatorics)</p>
+      <p class="by">With Bryan&nbsp;Zachary&nbsp;Bu and Karam&nbsp;Gill&nbsp;&middot;&nbsp;<time datetime="2026-09">September 2026</time></p>
+      <p class="ln"><a href="https://doi.org/10.5281/zenodo.23343122">DOI</a></p>
+    </li>
+    <li class="e" id="neumaier">
+      <h3><a href="https://doi.org/10.5281/zenodo.23343391">A parity obstruction for Neumaier graphs with e&nbsp;=&nbsp;s&nbsp;&minus;&nbsp;2</a></h3>
+      <p class="st"><b>Answers an open question</b> &middot; Accepted, JMM&nbsp;2027 (AMS Contributed Paper Session on Graph Theory)</p>
+      <p class="by">With Bryan&nbsp;Zachary&nbsp;Bu and Karam&nbsp;Gill&nbsp;&middot;&nbsp;<time datetime="2026-09">September 2026</time></p>
+      <p class="ln"><a href="https://doi.org/10.5281/zenodo.23343391">DOI</a></p>
+    </li>
   </ul>
 </section>
-<section class="grp">
+<section class="grp" id="new-records">
   <h2>Mathematics <span>New records</span></h2>
-  <ul>
-    <li id="chowla-half-constant"><a href="https://arxiv.org/abs/2610.17160">A half-constant upper bound for Chowla&rsquo;s cosine problem</a></li>
-    <li id="almost-equidistant"><a href="https://doi.org/10.5281/zenodo.23661262">Almost-equidistant sets and triangle-free graphs</a></li>
+  <ul role="list">
+    <li class="e" id="chowla-half-constant">
+      <h3><a href="https://arxiv.org/abs/2610.17160">A half-constant upper bound for Chowla&rsquo;s cosine problem</a></h3>
+      <p class="st"><b>New record</b></p>
+      <p class="by">Co-first author, with Bryan&nbsp;Bu, Fayzan&nbsp;Khan, Jeremy&nbsp;Barreto, Atharv&nbsp;Jha, Ishaan&nbsp;Chandupatla and Madhav&nbsp;Nagpal&nbsp;&middot;&nbsp;<time datetime="2026-10">October 2026</time></p>
+      <p class="ln"><a href="https://arxiv.org/abs/2610.17160">arXiv:2610.17160</a></p>
+    </li>
+    <li class="e" id="almost-equidistant">
+      <h3><a href="https://doi.org/10.5281/zenodo.23661262">Almost-equidistant sets and triangle-free graphs</a></h3>
+      <p class="st"><b>New record</b> &middot; Accepted, JMM&nbsp;2027, presented by me (AMS Contributed Paper Session on Graph Theory)</p>
+      <p class="by">With Bryan&nbsp;Zachary&nbsp;Bu and Karam&nbsp;Gill&nbsp;&middot;&nbsp;<time datetime="2026-09">September 2026</time></p>
+      <p class="ln"><a href="https://doi.org/10.5281/zenodo.23661262">DOI</a></p>
+    </li>
   </ul>
 </section>
-<section class="grp">
+<section class="grp" id="new-discoveries">
   <h2>Mathematics <span>New discovery</span></h2>
-  <ul>
-    <li id="four-runners"><a href="https://arxiv.org/abs/2610.40694" title="Barely lonely runners: four to seven speeds and short odd relations">Barely lonely runners</a></li>
+  <ul role="list">
+    <li class="e" id="four-runners">
+      <h3><a href="https://arxiv.org/abs/2610.40694">Barely lonely runners: four to seven speeds and short odd relations</a></h3>
+      <p class="by">First author, with Karam&nbsp;Gill, Rayoon&nbsp;Kim and Bryan&nbsp;Bu&nbsp;&middot;&nbsp;<time datetime="2026-10">October 2026</time></p>
+      <p class="ln"><a href="https://arxiv.org/abs/2610.40694">arXiv:2610.40694</a> <a href="https://doi.org/10.5281/zenodo.23763103">Zenodo</a></p>
+    </li>
   </ul>
 </section>
 <section class="grp">
   <h2>NeurIPS 2026 <span>Creative AI Track</span></h2>
-  <ul>
-    <li id="restored-lines"><a href="https://aiscend-research.github.io/papers/restored-lines.pdf" title="Restored lines: A model finds the poet&#x27;s hardest line breaks and declines to write them">Restored lines</a></li>
-    <li id="dead-ear"><a href="https://aiscend-research.github.io/papers/the-dead-ear.pdf" title="The dead ear: A language model&#x27;s inherited accent is an archive, not an author">The dead ear</a></li>
+  <ul role="list">
+    <li class="e" id="restored-lines">
+      <h3><a href="https://aiscend-research.github.io/papers/restored-lines.pdf">Restored lines: A model finds the poet&rsquo;s hardest line breaks and declines to write them</a></h3>
+      <p class="st"><a href="https://aiscend-research.github.io/papers.html">Accepted</a>, NeurIPS&nbsp;2026 Creative AI Track, <a href="https://openreview.net/group?id=NeurIPS.cc/2026/Creative_AI_Track">95&nbsp;of&nbsp;290+ submissions</a> (under&nbsp;33%), one of 3 by <span class="nb">high-school</span> authors</p>
+      <p class="by">Sole author&nbsp;&middot;&nbsp;<time>2026</time></p>
+      <p class="ln"><a href="https://aiscend-research.github.io/papers/restored-lines.pdf">PDF</a> <a href="https://openreview.net/forum?id=XRjFExVggk">OpenReview</a> <a href="https://github.com/hjyi2027/Restored-Lines">Code</a></p>
+    </li>
+    <li class="e" id="dead-ear">
+      <h3><a href="https://aiscend-research.github.io/papers/the-dead-ear.pdf">The dead ear: A language model&rsquo;s inherited accent is an archive, not an author</a></h3>
+      <p class="st"><a href="https://aiscend-research.github.io/papers.html">Accepted</a>, NeurIPS&nbsp;2026 Creative AI Track, <a href="https://openreview.net/group?id=NeurIPS.cc/2026/Creative_AI_Track">95&nbsp;of&nbsp;290+ submissions</a> (under&nbsp;33%), one of 3 by <span class="nb">high-school</span> authors</p>
+      <p class="by">Sole author&nbsp;&middot;&nbsp;<time>2026</time></p>
+      <p class="ln"><a href="https://aiscend-research.github.io/papers/the-dead-ear.pdf">PDF</a> <a href="https://openreview.net/forum?id=BLL8YXu9ar">OpenReview</a> <a href="https://github.com/hjyi2027/dead-ear-creative">Code</a></p>
+    </li>
   </ul>
 </section>
 <section class="grp">
   <h2>NeurIPS 2026 <span>Workshops</span></h2>
-  <ul>
-    <li id="fno-spectral"><a href="https://aiscend-research.github.io/papers/fno-spectral-diagnostics.pdf" title="When does a Fourier neural operator fail? Spectral diagnostics for low-rank surrogates of reaction-diffusion">When does a Fourier neural operator fail?</a></li>
+  <ul role="list">
+    <li class="e" id="fno-spectral">
+      <h3><a href="https://aiscend-research.github.io/papers/fno-spectral-diagnostics.pdf">When does a Fourier neural operator fail? Spectral diagnostics for low-rank surrogates of reaction-diffusion</a></h3>
+      <p class="st">Accepted to two NeurIPS&nbsp;2026 workshops: <a href="https://openreview.net/forum?id=ternx3BLwG">Representations for the Physical Sciences</a>, and Physical Understanding for <span class="nb">Decision-Making</span> (poster)</p>
+      <p class="by">First author, with David&nbsp;J.&nbsp;Zhang, Wenhao&nbsp;Lu, Jonathan&nbsp;Liu and Spursh&nbsp;Deshpande&nbsp;&middot;&nbsp;<time>2026</time></p>
+      <p class="ln"><a href="https://aiscend-research.github.io/papers/fno-spectral-diagnostics.pdf">PDF</a></p>
+    </li>
   </ul>
 </section>
 <section class="grp">
   <h2>SAC 2027</h2>
-  <ul>
-    <li id="p2-quantile" title="How one outlier pins the P2 streaming quantile estimator: Guard capture, catapults, and slow relaxation">How one outlier pins the P2 streaming quantile estimator</li>
+  <ul role="list">
+    <li class="e" id="p2-quantile">
+      <h3>How one outlier pins the P2 streaming quantile estimator: Guard capture, catapults, and slow relaxation</h3>
+      <p class="st">Accepted as a full paper, ACM Symposium on Applied Computing (SAC&nbsp;2027), Gwangju, April&nbsp;2027</p>
+      <p class="by">With Jeremy&nbsp;Barreto, Sofoklis&nbsp;Chatzizisis, Bryan&nbsp;Bu, Andrew&nbsp;Cai, Tanav&nbsp;Vura and Sai&nbsp;Anand&nbsp;&middot;&nbsp;<time>2026</time></p>
+    </li>
   </ul>
 </section>
 <section class="grp">
   <h2>CVIS 2026</h2>
-  <ul>
-    <li id="retailaction-pose-tracks" title="How much of RetailAction do its pose tracks solve? Metadata baselines and metric checks">How much of RetailAction do its pose tracks solve?</li>
+  <ul role="list">
+    <li class="e" id="retailaction-pose-tracks">
+      <h3>How much of RetailAction do its pose tracks solve? Metadata baselines and metric checks</h3>
+      <p class="st">Accepted for oral presentation, Conference on Vision and Intelligent Systems (CVIS&nbsp;2026), Waterloo, December&nbsp;2026</p>
+      <p class="by">First author, with Daniel&nbsp;Fu&nbsp;&middot;&nbsp;<time>2026</time></p>
+    </li>
   </ul>
 </section>
 <section class="grp">
   <h2>AAAI 2027 <span>Workshops and bridges</span></h2>
-  <ul>
-    <li id="who-wrote-reference" title="Who wrote the reference? Writer identity outscores musical content in MusicCaps captioning metrics">Who wrote the reference?</li>
-    <li id="scored-secure" title="Scored secure, acted for the attacker: Rescoring the released AgentDojo runs">Scored secure, acted for the attacker</li>
-    <li id="group-aware-consensus" title="Group-aware consensus without the groups: Auditing how a publicly sourced AI constitution was selected">Group-aware consensus without the groups</li>
-    <li id="worst-case-noise-floor">Worst-case continual-learning metrics have a noise floor</li>
-    <li id="who-gets-treated"><a href="https://openreview.net/forum?id=SkmlWeuf63" title="Who gets treated at test time? A policy bug in the tumor-growth benchmark for counterfactual treatment-response forecasting">Who gets treated at test time?</a></li>
-    <li id="failed-conversation" title="What a failed conversation leaves behind: Wrong and locked records in released τ²-bench runs">What a failed conversation leaves behind</li>
-    <li id="co-drift">Accumulated evidence creates spurious causal edges when mechanisms co-drift</li>
-    <li id="which-accusation" title="Which accusation sticks? The referent of a moral charge predicts how consumers neutralize it">Which accusation sticks?</li>
-    <li id="who-said-it" title="Who said it? Speaker fields leak labels and tie verdicts to party in political fact-checking benchmarks">Who said it?</li>
-    <li id="same-email" title="Same email, different verdict: Verbatim resubmission in an adaptive prompt-injection challenge">Same email, different verdict</li>
-    <li id="one-way-to-end-a-loss" title="One way to end a loss: Post-training collapses how a language model ends poems of loss">One way to end a loss</li>
-    <li id="lost-before-attack" title="Lost before any attack: Auditing the invisible watermark shipped with SDXL and FLUX.1">Lost before any attack</li>
-    <li id="counting-ink"><a href="https://openreview.net/forum?id=VqlOVYRpuT" title="Counting ink: Data-quality baselines for an autism eye-tracking screening benchmark">Counting ink</a></li>
+  <ul role="list">
+    <li class="e" id="who-wrote-reference">
+      <h3>Who wrote the reference? Writer identity outscores musical content in MusicCaps captioning metrics</h3>
+      <p class="st">Accepted, AAAI&nbsp;2027 EAIM workshop</p>
+      <p class="by">First author, with Daniel&nbsp;Fu and Bryan&nbsp;Bu&nbsp;&middot;&nbsp;<time>2026</time></p>
+    </li>
+    <li class="e" id="scored-secure">
+      <h3>Scored secure, acted for the attacker: Rescoring the released AgentDojo runs</h3>
+      <p class="st">Accepted, AAAI&nbsp;2027 SAFE workshop</p>
+      <p class="by">First author, with Daniel&nbsp;Fu, Bryan&nbsp;Bu and June&nbsp;Young&nbsp;Kim&nbsp;&middot;&nbsp;<time>2026</time></p>
+    </li>
+    <li class="e" id="group-aware-consensus">
+      <h3>Group-aware consensus without the groups: Auditing how a publicly sourced AI constitution was selected</h3>
+      <p class="st">Accepted for a short talk, AAAI&nbsp;2027 SC4AI workshop</p>
+      <p class="by">First author, with Bryan&nbsp;Bu, Daniel&nbsp;Fu and Andrew&nbsp;Cai&nbsp;&middot;&nbsp;<time>2026</time></p>
+    </li>
+    <li class="e" id="worst-case-noise-floor">
+      <h3>Worst-case continual-learning metrics have a noise floor</h3>
+      <p class="st">Accepted for archival publication, AAAI&nbsp;2027 NeuroAI workshop</p>
+      <p class="by">First author, with Bryan&nbsp;Bu and Daniel&nbsp;Fu&nbsp;&middot;&nbsp;<time>2026</time></p>
+    </li>
+    <li class="e" id="who-gets-treated">
+      <h3><a href="https://openreview.net/forum?id=SkmlWeuf63">Who gets treated at test time? A policy bug in the tumor-growth benchmark for counterfactual treatment-response forecasting</a></h3>
+      <p class="st">Accepted, AAAI&nbsp;2027 MedWM workshop</p>
+      <p class="by">First author, with Daniel&nbsp;Fu, Bryan&nbsp;Bu, Stefan&nbsp;Pappas, Haoyu&nbsp;Zhang and Andrew&nbsp;Cai&nbsp;&middot;&nbsp;<time>2026</time></p>
+      <p class="ln"><a href="https://openreview.net/forum?id=SkmlWeuf63">OpenReview</a></p>
+    </li>
+    <li class="e" id="failed-conversation">
+      <h3>What a failed conversation leaves behind: Wrong and locked records in released &tau;&sup2;-bench runs</h3>
+      <p class="st">Accepted, AAAI&nbsp;2027 Bench2Evidence bridge</p>
+      <p class="by">First author, with Bryan&nbsp;Bu, Daniel&nbsp;Fu and Lucas&nbsp;Guo&nbsp;&middot;&nbsp;<time>2026</time></p>
+    </li>
+    <li class="e" id="co-drift">
+      <h3>Accumulated evidence creates spurious causal edges when mechanisms co-drift</h3>
+      <p class="st">Accepted, AAAI&nbsp;2027 Continual Causality bridge</p>
+      <p class="by">First author, with Bryan&nbsp;Bu and Daniel&nbsp;Fu&nbsp;&middot;&nbsp;<time>2026</time></p>
+    </li>
+    <li class="e" id="which-accusation">
+      <h3>Which accusation sticks? The referent of a moral charge predicts how consumers neutralize it</h3>
+      <p class="st">Accepted for a non-archival presentation, AAAI&nbsp;2027 Cog2Soc bridge</p>
+      <p class="by">First author, with Bryan&nbsp;Bu and Daniel&nbsp;Fu&nbsp;&middot;&nbsp;<time>2026</time></p>
+    </li>
+    <li class="e" id="who-said-it">
+      <h3>Who said it? Speaker fields leak labels and tie verdicts to party in political fact-checking benchmarks</h3>
+      <p class="st">Accepted for a poster, AAAI&nbsp;2027 BRAID bridge</p>
+      <p class="by">First author, with Daniel&nbsp;Fu&nbsp;&middot;&nbsp;<time>2026</time></p>
+    </li>
+    <li class="e" id="same-email">
+      <h3>Same email, different verdict: Verbatim resubmission in an adaptive prompt-injection challenge</h3>
+      <p class="st">Accepted, AAAI&nbsp;2027 LAUT workshop</p>
+      <p class="by">First author, with Bryan&nbsp;Bu and Daniel&nbsp;Fu&nbsp;&middot;&nbsp;<time>2026</time></p>
+    </li>
+    <li class="e" id="one-way-to-end-a-loss">
+      <h3>One way to end a loss: <span class="nb">Post-training</span> collapses how a language model ends poems of loss</h3>
+      <p class="st">Accepted for a poster, AAAI&nbsp;2027 HPAI bridge</p>
+      <p class="by">First author, with Bryan&nbsp;Bu and Daniel&nbsp;Fu&nbsp;&middot;&nbsp;<time>2026</time></p>
+    </li>
+    <li class="e" id="lost-before-attack">
+      <h3>Lost before any attack: Auditing the invisible watermark shipped with SDXL and FLUX.1</h3>
+      <p class="st">Accepted, AAAI&nbsp;2027 DiMiGenAIS workshop</p>
+      <p class="by">First author, with Bryan&nbsp;Bu and Daniel&nbsp;Fu&nbsp;&middot;&nbsp;<time>2026</time></p>
+    </li>
+    <li class="e" id="counting-ink">
+      <h3><a href="https://openreview.net/forum?id=VqlOVYRpuT">Counting ink: Data-quality baselines for an autism <span class="nb">eye-tracking</span> screening benchmark</a></h3>
+      <p class="st">Accepted for a poster, AAAI&nbsp;2027 AIMedHealth bridge</p>
+      <p class="by">First author, with Daniel&nbsp;Fu&nbsp;&middot;&nbsp;<time>2026</time></p>
+      <p class="ln"><a href="https://openreview.net/forum?id=VqlOVYRpuT">OpenReview</a></p>
+    </li>
   </ul>
 </section>
 <section class="grp">
   <h2>WSDM 2027 <span>Workshop</span></h2>
-  <ul>
-    <li id="retries-repeat-mistakes" title="When retries repeat mistakes: Verification and rollback for small-model agents">When retries repeat mistakes</li>
+  <ul role="list">
+    <li class="e" id="retries-repeat-mistakes">
+      <h3>When retries repeat mistakes: Verification and rollback for small-model agents</h3>
+      <p class="st">Accepted, Context4Agents workshop at WSDM&nbsp;2027</p>
+      <p class="by">First author, with Daniel&nbsp;Fu&nbsp;&middot;&nbsp;<time>2026</time></p>
+    </li>
   </ul>
 </section>
 <section class="grp">
   <h2>WACV 2027 <span>Workshops</span></h2>
-  <ul>
-    <li id="sharper-not-closer"><a href="https://aiscend-research.github.io/papers/sharper-is-not-closer.pdf" title="Sharper is not closer: What no-reference metrics reward in anime restoration">Sharper is not closer</a></li>
-    <li id="one-in-how-many"><a href="https://aiscend-research.github.io/papers/one-in-how-many.pdf" title="One in how many? False alert rates of live facial recognition in London, from controlled test to routine use">One in how many?</a></li>
-    <li id="synergy-noise-floors"><a href="https://aiscend-research.github.io/papers/synergy-noise-floors.pdf" title="Is the synergy above the noise? Noise floors for understanding-generation claims in unified multimodal models">Is the synergy above the noise?</a></li>
+  <ul role="list">
+    <li class="e" id="sharper-not-closer">
+      <h3><a href="https://aiscend-research.github.io/papers/sharper-is-not-closer.pdf">Sharper is not closer: What no-reference metrics reward in anime restoration</a></h3>
+      <p class="st">Accepted for oral presentation and the workshop proceedings, WACV&nbsp;2027 AINIME workshop</p>
+      <p class="by">With Bryan&nbsp;Bu, June&nbsp;Young&nbsp;Kim and Raiyan&nbsp;Mazhar&nbsp;&middot;&nbsp;<time>2026</time></p>
+      <p class="ln"><a href="https://aiscend-research.github.io/papers/sharper-is-not-closer.pdf">PDF</a></p>
+    </li>
+    <li class="e" id="one-in-how-many">
+      <h3><a href="https://aiscend-research.github.io/papers/one-in-how-many.pdf">One in how many? False alert rates of live facial recognition in London, from controlled test to routine use</a></h3>
+      <p class="st">Accepted for oral and poster presentation and the workshop proceedings, WACV&nbsp;2027 RWS workshop</p>
+      <p class="by">First author, with Bryan&nbsp;Bu, June&nbsp;Young&nbsp;Kim and Raiyan&nbsp;Mazhar&nbsp;&middot;&nbsp;<time>2026</time></p>
+      <p class="ln"><a href="https://aiscend-research.github.io/papers/one-in-how-many.pdf">PDF</a></p>
+    </li>
+    <li class="e" id="synergy-noise-floors">
+      <h3><a href="https://aiscend-research.github.io/papers/synergy-noise-floors.pdf">Is the synergy above the noise? Noise floors for <span class="nb">understanding-generation</span> claims in unified multimodal models</a></h3>
+      <p class="st">Accepted for the workshop proceedings, WACV&nbsp;2027 UniMUG workshop</p>
+      <p class="by">First author, with Bryan&nbsp;Bu, June&nbsp;Young&nbsp;Kim and Raiyan&nbsp;Mazhar&nbsp;&middot;&nbsp;<time>2026</time></p>
+      <p class="ln"><a href="https://aiscend-research.github.io/papers/synergy-noise-floors.pdf">PDF</a></p>
+    </li>
   </ul>
 </section>
 <section class="grp">
   <h2>ReScience C <span>In review</span></h2>
-  <ul>
-    <li id="litefno"><a href="https://doi.org/10.5281/zenodo.23195718" title="[Re] Reimplementing LiteFNO with a CNN control: An inconclusive test of Fourier inductive bias at low resolution">[Re] Reimplementing LiteFNO with a CNN control</a></li>
+  <ul role="list">
+    <li class="e" id="litefno">
+      <h3><a href="https://doi.org/10.5281/zenodo.23195718">[Re] Reimplementing LiteFNO with a CNN control: An inconclusive test of Fourier inductive bias at low resolution</a></h3>
+      <p class="st">Under open review at ReScience C</p>
+      <p class="by">With Jacob&nbsp;Goldstein, Kristen&nbsp;Zhou, Wenhao&nbsp;Lu, David&nbsp;J.&nbsp;Zhang, Spursh&nbsp;Deshpande and Jayvant&nbsp;Rajesh&nbsp;&middot;&nbsp;<time>2026</time></p>
+      <p class="ln"><a href="https://github.com/ReScience/submissions/issues/111">Review thread</a> <a href="https://doi.org/10.5281/zenodo.23195718">DOI</a> <a href="https://github.com/hjyi2027/litefno-repro">Code</a></p>
+    </li>
   </ul>
 </section>
 </main>
 </div>
-<script src="site.js?v=2026-12-26b" defer></script>
+<script src="site.js?v=2026-12-27" defer></script>
 </body>
 </html>

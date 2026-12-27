@@ -3,7 +3,7 @@
 /* ── tokens ─────────────────────────────────────────────── */
 :root{
   /* deep tank water and cool white type, in one face */
-  --base:#05090c;--fg:#f3f6f5;--fg-2:rgba(243,246,245,.7);--muted:rgba(243,246,245,.46);--line:rgba(243,246,245,.11);
+  --base:#05090c;--fg:#f3f6f5;--fg-2:rgba(243,246,245,.7);--fg-3:rgba(243,246,245,.6);--muted:rgba(243,246,245,.46);--line:rgba(243,246,245,.11);
   --font:"Mona Sans","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
   --maxw:1080px;--gutter:clamp(22px,4vw,48px);
   --ease-out:cubic-bezier(.16,1,.3,1);
@@ -24,7 +24,8 @@ body{
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;
 }
 h1,h2{font-weight:500}
-a{color:inherit;text-decoration:none}
+/* a link reached by keyboard at the edge of the window is scrolled far enough in to show its ring */
+a{color:inherit;text-decoration:none;scroll-margin-block:14px}
 ::selection{background:var(--fg);color:var(--base)}
 :focus-visible{outline:2px solid var(--fg-2);outline-offset:5px;border-radius:6px}
 /* cross-page transitions: a dissolve through black (no js; browsers without support ignore) */
@@ -35,16 +36,18 @@ a{color:inherit;text-decoration:none}
 @keyframes vt-out{to{opacity:0}}
 @keyframes vt-in{from{opacity:0}}
 /* skip link: visible only when focused */
-.skip{position:absolute;left:12px;top:-56px;padding:10px 16px;border-radius:999px;background:var(--fg);color:var(--base);font-size:14px;font-weight:500;z-index:30;transition:top 160ms var(--ease-out)}
-.skip:focus{top:12px}
+.skip{position:absolute;left:12px;top:-56px;padding:10px 16px;border-radius:6px;background:var(--fg);color:var(--base);font-size:14px;font-weight:500;z-index:30;transition:top 160ms var(--ease-out)}
+.skip:focus{top:12px;outline-offset:-2px}
 /* ── the tank: the water behind every page (site.js) ───────────── */
 /* one sheet the size of the window, drawn by the script. until it is ready, and
    on a page without script or webgl, the body keeps the water's colours. */
 .tank{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1800ms var(--ease-film)}
 .tanked .tank{opacity:1}
 .tank canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* behind a page of reading the water steps back, so the list stays easy to read */
-.inner .tank::after{content:"";position:absolute;inset:0;background:rgba(3,10,13,.44)}
+/* behind a page of reading the water steps back: at the top far enough for the smallest type
+   to be read across the shaft of light, and further toward the foot of the window, where the
+   sand lies and the light on it is the brightest thing in the tank */
+.inner .tank::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(3,10,13,.56) 20%,rgba(3,10,13,.6) 60%,rgba(3,10,13,.7))}
 .top,main,.wrap{position:relative;z-index:1}
 /* ── home: the name, large, and one way on ──────────────── */
 .card{min-height:100svh;padding:0 var(--gutter) 5svh;display:grid;place-content:center;justify-items:center;row-gap:clamp(18px,2.2vw,28px);text-align:center}
@@ -64,41 +67,141 @@ a{color:inherit;text-decoration:none}
 .top{max-width:var(--maxw);margin:0 auto;padding:26px var(--gutter) 0}
 .back{display:inline-block;padding:8px 0;font-size:17px;line-height:1;font-weight:600;letter-spacing:-.025em;transition:opacity 200ms var(--ease-film)}
 .back:is(:hover,:focus-visible){opacity:.7}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:clamp(56px,9vw,116px) var(--gutter) clamp(88px,12vw,160px)}
-.page-title{margin:0;font-size:clamp(44px,3.4vw + 30px,88px);line-height:1;letter-spacing:-.045em}
-/* the research index: where a paper appeared on the left, what it is called on the right.
-   the venue stays in view beside a long group while its titles scroll past. */
-.grp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,11fr);column-gap:clamp(24px,5vw,72px);
-  padding:24px 0 30px;border-top:1px solid var(--line)}
-.page-title + .grp{margin-top:clamp(40px,6vw,84px)}
+/* the page is ruled like a ledger, in two columns: a narrow one for where, a wide one for what */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:clamp(56px,9vw,116px) var(--gutter) clamp(88px,12vw,160px);
+  --cols:minmax(0,4fr) minmax(0,11fr);--gap:clamp(24px,5vw,72px)}
+/* the space the R carries on its left is taken back, so its stem stands on the text's edge */
+.page-title{margin:0 0 0 -.06em;font-size:clamp(44px,3.4vw + 30px,88px);line-height:1;letter-spacing:-.045em}
+[hidden]{display:none!important}
+/* two sentences under the title */
+.lede{max-width:60ch;margin:clamp(22px,2.6vw,36px) 0 0;font-size:clamp(17px,1.35vw,19px);line-height:1.5;letter-spacing:-.012em;color:var(--fg-2);text-wrap:pretty}
+/* the filter: the first row of the ledger. how many entries are left stands where a venue
+   stands, and the words typed stand where the titles do. its lower line lights while it is typed on. */
+.filter{position:relative;display:grid;grid-template-columns:var(--cols);column-gap:var(--gap);align-items:baseline;margin-top:clamp(34px,4.4vw,60px);
+  border-block:1px solid var(--line);transition:border-color 200ms var(--ease-film)}
+.filter:focus-within{border-bottom-color:var(--fg)}
+.filter input{grid-area:1/2;min-width:0;width:100%;padding:15px 40px 16px 0;border:0;border-radius:0;background:none;color:var(--fg);
+  font:inherit;font-size:clamp(17px,1.35vw,19px);line-height:1.4;letter-spacing:-.012em;outline:0;-webkit-appearance:none;appearance:none}
+.filter input::placeholder{color:var(--fg-3);opacity:1}
+.filter input::-webkit-search-cancel-button,.filter input::-webkit-search-decoration{-webkit-appearance:none}
+.f-n{grid-area:1/1;margin:0;font-size:14.5px;line-height:1.45;letter-spacing:-.006em;color:var(--fg-2)}
+/* a small cross at the end of the line empties it. it is there only while something is typed */
+.f-x{position:absolute;inset:0 -14px 0 auto;width:44px;height:44px;margin-block:auto;padding:0;border:0;background:none;color:var(--fg-3);
+  font:inherit;font-size:22px;line-height:1;cursor:pointer;transition:color 200ms var(--ease-film)}
+.f-x:is(:hover,:focus-visible){color:var(--fg)}
+.f-x:focus-visible{outline-offset:-8px;border-radius:14px}
+/* the line is written into the page hidden and shown by the script. where script is on its
+   place is kept from the start, so the list below does not jump when it arrives */
+html.js-reveal .filter[hidden]{display:grid!important;visibility:hidden}
+::highlight(find){background-color:rgba(243,246,245,.22);color:var(--fg)}
+/* while it filters, the table steps aside and the first group left takes the field's line as its top */
+.filtering .probs{display:none}
+.filtering .grp{border-top-color:transparent}
+.filtering .grp:not([hidden]) ~ .grp:not([hidden]){border-top-color:var(--line)}
+/* with nothing left under it, the count is all there is to read, so it is set in full white */
+.filtering:not(:has(.grp:not([hidden]))) .f-n{color:var(--fg)}
+/* the open problems at a glance: what was asked, what was known, what is now proved.
+   the table keeps the page's two columns. a problem stands where a venue stands, with who
+   proved it and where under it; what was known and what is proved share the papers' column. */
+.probs{padding:clamp(40px,5vw,64px) 0 clamp(44px,6vw,84px)}
+/* over the table, a caption in the table's own size */
+.probs .lede{max-width:78ch;margin-top:0;font-size:14.5px;letter-spacing:-.006em;text-wrap:balance}
+.problems,.problems thead,.problems tbody{display:block}
+.problems{margin-top:clamp(24px,2.8vw,36px);font-size:14.5px;line-height:1.45;letter-spacing:-.006em;color:var(--fg-2);
+  /* the first column is the list's venue column: 4 of the 15 parts in --cols, and its gap */
+  --rows:calc((100% - var(--gap))*4/15 + var(--gap)) minmax(0,5fr) minmax(0,7fr)}
+.problems tr{position:relative;display:grid;grid-template-columns:var(--rows);grid-template-rows:auto 1fr;align-items:baseline;padding:15px 0 17px;border-top:1px solid var(--line)}
+.problems th,.problems td{display:block;padding:0;text-align:left;font-weight:400}
+.problems :is(th,td):nth-child(1){grid-area:1/1;padding-right:var(--gap)}
+.problems :is(th,td):nth-child(2){grid-area:1/2/span 2;padding-right:32px}
+.problems :is(th,td):nth-child(3){grid-area:1/3/span 2}
+.problems :is(th,td):nth-child(4){grid-area:2/1;padding-right:var(--gap)}
+.problems thead tr{padding:0 0 12px;border-top:0;color:var(--fg-3)}
+/* the status sits under each problem's name, so across a wide page its column name is
+   left for a screen reader and not drawn */
+@media (min-width:761px){.problems thead th:nth-child(4){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
+/* a row that names a group: how many, and under the results what became of them */
+.problems .tg{padding-top:26px}
+.problems .tg th{grid-area:1/1/auto/-1;display:grid;grid-template-columns:var(--rows);padding:0;font-weight:500}
+.problems .tg span{grid-column:1/3}
+.problems b{font-weight:500;color:var(--fg)}
+.problems tbody a{font-weight:500;color:var(--fg);text-decoration-thickness:1px;text-underline-offset:3px}
+/* the whole row is the link. a screen that is touched has no hover to leave behind */
+.problems tbody a::after{content:"";position:absolute;inset:0}
+.problems tbody a:focus-visible{text-decoration-line:underline}
+@media (hover:hover){.problems tbody a:hover{text-decoration-line:underline}}
+/* what is now proved is the one loud thing in a row */
+.problems td:nth-child(3){font-size:clamp(17px,1.35vw,19px);line-height:1.4;letter-spacing:-.012em;color:var(--fg);text-wrap:balance}
+.problems td:nth-child(4){margin-top:2px;color:var(--fg-3);white-space:nowrap}
+.age{display:block;white-space:nowrap}
+/* raised and lowered letters, kept from pushing their lines apart. a star is drawn small
+   and high to begin with, so under a letter it keeps its size and is only let down */
+.problems :is(sub,sup){font-size:.72em;line-height:0}
+.problems .star{font-size:1em;vertical-align:-.36em}
+/* the index: where a paper appeared on the left, the papers on the right.
+   the venue stays in view beside a long group while its entries scroll past. */
+.grp{display:grid;grid-template-columns:var(--cols);column-gap:var(--gap);padding:24px 0 34px;border-top:1px solid var(--line)}
 .grp h2{position:sticky;top:26px;align-self:start;margin:.22em 0 0;font-size:14.5px;line-height:1.45;letter-spacing:-.006em;color:var(--fg-2)}
-.grp h2 span{display:block;font-weight:400;color:var(--muted)}
-.grp ul{list-style:none;margin:0;padding:0}
-.grp li{font-size:clamp(17px,1.35vw,19px);line-height:1.4;letter-spacing:-.012em;text-wrap:balance}
-.grp li + li{margin-top:.5em}
-/* a title with a public copy is a link. its arrow is tied to the last word by a
-   no-break space, so it can never fall onto a line of its own. */
-.grp a{padding:.25em 0}
-.grp a::after{content:"\00a0";padding-left:.86em;opacity:.5;background:var(--arrow-out) calc(100% - 2px) 58%/.72em .72em no-repeat;
+/* on its own line, but not as a block: Safari would then not tint the venue's name when it is filtered for */
+.grp h2 span{display:inline-block;width:100%;font-weight:400;color:var(--fg-3)}
+.grp ul{display:grid;row-gap:32px;list-style:none;margin:0;padding:0}
+/* one entry: the title, and a short record under it. what became of the paper is read first,
+   who wrote it second, and the date closes that line. */
+.e{scroll-margin-top:22px}
+/* arriving at an entry by its address, its group fades in without rising: the browser measures where to
+   stop while the group is still on its way up, and would land 14px too far down */
+.grp:has(:target){transform:none!important}
+.e h3{position:relative;margin:0;font-size:clamp(17px,1.35vw,19px);line-height:1.4;letter-spacing:-.012em;font-weight:400;text-wrap:balance}
+.e p{margin:3px 0 0;font-size:14.5px;line-height:1.5;letter-spacing:-.006em;color:var(--fg-2);text-wrap:balance}
+.e h3 + p{margin-top:6px}
+.st b{font-weight:500;color:var(--fg)}
+.st a{text-decoration:underline;text-decoration-color:var(--muted);text-decoration-thickness:1px;text-underline-offset:3px;
+  transition:color 200ms var(--ease-film),text-decoration-color 200ms var(--ease-film)}
+.st a:is(:hover,:focus-visible){color:var(--fg);text-decoration-color:currentColor}
+.e .by{color:var(--fg-3)}
+/* a name and a date are each kept on one line, and so is a hyphenated word in .nb */
+.e time,.nb{white-space:nowrap}
+/* the root sign's hook would touch a colon or a slash before it */
+.rt{margin-left:.09em}
+.ln{display:flex;flex-wrap:wrap;gap:0 20px}
+.e .ln{margin-bottom:-.25em}
+/* a title with a public copy is a link, and so is each place to read it. the arrow is
+   tied to the last word by a no-break space, so it can never fall onto a line of its own. */
+.e h3 a,.ln a{padding:.25em 0}
+.ln a{transition:color 200ms var(--ease-film)}
+.ln a:is(:hover,:focus-visible){color:var(--fg)}
+.e h3 a::after,.ln a::after{content:"\00a0";padding-left:.86em;opacity:.5;background:var(--arrow-out) calc(100% - 2px) 58%/.72em .72em no-repeat;
   transition:opacity 200ms var(--ease-film),background-position 360ms var(--ease-out)}
-.grp a:is(:hover,:focus-visible)::after{opacity:1;background-position:100% calc(58% - 2px)}
+.e h3 a:is(:hover,:focus-visible)::after,.ln a:is(:hover,:focus-visible)::after{opacity:1;background-position:100% calc(58% - 2px)}
+.inner :focus-visible{outline-color:var(--fg)}
+.ln a:focus-visible,.problems a:focus-visible{outline-offset:3px}
+.st a:focus-visible{outline-offset:1px}
+/* the ring goes round the words, not round the room they are given for a pointer or a thumb */
+.e h3 a:focus-visible{padding-block:0}
+.ln a:focus-visible{padding-block:0;margin-block:.25em}
+/* the entry a row of the table sends you to: the onward arrow waits beside its title */
+.e:target h3::before{content:"";position:absolute;left:-1.55em;top:.34em;width:.72em;height:.72em;background:var(--fg);
+  -webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat}
 /* ── the opening, and the grain ─────────────────────────── */
 /* the page holds on the water until the face is in (the inline script in <head>
    sets .go, 400 ms at the latest), then the type comes up out of soft focus.
    the hidden state is gated on .js-reveal, so nothing is hidden without js. */
 @keyframes rise{from{opacity:0;transform:translateY(14px);filter:blur(8px)}}
 @keyframes fade-in{from{opacity:0}}
+@keyframes point{from{opacity:0;transform:translateX(-10px)}}
 @media (prefers-reduced-motion:no-preference){
-  html.js-reveal.home:not(.go) :is(.name,.tag),html.js-reveal.inner:not(.go) :is(.page-title,.grp){opacity:0}
+  html.js-reveal.home:not(.go) :is(.name,.tag),html.js-reveal.inner:not(.go) :is(.page-title,main > .lede,.filter,.probs,.grp){opacity:0}
   /* first visit in a session: the name rises, then the link; later, one short dissolve */
   html.go.home:not(.seen) .name{animation:rise 1200ms var(--ease-out) 350ms backwards}
   html.go.home:not(.seen) .tag{animation:rise 1000ms var(--ease-out) 800ms backwards}
   html.go.home.seen :is(.name,.tag){animation:fade-in 500ms var(--ease-film) backwards}
   html.go.inner .page-title{animation:rise 800ms var(--ease-out) 60ms backwards}
-  html.go.inner .grp{animation:rise 800ms var(--ease-out) 340ms backwards}
-  html.go.inner .grp:nth-of-type(1){animation-delay:160ms}
-  html.go.inner .grp:nth-of-type(2){animation-delay:220ms}
-  html.go.inner .grp:nth-of-type(3){animation-delay:280ms}
+  html.go.inner :is(main > .lede,.filter){animation:rise 800ms var(--ease-out) 140ms backwards}
+  html.go.inner :is(.probs,.grp){animation:rise 800ms var(--ease-out) 240ms backwards}
+  /* once the filter has been used, what it brings back is simply there: it does not rise again */
+  html.go.inner .used :is(.probs,.grp){animation:none}
+  /* arriving from the table, the arrow comes in toward the title it points at */
+  .e:target h3::before{animation:point 700ms var(--ease-out) 160ms backwards}
 }
 /* grain: one fixed sheet of fine noise over everything, quiet enough to miss.
    it keeps the soft light of the water from banding. */
@@ -107,30 +210,74 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
 /* ── small screens ──────────────────────────────────────── */
 @media (max-width:760px){
   .top{padding-top:20px}
-  .grp{grid-template-columns:1fr;row-gap:12px;padding:22px 0 26px}
+  /* one column. the count moves to the end of the line that is typed on */
+  .filter{grid-template-columns:minmax(0,1fr) auto auto;column-gap:0}
+  .filter input{grid-area:1/1;padding-right:0}
+  .f-n{grid-area:1/2;margin-left:18px}
+  .f-x{position:static;grid-area:1/3;align-self:center;width:40px;margin:0 -13px 0 2px}
+  .grp{grid-template-columns:1fr;row-gap:12px;padding:22px 0 30px}
   .grp h2{position:static;margin:0}
   .grp h2 span{display:inline}
   .grp h2 span::before{content:"\00b7\00a0"}
+  /* the table reads down instead of across: each problem is a short record, its lines
+     in the order the column names give */
+  .problems tr{display:block}
+  /* :nth-child(n) matches every cell; it is here only to outrank the four column rules above */
+  .problems :is(th,td):nth-child(n){padding-right:0}
+  .problems thead th{display:inline}
+  .problems thead th + th::before{content:" \00b7\00a0"}
+  .problems .tg th{display:flex;flex-wrap:wrap;justify-content:space-between;column-gap:12px}
+  .problems :is(th,td) + td{margin-top:5px}
+  .problems td:nth-child(3){margin-bottom:6px}
+  /* links a thumb can find: the lines stay where they are, only the room round them grows */
+  .back{margin:-4px 0;padding:12px 0}
+  .e p{text-wrap:pretty}
+  .e h3 a{padding:.5em 0 .3em}
+  .e .ln{margin:-5px 0 -11px}
+  .ln a{padding:11px 0}
+  .ln a:focus-visible{margin-block:11px}
+  /* no margin wide enough for the arrow here, so it leads the title */
+  .e:target h3::before{position:static;display:inline-block;margin-right:.42em;vertical-align:-.04em}
 }
 /* ── preferences ────────────────────────────────────────── */
 @media (prefers-reduced-motion:reduce){
-  .tank,.tag,.tag::after,.back,.grp a::after{transition:none}
+  .tank,.tag,.tag::after,.back,.filter,.f-x,.st a,.ln a,.e h3 a::after,.ln a::after{transition:none}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
 @media (forced-colors:active){
   body::after{display:none}
   .tag::after{forced-color-adjust:none;background:LinkText}
+  /* a reader who has chosen their own colours gets the list on a plain page */
+  .inner body{background:Canvas}
+  .inner .tank{display:none}
+  .filter input:focus-visible{outline:2px solid Highlight;outline-offset:4px}
+  ::highlight(find){background-color:Highlight;color:HighlightText}
+  .e h3 a::after,.ln a::after{forced-color-adjust:none;opacity:1;background:LinkText;-webkit-mask:var(--arrow-out) calc(100% - 2px) 58%/.72em .72em no-repeat;mask:var(--arrow-out) calc(100% - 2px) 58%/.72em .72em no-repeat}
+  .e:target h3::before{forced-color-adjust:none;background:CanvasText}
 }
 /* ── print: ink on paper ────────────────────────────────── */
 @media print{
-  :root{--fg:#000;--fg-2:#222;--muted:#555;--line:#ccc}
+  :root{--fg:#000;--fg-2:#222;--fg-3:#333;--muted:#555;--line:#ccc}
   html{color-scheme:light;background:#fff}
   body{background:#fff;font-size:11pt}
-  .skip,.tank,body::after,.tag::after,.grp a::after{display:none!important}
+  .skip,.tank,body::after,.tag::after,.e h3 a::after,.e:target h3::before,.filter{display:none!important}
+  /* paper can be laid out while the opening still holds the type back */
+  .name,.tag,.page-title,.lede,.probs,.grp{opacity:1!important;transform:none!important;filter:none!important}
   .name,.tag{text-shadow:none}
   .card{min-height:0;display:block;text-align:left}
   .name,.page-title{font-size:26pt}
-  .wrap{max-width:none;padding:0}
-  .grp{padding:10pt 0}
-  .grp li{font-size:12pt}
+  .top,.wrap{max-width:none;padding:0}
+  .probs{padding:14pt 0}
+  .grp{padding:10pt 0 0;margin-bottom:10pt}
+  .grp h2{break-after:avoid}
+  .grp ul{row-gap:9pt}
+  .e,.problems tr{break-inside:avoid}
+  .e h3{position:static;font-size:12pt}
+  .st a{text-decoration:none}
+  .e p,.problems{font-size:9.5pt}
+  .problems td:nth-child(3){font-size:11pt}
+  /* paper cannot follow a link, so each place to read a paper is printed out in full */
+  .e .ln{display:block;margin:1pt 0 0}
+  .ln a{display:block;padding:0}
+  .ln a::after{content:" " attr(href);padding:0;background:none;opacity:1;color:var(--muted)}
 }

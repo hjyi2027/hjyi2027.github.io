@@ -1,6 +1,92 @@
-// hyunjun yi — the tank: water, light and fish behind every page. it is optional:
-// the pages read the same with it switched off.
-//
+// hyunjun yi — one script in two parts: the filter on the research page, then the
+// tank behind every page. both are optional: the pages read the same without them.
+
+// ── 1. research: the filter ─────────────────────────────────────────────────
+// one line that narrows the list as you type. it is written in the page, hidden,
+// and shown only once this runs, so a reader without script gets the whole list.
+// should it ever fail, the error is put off until the tank below has started.
+try { (function () {
+  var main = document.getElementById('main'), box = document.querySelector('.filter');
+  if (!main || !box) return;
+  var input = box.querySelector('input'), note = box.querySelector('.f-n'), wipe = box.querySelector('.f-x');
+  var items = Array.prototype.slice.call(main.querySelectorAll('.e[id]'));
+  var groups = Array.prototype.slice.call(main.querySelectorAll('.grp'));
+  if (!input || !note || !items.length) return;
+  // letters are compared without case or accents, and a curled apostrophe is the same as a
+  // straight one, so "erdos" finds Erdős and "chowla's" finds Chowla’s. the folded text
+  // keeps the length of the original, so a match can be marked where it stands.
+  function fold(s) {
+    var out = '', c, f;
+    for (var i = 0; i < s.length; i++) {
+      c = s.charAt(i); if (c === '\u2018' || c === '\u2019') c = "'";
+      f = c.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      out += f.length === 1 ? f : c;
+    }
+    return out;
+  }
+  // an entry answers to its own words and to the venue it is listed under: the first
+  // words of its group's heading ("Mathematics", "AAAI 2027"), not the kind that follows
+  function venue(g) { var h = g && g.querySelector('h2'), t = h && h.firstChild; return t && t.nodeType === 3 ? t : null; }
+  items.forEach(function (it) {
+    var v = venue(it.closest('.grp'));
+    it._text = fold((v ? v.nodeValue + ' ' : '') + it.textContent);
+  });
+  // matched words are tinted where they stand, without touching the page's markup
+  var paint = window.CSS && CSS.highlights && window.Highlight;
+  function tint(words) {
+    if (!paint) return;
+    CSS.highlights.delete('find');
+    if (!words.length) return;
+    var mark = new Highlight();
+    function seek(node) {
+      var low = fold(node.nodeValue);
+      words.forEach(function (w) {
+        for (var p = low.indexOf(w); p > -1; p = low.indexOf(w, p + w.length)) {
+          var r = new Range(); r.setStart(node, p); r.setEnd(node, p + w.length); mark.add(r);
+        }
+      });
+    }
+    items.forEach(function (it) {
+      if (it.hidden) return;
+      var walk = document.createTreeWalker(it, NodeFilter.SHOW_TEXT), node;
+      while ((node = walk.nextNode())) seek(node);
+    });
+    groups.forEach(function (g) { var v = venue(g); if (v && !g.hidden) seek(v); });
+    if (mark.size) CSS.highlights.set('find', mark);
+  }
+  function apply() {
+    // what was typed is put in composed form first (some keyboards send a letter and its
+    // accent apart), characters that cannot be seen are dropped, and a repeated word counts once
+    var words = fold(input.value.normalize('NFC').replace(/[\u00ad\u200b-\u200d\u2060\ufeff]/g, '')).split(/\s+/)
+      .filter(function (w, i, all) { return w && all.indexOf(w) === i; }), on = !!words.length, n = 0;
+    items.forEach(function (it) {
+      var ok = words.every(function (w) { return it._text.indexOf(w) > -1; });
+      it.hidden = !ok; if (ok) n++;
+    });
+    // a heading stays only while something under it does
+    groups.forEach(function (g) { g.hidden = !g.querySelector('.e:not([hidden])'); });
+    main.classList.toggle('filtering', on);
+    // once the filter has been used, what it brings back does not rise in a second time
+    if (on) main.classList.add('used');
+    if (wipe) wipe.hidden = !input.value;
+    // the count is written only when its words change, so it is read out once
+    var said = on ? (n ? n + ' of ' + items.length : 'Nothing matches') : items.length + ' entries';
+    if (note.textContent !== said) note.textContent = said;
+    tint(words);
+  }
+  input.addEventListener('input', apply);
+  // Escape empties the line, unless an input method is still putting a word together
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !e.isComposing && e.keyCode !== 229 && input.value) { input.value = ''; apply(); }
+  });
+  if (wipe) wipe.addEventListener('click', function () { input.value = ''; apply(); input.focus(); });
+  // a page brought back from history keeps what was typed
+  window.addEventListener('pageshow', apply);
+  box.hidden = false;
+  apply();
+})(); } catch (e) { setTimeout(function () { throw e; }); }
+
+// ── 2. the tank: water, light and fish behind every page ────────────────────
 // every page is filmed from inside a dark aquarium. the tank is a small lit world,
 // not a picture. a lamp hangs over the water; the ripples on the surface bend its
 // light into shafts that stand in the water and a net of bright lines on the sand,
