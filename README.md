@@ -1,10 +1,10 @@
 # hjyi2027.github.io
 
-personal site of hyunjun yi. hand-written html, one stylesheet, one script. no build step, no dependencies, no images, no analytics, no cookies.
+personal site of hyunjun yi. hand-written html, one stylesheet, one script. no build step, no dependencies, no analytics, no cookies.
 
 ## pages
 
-every page is filmed from inside a dark fish tank: a lamp over the water, its shafts of light, the net of light the ripples throw on the sand, stones, seagrass, motes, a thread of bubbles, and fish crossing at every depth, each with its shadow.
+behind every page is a dark fish tank: a film of silver jacks passing under a lamp.
 
 - `index.html`: home. the name, large, and one link
 - `research.html`: every listed paper in full, mathematics first, then the venues. where it appeared is on the left; on the right its title, what became of it, who wrote it and when, and where to read it. a title with a public copy is a link and carries a small arrow. above the list sit a line that filters it and a table of the open problems and records, each row linking to its entry
@@ -12,9 +12,10 @@ every page is filmed from inside a dark fish tank: a lamp over the water, its sh
 
 ## files
 
-- `style.css`: tokens, base, the tank, home, inner pages, the opening, small screens, preferences, print. one dark theme (print stays black on white) and one typeface, mona sans: the name and page titles large and set tight, everything else in plain sentence case. behind the research list the water is dimmed, more towards the floor, so the text stays easy to read. the table's rows are set as grids: on a small screen each row becomes a short stacked record
-- `site.js`: two parts. first the filter on the research page: one line that narrows the list as you type, ignoring case and accents, and tints what matched. it is written in the page hidden and shown only by the script, so without javascript the whole list is simply there. then the tank. webgl 2, no library. it is a small lit world filmed through a lens. a lamp hangs over the water: the ripples on the surface bend its light into shafts that stand in the water and a net of bright lines that slides over the sand, the stones and the backs of the fish, and whatever is under the lamp throws a shadow. the floor is sand with dunes and ripple marks, chipped stones and seagrass that sways. a fish is a solid body built from its outline (heights and widths from nose to tail, fins on top), bent by a wave that runs from head to tail as it swims, with scales, a dark back, a pale belly and a flank that mirrors the water round it. sardines school behind a leader, trevally, batfish, barracuda, a shark and a manta keep to their own depths, and now and then something passes against the lens. the lens holds one distance sharp and lets the rest go soft, bright things glow, the corners darken and the picture has grain; the water takes colour away with distance. it stops while the tab is hidden, draws a coarser sheet on a machine that cannot keep up, draws one still frame under reduced motion, and without javascript, without webgl 2 or on a machine that cannot draw bright light into a picture (float render targets) the page keeps the water's colours
-- `og.jpg`: 1200x630 link-preview image: one frame of the tank with the name over it
+- `style.css`: tokens, base, the tank, home, inner pages, the opening, small screens, preferences, print. one dark theme (print stays black on white) and one typeface, mona sans: the name and page titles large and set tight, everything else in plain sentence case. behind the research list the water is dimmed, so the text stays easy to read. the table's rows are set as grids: on a small screen each row becomes a short stacked record
+- `site.js`: two parts. first the filter on the research page: one line that narrows the list as you type, ignoring case and accents, and tints what matched. it is written in the page hidden and shown only by the script, so without javascript the whole list is simply there. then the tank: it lays the film over the page's still water once it moves, picks the cut that fits the screen (wide, or tall for one that stands upright) and changes it when a phone is turned, and pauses while the tab is hidden. where a film should not or cannot run (reduced motion, a data saver, a phone saving power, no script) the page shows a still of the same tank instead, and on a phone saving power the film starts at the first touch
+- `tank/`: the film in its two cuts, `wide.mp4` (1920x1080) and `tall.mp4` (828x1792), and a still of each. it is h.264 without sound, 330 frames at 24 a second. it begins and ends on empty water, so it goes round without a visible seam. made from [a clip by cristian rojas on pexels](https://www.pexels.com/video/8837875/), under the pexels licence: cut to a loop, the lamp's colour held steady, two lights at the back of the tank painted out, graded darker
+- `og.jpg`: 1200x630 link-preview image: one frame of the film with the name over it
 - `sitemap.xml`, `robots.txt`, `.nojekyll`
 
 ## when a paper changes status
@@ -34,4 +35,4 @@ when `style.css` or `site.js` changes, bump the `?v=` tag on their links in all 
 python3 -m http.server 4321
 ```
 
-code: mit. text: all rights reserved.
+code: mit. text: all rights reserved. film: pexels licence.

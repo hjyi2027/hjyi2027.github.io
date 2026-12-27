@@ -17,9 +17,8 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(243,246,245,.1);color-scheme:dark;background:var(--base);
   scrollbar-color:#2c3e45 transparent}
-/* the water's own colours, for the moment before the tank is drawn and for a page without script */
 body{
-  margin:0;min-height:100svh;background:linear-gradient(#0d2f38,#071b22 34%,#040e13 66%,#03090c) fixed;color:var(--fg);
+  margin:0;min-height:100svh;color:var(--fg);
   font-family:var(--font);font-size:17px;line-height:1.5;font-optical-sizing:auto;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;
 }
@@ -39,25 +38,35 @@ a{color:inherit;text-decoration:none;scroll-margin-block:14px}
 .skip{position:absolute;left:12px;top:-56px;padding:10px 16px;border-radius:6px;background:var(--fg);color:var(--base);font-size:14px;font-weight:500;z-index:30;transition:top 160ms var(--ease-out)}
 .skip:focus{top:12px;outline-offset:-2px}
 /* ── the tank: the water behind every page (site.js) ───────────── */
-/* one sheet the size of the window, drawn by the script. until it is ready, and
-   on a page without script or webgl, the body keeps the water's colours. */
-.tank{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1800ms var(--ease-film)}
+/* three sheets, each the size of the window. at the back the open water, in plain colours;
+   on it the still, for a page without script, a reader who asks for less motion, and a
+   browser that will not start a film (site.js sets .held); over both the film, which comes
+   up out of the open water once it moves. an upright screen has its own cut of all three. */
+body::before{content:"";position:fixed;inset:0;z-index:0;background:url(tank/wide.jpg) 50%/cover no-repeat,var(--water)}
+:root{--water:radial-gradient(63% 137% at 29% -4%,#27323c,#24303b,#1c2733,#101821,#080c13,#040609,#020203)}
+@media (max-aspect-ratio:3/4){
+  :root{--water:radial-gradient(169% 55% at 19% 26%,#222e38,#222d39,#161f29,#0a0e15,#080c12,#06080e,#030305)}
+  body::before{background-image:url(tank/tall.jpg),var(--water)}
+}
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference){html:not(.held) body::before{background:var(--water)}}
+.tank{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity 1200ms var(--ease-film)}
 .tanked .tank{opacity:1}
-.tank canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-/* behind a page of reading the water steps back: at the top far enough for the smallest type
-   to be read across the shaft of light, and further toward the foot of the window, where the
-   sand lies and the light on it is the brightest thing in the tank */
-.inner .tank::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(3,10,13,.56) 20%,rgba(3,10,13,.6) 60%,rgba(3,10,13,.7))}
+.tank video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+/* behind the name the middle of the tank is a little darker, so white type holds against a
+   silver flank. it follows no edge, and the fish keep their shine */
+html:not(.inner) .tank::after{content:"";position:absolute;inset:0;background:radial-gradient(50% 42% at 50% 48%,rgba(3,8,11,.36),rgba(3,8,11,.27) 40%,rgba(3,8,11,.1) 75%,rgba(3,8,11,0))}
+/* behind a page of reading the water steps back, far enough for the smallest type to be
+   read across the side of a fish */
+.inner::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;background:rgba(3,8,11,.62)}
 .top,main,.wrap{position:relative;z-index:1}
 /* ── home: the name, large, and one way on ──────────────── */
 .card{min-height:100svh;padding:0 var(--gutter) 5svh;display:grid;place-content:center;justify-items:center;row-gap:clamp(18px,2.2vw,28px);text-align:center}
-.name{margin:0;font-size:clamp(46px,4vw + 36px,112px);line-height:1;letter-spacing:-.045em;white-space:nowrap;text-shadow:0 2px 48px rgba(3,9,12,.4)}
+.name{margin:0;font-size:clamp(46px,4vw + 36px,112px);line-height:1;letter-spacing:-.045em;white-space:nowrap;text-shadow:0 0 3px rgba(3,9,12,.2),0 0 44px rgba(3,9,12,.55)}
 /* the link carries an arrow that leans the way it goes */
-.tag{display:inline-flex;align-items:center;column-gap:.45em;padding:10px 6px;font-size:17px;line-height:1;font-weight:500;letter-spacing:-.012em;color:var(--fg-2);
-  text-shadow:0 1px 24px rgba(3,9,12,.5);transition:color 200ms var(--ease-film)}
+.tag{display:inline-flex;align-items:center;column-gap:.45em;padding:10px 6px;font-size:17px;line-height:1;font-weight:500;letter-spacing:-.012em;
+  text-shadow:0 0 2px rgba(3,9,12,.35),0 0 16px rgba(3,9,12,.7)}
 .tag::after{content:"";flex:none;width:.86em;height:.86em;background:currentColor;-webkit-mask:var(--arrow) center/contain no-repeat;mask:var(--arrow) center/contain no-repeat;
   transition:transform 360ms var(--ease-out)}
-.tag:is(:hover,:focus-visible){color:var(--fg)}
 .tag:is(:hover,:focus-visible)::after{transform:translateX(4px)}
 /* the way back (404): the same arrow, turned round and put first */
 .tag.is-back{flex-direction:row-reverse}
@@ -241,7 +250,7 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
 }
 /* ── preferences ────────────────────────────────────────── */
 @media (prefers-reduced-motion:reduce){
-  .tank,.tag,.tag::after,.back,.filter,.f-x,.st a,.ln a,.e h3 a::after,.ln a::after{transition:none}
+  .tank,.tag::after,.back,.filter,.f-x,.st a,.ln a,.e h3 a::after,.ln a::after{transition:none}
   ::view-transition-old(root),::view-transition-new(root){animation:none}
 }
 @media (forced-colors:active){
@@ -249,7 +258,7 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
   .tag::after{forced-color-adjust:none;background:LinkText}
   /* a reader who has chosen their own colours gets the list on a plain page */
   .inner body{background:Canvas}
-  .inner .tank{display:none}
+  .inner .tank,.inner body::before,.inner::before{display:none}
   .filter input:focus-visible{outline:2px solid Highlight;outline-offset:4px}
   ::highlight(find){background-color:Highlight;color:HighlightText}
   .e h3 a::after,.ln a::after{forced-color-adjust:none;opacity:1;background:LinkText;-webkit-mask:var(--arrow-out) calc(100% - 2px) 58%/.72em .72em no-repeat;mask:var(--arrow-out) calc(100% - 2px) 58%/.72em .72em no-repeat}
@@ -260,11 +269,11 @@ body::after{content:"";position:fixed;inset:-150px;z-index:90;pointer-events:non
   :root{--fg:#000;--fg-2:#222;--fg-3:#333;--muted:#555;--line:#ccc}
   html{color-scheme:light;background:#fff}
   body{background:#fff;font-size:11pt}
-  .skip,.tank,body::after,.tag::after,.e h3 a::after,.e:target h3::before,.filter{display:none!important}
+  .skip,.tank,body::before,body::after,.inner::before,.tag::after,.e h3 a::after,.e:target h3::before,.filter{display:none!important}
   /* paper can be laid out while the opening still holds the type back */
   .name,.tag,.page-title,.lede,.probs,.grp{opacity:1!important;transform:none!important;filter:none!important}
   .name,.tag{text-shadow:none}
-  .card{min-height:0;display:block;text-align:left}
+  .card{min-height:0;display:block;justify-items:start;text-align:left}
   .name,.page-title{font-size:26pt}
   .top,.wrap{max-width:none;padding:0}
   .probs{padding:14pt 0}
