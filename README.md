@@ -4,7 +4,7 @@ personal site of hyunjun yi. hand-written html, one stylesheet, one script. no b
 
 ## pages
 
-behind every page is a dark fish tank: a film of silver jacks passing under a lamp.
+behind every page is a dark tank, filmed. at home silver jacks pass under a lamp; behind the research list hangs one amber jellyfish.
 
 - `index.html`: home. the name, large, and one link
 - `research.html`: every listed paper in full, mathematics first, then the venues. where it appeared is on the left; on the right its title, what became of it, who wrote it and when, and where to read it. a title with a public copy is a link and carries a small arrow. above the list sit a line that filters it and a table of the open problems and records, each row linking to its entry
@@ -12,10 +12,12 @@ behind every page is a dark fish tank: a film of silver jacks passing under a la
 
 ## files
 
-- `style.css`: tokens, base, the tank, home, inner pages, the opening, small screens, preferences, print. one dark theme (print stays black on white) and one typeface, mona sans: the name and page titles large and set tight, everything else in plain sentence case. behind the research list the water is dimmed, so the text stays easy to read. the table's rows are set as grids: on a small screen each row becomes a short stacked record
-- `site.js`: two parts. first the filter on the research page: one line that narrows the list as you type, ignoring case and accents, and tints what matched. it is written in the page hidden and shown only by the script, so without javascript the whole list is simply there. then the tank: it lays the film over the page's still water once it moves, picks the cut that fits the screen (wide, or tall for one that stands upright) and changes it when a phone is turned, and pauses while the tab is hidden. where a film should not or cannot run (reduced motion, a data saver, a phone saving power, no script) the page shows a still of the same tank instead, and on a phone saving power the film starts at the first touch
-- `tank/`: the film in its two cuts, `wide.mp4` (1920x1080) and `tall.mp4` (828x1792), and a still of each. it is h.264 without sound, 330 frames at 24 a second. it begins and ends on empty water, so it goes round without a visible seam. made from [a clip by cristian rojas on pexels](https://www.pexels.com/video/8837875/), under the pexels licence: cut to a loop, the lamp's colour held steady, two lights at the back of the tank painted out, graded darker
-- `og.jpg`: 1200x630 link-preview image: one frame of the film with the name over it
+- `style.css`: tokens, base, the tank, home, inner pages, the opening, small screens, preferences, print. one dark theme (print stays black on white) and one typeface, mona sans: the name and page titles large and set tight, everything else in plain sentence case. behind the research list the light fails with depth: the jellyfish is clear beside the title, and from the table down the water is dark enough for the smallest type. the table's rows are set as grids: on a small screen each row becomes a short stacked record
+- `site.js`: two parts. first the filter on the research page: one line that narrows the list as you type, ignoring case and accents, and tints what matched. it is written in the page hidden and shown only by the script, so without javascript the whole list is simply there. then the tank: it lays the film over the page's still water once it moves, picks the page's film and the cut that fits the screen (wide, or tall for one that stands upright) and changes it when a phone is turned, and pauses while the tab is hidden. where a film should not or cannot run (reduced motion, a data saver, a phone saving power, no script) the page shows a still of the same tank instead, and on a phone saving power the film starts at the first touch
+- `tank/`: two films, each in two cuts, wide (1920x1080) and tall (828x1792), with a still of each. they are h.264 without sound, at 24 frames a second, and go round without a visible seam. both are used under the pexels licence
+  - `wide`, `tall`: the jacks, for the home page and the 404. 330 frames that begin and end on empty water. made from [a clip by cristian rojas on pexels](https://www.pexels.com/video/8837875/): cut to a loop, the lamp's colour held steady, two lights at the back of the tank painted out, graded darker
+  - `jelly-wide`, `jelly-tall`: the jellyfish, for the research page. 356 frames, three beats of its bell. made from [a clip by sherlene q on pexels](https://www.pexels.com/video/26592990/): mirrored and slowed, the camera made to follow the animal, the lamp's colour held steady, a second jellyfish taken out
+- `og.jpg`: 1200x630 link-preview image: one frame of the jacks with the name over it
 - `sitemap.xml`, `robots.txt`, `.nojekyll`
 
 ## when a paper changes status
@@ -35,4 +37,4 @@ when `style.css` or `site.js` changes, bump the `?v=` tag on their links in all 
 python3 -m http.server 4321
 ```
 
-code: mit. text: all rights reserved. film: pexels licence.
+code: mit. text: all rights reserved. films: pexels licence.

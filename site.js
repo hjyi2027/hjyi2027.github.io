@@ -86,18 +86,18 @@ try { (function () {
   apply();
 })(); } catch (e) { setTimeout(function () { throw e; }); }
 
-// ── 2. the tank: real fish behind every page ────────────────────────────────
-// a film the size of the window: silver jacks passing under a lamp in dark water.
-// it begins and ends on empty water, so it goes round without a seam, and a screen
-// that stands upright has a cut of its own. the page carries a still of the same tank
+// ── 2. the tank: filmed water behind every page ─────────────────────────────
+// a film the size of the window: silver jacks passing under a lamp at home and on the
+// 404, one amber jellyfish behind the research list. each goes round without a seam, and
+// a window that stands upright has a cut of its own. the page carries a still of the same tank
 // for a reader without script, for one who asks for less motion or less data, and for
 // a browser that will not start a film by itself (a phone saving power). that one
 // starts when it is touched.
 (function () {
-  var root = document.documentElement, line = navigator.connection;
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)'), tall = window.matchMedia('(max-aspect-ratio: 3/4)');
-  // the films lie beside this script, wherever the page itself is
-  var home = document.currentScript.src.replace(/[^\/]*$/, 'tank/');
+  var root = document.documentElement, line = navigator.connection, inner = root.classList.contains('inner');
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)'), tall = window.matchMedia('(max-aspect-ratio: ' + (inner ? '1/1' : '3/4') + ')');
+  // the films lie beside this script, wherever the page itself is. the research page's begin with jelly-
+  var home = document.currentScript.src.replace(/[^\/]*$/, 'tank/') + (inner ? 'jelly-' : '');
   var host = document.createElement('div'), film = document.createElement('video');
   host.className = 'tank'; host.setAttribute('aria-hidden', 'true');
   // a browser reads these from the markup before it lets a film start by itself
