@@ -70,7 +70,7 @@ try { (function () {
     if (on) main.classList.add('used');
     if (wipe) wipe.hidden = !input.value;
     // the count is written only when its words change, so it is read out once
-    var said = on ? (n ? n + ' of ' + items.length : 'Nothing matches') : items.length + ' entries';
+    var said = on ? (n ? n + (n > 1 ? ' papers' : ' paper') : 'Nothing matches') : 'All papers';
     if (note.textContent !== said) note.textContent = said;
     tint(words);
   }
